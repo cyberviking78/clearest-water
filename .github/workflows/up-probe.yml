@@ -1,0 +1,25 @@
+name: Upscale searches probe
+on:
+  push:
+    branches: [ci-probe]
+permissions:
+  contents: read
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["0/4", "1/4", "2/4", "3/4"]
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main, sparse-checkout: pipeline}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pandas numpy shapely pyproj scipy pyshp
+      - name: search
+        env: {SHARD: "${{ matrix.shard }}", PULL_ONLY: "1"}
+        run: cd pipeline && python3 -W ignore up/run_up.py && find up/wcsv -type f | wc -l
+      - uses: actions/upload-artifact@v4
+        with: {name: "up-${{ strategy.job-index }}", path: pipeline/up/wcsv, retention-days: 3}
