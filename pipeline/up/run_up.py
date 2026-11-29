@@ -42,7 +42,8 @@ for g in PU:
         e = P[g][int(r.wi)]; x, u = val(e)
         kind = "g" if e.get("gl") else ("l" if e["t"] == "lake" else "r")
         st = e.get("st") or ("FL" if g == "FS" else g)
-        rows.append(dict(kind=kind, water=e["n"], st=st, wv=e["v"], price=int(r.price), beds=R.pd.notna(r.beds) and float(r.beds) or None,
+        wv = (f"{x:g} NTU turbidity" if u == "NTU" else (f"about {x:g} ft visibility (open lake)" if e.get("gl") else f"{x:g} ft visibility"))
+        rows.append(dict(kind=kind, water=e["n"], st=st, wv=wv, price=int(r.price), beds=R.pd.notna(r.beds) and float(r.beds) or None,
                          baths=R.pd.notna(r.baths) and float(r.baths) or None, sqft=R.pd.notna(r.sqft) and int(r.sqft) or None,
                          acres=None if R.pd.isna(r.lot) else round(float(r.lot) / 43560, 2), addr=str(r.addr), city=str(r.city),
                          dom=R.pd.notna(r.dom) and int(r.dom) or None, dist=None if R.pd.isna(r.dist) else int(r.dist), path=str(r.url).replace("https://www.redfin.com", ""),
@@ -54,7 +55,7 @@ ml = json.load(open(os.path.join(ROOT, "wild", "ml.json")))
 for x in ml.get("H", []):
     if x[2] != "h" or not (MINP <= x[1] <= MAXP): continue
     lk = x[0]; nm = lk[0] or "Unnamed lake"
-    rows.append(dict(kind="m", water=nm, st=lk[1], wv=f"wild lake, {lk[2]:g} acres, {lk[3]:,} ft up",
+    rows.append(dict(kind="m", water=nm, st=lk[1], wv=f"{(round(lk[2]) if lk[2] >= 10 else lk[2]):,} acres, {lk[3]:,} ft up",
                      price=x[1], beds=x[3], baths=x[4], sqft=x[5], acres=x[6], addr=x[7], city=x[8], dom=x[10], dist=x[11], path=x[12],
                      lat=x[15], lon=x[16], tier=x[18], year=x[17], county="", flag=False))
 # ---- new since the last run

@@ -410,3 +410,17 @@ the code from before the springs work, and its commit clashed with the newer mai
 and was refused, which kept the old code off the site. refresh.yml now: (1) checks out the newest main for every main run, including
 re-runs of old runs (GitHub still uses the old run's workflow file for a re-run, so "Run workflow" is the way to start a fresh one);
 (2) if main moves during a run and the rebase clashes, resets to the newest main and rebuilds from the same downloads, then commits.
+
+## Upscale tab (Nov 29, 2026) -- pipeline/up/
+Houses only, $750,000-$1,250,000, on lakes with a median Secchi depth of 22 ft or more (Great Lakes shorelines included, "about
+28 ft open lake"), rivers with median turbidity under 1.5 NTU (spring-fed rivers included, springs not) and the Wild Lakes.
+- run_up.py: picks the qualifying props.json waters (251: 134 lakes incl. 9 Great Lakes shorelines, 117 rivers), searches their
+  usual boxes on Redfin at min_price=750000, max_price=1250000, uipt=1 (prefetch.run(..., minp, maxp, uipt); 2,698 searches into
+  up/wcsv, four parallel GitHub jobs "up-0..3"), then applies run.py's run_state on-the-water test unchanged. Wild Lakes houses
+  come from wild/ml.json "H" (that search has no upper price limit), so run_up runs after wild/run_wild.py (assemble step "upscale").
+  Writes up.json (rows: kind l/g/r/m, water, st, water value, price, beds, baths, sqft, acres, addr, city, dom, dist, path, first,
+  new, lat, lon, tier, year, county, flag), seen_up.json, meta_up.json.
+- up_tab.py: the Upscale tab (#upscale; filters: which waters, $750k-1M / $1M-1.25M, include near the water, state, search, new
+  only) and the map layer (gold diamonds, cluster "upc"; the same filters show on the Map tab, plus "Show upscale houses" and
+  "Show only the upscale houses", which turns every other map layer off without changing their boxes). Re-running only refreshes UP.
+First run (Nov 29): 530 houses, 290 on the water (lakes 31, Great Lakes 82, rivers 52, wild lakes 125) and 240 near it.

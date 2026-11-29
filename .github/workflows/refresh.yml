@@ -36,7 +36,7 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 24
       matrix:
         include:
           - {name: waters-0, kind: waters, shard: 0/4}
@@ -59,6 +59,10 @@ jobs:
           - {name: wild-0, kind: wild, shard: 0/2}
           - {name: wild-1, kind: wild, shard: 1/2}
           - {name: ocean-0, kind: ocean, shard: 0/1}
+          - {name: up-0, kind: up, shard: 0/4}
+          - {name: up-1, kind: up, shard: 1/4}
+          - {name: up-2, kind: up, shard: 2/4}
+          - {name: up-3, kind: up, shard: 3/4}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -86,6 +90,7 @@ jobs:
             rain)   python3 -W ignore rain/run_rain.py; OUT=rain/csv ;;
             wild)   python3 -W ignore wild/run_wild.py; OUT=wild/csv ;;
             ocean)  if [ -f ocean/run_ocean.py ]; then python3 -W ignore ocean/run_ocean.py; fi; OUT=ocean/csv ;;
+            up)     python3 -W ignore up/run_up.py; OUT=up/wcsv ;;
           esac
           mkdir -p "$OUT"; echo "OUT=pipeline/$OUT" >> "$GITHUB_ENV"
           echo "$(find "$OUT" -type f | wc -l) files saved"
@@ -118,6 +123,7 @@ jobs:
       - {uses: actions/download-artifact@v4, with: {pattern: dl-rain-*, merge-multiple: true, path: pipeline/rain/csv}}
       - {uses: actions/download-artifact@v4, with: {pattern: dl-wild-*, merge-multiple: true, path: pipeline/wild/csv}}
       - {uses: actions/download-artifact@v4, with: {pattern: dl-ocean-*, merge-multiple: true, path: pipeline/ocean/csv}}
+      - {uses: actions/download-artifact@v4, with: {pattern: dl-up-*, merge-multiple: true, path: pipeline/up/wcsv}}
       - name: Run the refresh steps and rebuild the site
         run: python3 ci/assemble.py
       - name: Commit to main (GitHub Pages publishes it)
