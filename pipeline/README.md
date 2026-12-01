@@ -424,3 +424,8 @@ Houses only, $750,000-$1,250,000, on lakes with a median Secchi depth of 22 ft o
   only) and the map layer (gold diamonds, cluster "upc"; the same filters show on the Map tab, plus "Show upscale houses" and
   "Show only the upscale houses", which turns every other map layer off without changing their boxes). Re-running only refreshes UP.
 First run (Nov 29): 530 houses, 290 on the water (lakes 31, Great Lakes 82, rivers 52, wild lakes 125) and 240 near it.
+
+## Back-up start (Dec 1, 2026)
+GitHub didn't start the 11:23 UTC scheduled refresh on Dec 1 (scheduled starts can be late or dropped under load); it was started
+by hand at 12:39 UTC. refresh.yml now has a second schedule at 15:17 UTC on the 1st and 15th and a "check" job: a scheduled start
+is skipped when another refresh on main was created that day and is running or succeeded (Run workflow always goes ahead).

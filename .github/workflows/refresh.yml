@@ -9,6 +9,8 @@ name: Refresh listings
 on:
   schedule:
     - cron: "23 11 1,15 * *"     # 6:23 am Indianapolis in winter (7:23 in summer) on the 1st and 15th
+    - cron: "17 15 1,15 * *"     # back-up start, 10:17 am: GitHub sometimes starts scheduled runs late or drops them; the
+                                 # "check" job below skips it when a refresh already ran or is running that day
   workflow_dispatch:
     inputs:
       test:
@@ -21,6 +23,7 @@ on:
 permissions:
   contents: write
   pages: write
+  actions: read
 
 concurrency:
   group: refresh-${{ github.ref }}
@@ -30,8 +33,28 @@ env:
   PY_DEPS: pandas numpy shapely pyproj scipy pyshp
 
 jobs:
+  check:
+    name: already refreshed today?
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.c.outputs.skip }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # only a scheduled start can be skipped: Run workflow and test runs always go ahead
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          today=$(date -u +%F)
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/refresh.yml/runs?branch=main&created=$today&per_page=50" \
+               --jq "[.workflow_runs[] | select(.id != ${{ github.run_id }}) | select(.status != \"completed\" or .conclusion == \"success\")] | length")
+          echo "other refresh runs today (running or succeeded): $n"
+          if [ "$n" -gt 0 ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; else echo "skip=false" >> "$GITHUB_OUTPUT"; fi
+
   pull:
     name: search ${{ matrix.name }}
+    needs: check
+    if: needs.check.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     strategy:
@@ -103,8 +126,8 @@ jobs:
 
   assemble:
     name: build and publish
-    needs: pull
-    if: always()
+    needs: [check, pull]
+    if: always() && needs.check.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
