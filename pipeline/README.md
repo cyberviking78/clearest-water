@@ -429,3 +429,10 @@ First run (Nov 29): 530 houses, 290 on the water (lakes 31, Great Lakes 82, rive
 GitHub didn't start the 11:23 UTC scheduled refresh on Dec 1 (scheduled starts can be late or dropped under load); it was started
 by hand at 12:39 UTC. refresh.yml now has a second schedule at 15:17 UTC on the 1st and 15th and a "check" job: a scheduled start
 is skipped when another refresh on main was created that day and is running or succeeded (Run workflow always goes ahead).
+
+## Google Earth and Google My Maps files; "My location" (Dec 1, 2026)
+pipeline/export/make_kml.py (run by ci/assemble.py after the site is rebuilt, so the files are current after every refresh) writes
+export/clearest-water.kmz (everything in folders, for Google Earth) and export/mymaps/1-waters.kml ... 5-spring-looks.kml (one
+layer each, under My Maps' 2,000-points-a-layer import limit; magnitude-4 springheads are in the Earth file only). Published at
+https://cyberviking78.github.io/clearest-water/export/. pipeline/fixes/my_location.py adds a "My location" button on the map
+(browser geolocation, follows as you move; nothing leaves the browser).
