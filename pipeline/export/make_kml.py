@@ -1,6 +1,7 @@
 """Google Earth / Google My Maps export (Dec 1, 2026). Run after every refresh (assemble step "maps export"); the files are
 published with the site at https://cyberviking78.github.io/clearest-water/export/.
-  clearest-water.kmz      everything, in folders, for Google Earth (web, phone or Earth Pro)
+  clearest-water.kmz      everything, in folders, for Google Earth (web, phone or Earth Pro); not for My Maps, which turns
+                          each folder into a layer and stops at 10 layers
   mymaps/1-waters.kml     ranked clear lakes, rivers and springs (one point each)
   mymaps/2-springheads.kml  springheads of magnitude 1-3 (magnitude 4 is in the Earth file only: My Maps takes 2,000 points a layer)
   mymaps/3-listings.kml   houses and land on the water up to $750k, plus springhead listings
@@ -102,7 +103,7 @@ for r in list(FSI) + list(MOS):
 date = UP.get("date", "")
 os.makedirs(out + "/mymaps", exist_ok=True)
 ABOUT = f"Clearest Water by State, refreshed {date}. https://cyberviking78.github.io/clearest-water/"
-earth = doc("Clearest Water by State", ABOUT, "".join([
+earth = doc("Clearest Water by State (for Google Earth, not My Maps)", ABOUT, "".join([
     folder("Clear lakes", W["lake"]), folder("Clear rivers", W["river"]), folder("Clear springs", W["spring"]),
     folder("Springheads", [folder(f"Magnitude {m}", H[m]) for m in (1, 2, 3, 4)]),
     folder("Spring looks (Florida and Missouri)", [folder("Clear blue", SL["blue"]), folder("Clear", SL["clear"])]),
@@ -115,5 +116,5 @@ layers = [("1-waters", "Clear lakes, rivers and springs", W["lake"] + W["river"]
           ("5-spring-looks", "Clear blue and clear springs (FL, MO)", SL["blue"] + SL["clear"])]
 for fn, name, items in layers:
     assert len(items) <= 2000, (fn, len(items))
-    open(f"{out}/mymaps/{fn}.kml", "w").write(doc(name, ABOUT, "".join(items)))
+    open(f"{out}/mymaps/{fn}.kml", "w").write(doc(f"My Maps layer {fn[0]} of 5: {name}", ABOUT, "".join(items)))
 print("maps export:", ", ".join(f"{fn} {len(items)}" for fn, _, items in layers), "| Earth file:", round(os.path.getsize(out + "/clearest-water.kmz") / 1e6, 1), "MB")
