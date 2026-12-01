@@ -43,7 +43,11 @@ STYLES = {  # KML colours are aabbggrr
     "clear": ("ffa0c026", "http://maps.google.com/mapfiles/kml/paddle/ltblu-circle.png"),
 }
 def doc(name, desc, body):
-    st = "".join(f'<Style id="{k}"><IconStyle><scale>0.9</scale><Icon><href>{u}</href></Icon></IconStyle></Style>' for k, (c, u) in STYLES.items())
+    # names stay hidden (thousands of labels bury the map); hovering or selecting a point shows its name
+    st = "".join(f'<Style id="{k}-n"><IconStyle><scale>0.8</scale><Icon><href>{u}</href></Icon></IconStyle><LabelStyle><scale>0</scale></LabelStyle></Style>'
+                 f'<Style id="{k}-h"><IconStyle><scale>1.0</scale><Icon><href>{u}</href></Icon></IconStyle><LabelStyle><scale>0.9</scale></LabelStyle></Style>'
+                 f'<StyleMap id="{k}"><Pair><key>normal</key><styleUrl>#{k}-n</styleUrl></Pair><Pair><key>highlight</key><styleUrl>#{k}-h</styleUrl></Pair></StyleMap>'
+                 for k, (c, u) in STYLES.items())
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>{X(name)}</name>'
             f"<description>{X(desc)}</description>{st}{body}</Document></kml>\n")
 folder = lambda n, items: f"<Folder><name>{X(n)}</name>{''.join(items)}</Folder>"
