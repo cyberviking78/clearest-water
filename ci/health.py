@@ -6,6 +6,7 @@ Problems it looks for:
     went blank (photos, descriptions, prices or house sizes missing for more than 20% of homes)
   - a refresh step failed (its tab kept the previous day's data), or any Redfin searches failed
   - landscape map checks piling up (a map service has been down for a while)
+  - a measured lake or river dropped off the Lakes, Rivers or Property tab since the last refresh (ci/waters_baseline.json)
 Usage (from the repository root): python3 ci/health.py"""
 import json, os, re, statistics, datetime
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -37,7 +38,28 @@ else:
     names = {"n": "stream and pond (USGS NHD)", "r": "soil survey (USDA)", "e": "terrain (AWS Terrain Tiles)"}
     for k, v in cp.items():
         if v > 2000: notes.append(f"{v:,} listings are still waiting for the {names[k]} check; that map service may be down (they're retried daily).")
-hist = [h for h in hist if h.get("date") != TODAY] + ([{k: m.get(k) for k in ("date", "homes", "photos", "descriptions", "prices", "sizes")}] if m else [])
+# ---- measured waters (Chad, Dec 2: never lose a lake with Secchi readings or a river with turbidity readings): every lake and
+# river on the Lakes and Rivers tabs and every measured water the Property tab searches, compared with the last refresh
+WB = os.path.join(REPO, "ci", "waters_baseline.json")
+try:
+    page = open(os.path.join(REPO, "pipeline", "page.html")).read()
+    grab = lambda n: json.loads(re.search(r"const " + n + r"=(\{.*?\});\n", page, re.S).group(1))
+    LK, RV, PR = grab("LK"), grab("RV"), grab("PR")
+    now = sorted({f"lake|{st}|{r['n']}" for st, v in LK.items() for r in v["rows"]} | {f"river|{st}|{r['n']}" for st, v in RV.items() for r in v["rows"]} |
+                 {f"property|{st}|{r[1]}" for st, v in PR.items() for r in v if "satellite" not in (r[3] or "")})
+    base = json.load(open(WB)) if os.path.exists(WB) else None
+    if base:
+        gone = sorted(set(base["waters"]) - set(now))
+        if gone:
+            problems.append(f"{len(gone)} measured water(s) dropped off the site since {base['date']}: " + "; ".join(g.replace("|", " ", 2) for g in gone[:12])
+                            + (" …" if len(gone) > 12 else "") + ". They should stay listed; check the water steps.")
+    m["waters"] = dict(lakes=sum(len(v["rows"]) for v in LK.values()), rivers=sum(len(v["rows"]) for v in RV.values()),
+                       property=sum(1 for v in PR.values() for r in v if "satellite" not in (r[3] or "")))
+    if not base or not problems or not any("dropped off" in p for p in problems):
+        json.dump(dict(date=TODAY, waters=now), open(WB, "w"), separators=(",", ":"), ensure_ascii=False)
+except Exception as ex:
+    notes.append(f"The measured-waters check couldn't run ({str(ex)[:120]}).")
+hist = [h for h in hist if h.get("date") != TODAY] + ([{k: m.get(k) for k in ("date", "homes", "photos", "descriptions", "prices", "sizes", "waters")}] if m else [])
 json.dump(hist[-30:], open(hp, "w"), indent=0)
 out = dict(date=TODAY, ok=not problems, problems=problems, notes=notes, metrics=m)
 json.dump(out, open(os.path.join(REPO, "ci", "health.json"), "w"), indent=1)

@@ -5,6 +5,11 @@
 "photos": 0.998,
 "descriptions": 0.948,
 "prices": 1.0,
-"sizes": 0.987
+"sizes": 0.987,
+"waters": {
+"lakes": 745,
+"rivers": 529,
+"property": 1241
+}
 }
 ]

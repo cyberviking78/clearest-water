@@ -113,10 +113,10 @@
         desc.set.call(this, v);
       }
     });
-    document.addEventListener("toggle", e => {
-      const d = e.target; if (!d.open || d.tagName !== "DETAILS") return;
-      const z = d.querySelector(":scope>ul.lsts>li.lz"); if (z) { const ul = z.parentNode; ul.innerHTML = LZ[+z.dataset.lz] || "" }
-    }, true);
+    const lzFill = d => { const z = d && d.querySelector(":scope>ul.lsts>li.lz"); if (z) { const ul = z.parentNode; ul.innerHTML = LZ[+z.dataset.lz] || "" } };
+    document.addEventListener("toggle", e => { const d = e.target; if (d.open && d.tagName === "DETAILS") lzFill(d) }, true);
+    /* a tap on the summary fills the list too (some browsers send no toggle to the document) */
+    document.addEventListener("click", e => { const s = e.target.closest && e.target.closest("details.lst>summary"); if (s) lzFill(s.parentNode) }, true);
     if ("IntersectionObserver" in window && list) {
       const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && en.target.isConnected) { io.unobserve(en.target); en.target.click() } }), { rootMargin: "600px 0px" });
       new MutationObserver(() => { const b = $("more"); if (b && !b.dataset.io) { b.dataset.io = 1; io.observe(b) } }).observe(list, { childList: true, subtree: true });

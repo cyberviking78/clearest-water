@@ -128,14 +128,24 @@ def registry(H, seed=None):
         else: reg[p] = [TODAY, TODAY]
     cut = (datetime.date.today() - datetime.timedelta(days=KEEP_DAYS)).isoformat()
     reg = {p: v for p, v in reg.items() if v[1] >= cut}
-    meta = {"first_run_date": TODAY} if first_run else (json.load(open(REG.replace(".json", "_meta.json"))) if os.path.exists(REG.replace(".json", "_meta.json")) else {"first_run_date": "2026-12-02"})
+    # first run: every home the searches saw that day gets that date, so only the tabs' own records say which were really new that day
+    meta = {"first_run_date": TODAY, "seed_today": sorted(p for p, d in (seed or {}).items() if d == TODAY)} if first_run else \
+        (json.load(open(REG.replace(".json", "_meta.json"))) if os.path.exists(REG.replace(".json", "_meta.json")) else {"first_run_date": "2026-12-02"})
     json.dump(reg, open(REG, "w"), separators=(",", ":")); json.dump(meta, open(REG.replace(".json", "_meta.json"), "w"))
     return reg, meta
 def cutoff():
     return (datetime.date.today() - datetime.timedelta(days=NEW_DAYS)).isoformat()
+_SEED = {}
 def is_new(reg, meta, pid):
+    """first seen in the last NEW_DAYS days. Dates before the first run come from the tabs' own records; on the first run's date
+    only the listings the tabs themselves first saw that day count (the rest were simply first seen because the record began)."""
     v = reg.get(pid)
-    return bool(v) and v[0] > cutoff() and v[0] > meta.get("first_run_date", TODAY)
+    if not v or v[0] <= cutoff(): return False
+    frd = meta.get("first_run_date", TODAY)
+    if v[0] != frd: return True
+    k = id(meta)
+    if k not in _SEED: _SEED[k] = set(meta.get("seed_today", []))
+    return pid in _SEED[k]
 
 # ---- the site's listing tables: where each keeps its path, first-seen date and "new" flag
 TABLES = {"LS": (12, 14, 15), "SH": (12, 14, 15), "TR": (11, 13, 14), "CT": (12, 14, 15), "OG": (12, 13, 14), "RF": (13, 14, 15),
