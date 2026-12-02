@@ -1,7 +1,7 @@
 """Build the web-site copy of the page for GitHub Pages (cyberviking78/clearest-water): the same page as the claude.ai
 artifact, with live street, topo and satellite basemaps under the map's own layers. Outside claude.ai nothing blocks the
 basemap images, so this copy works in any browser, phone included.
-Writes <out>/index.html only; the map data (map/counties-10m.json, map/nat.json, map/st/, map/hy/) is copied into the
+Writes <out>/index.html and, through pipeline/site/build_site.py, s/ (code and data files the page loads per tab); the map data (map/counties-10m.json, map/nat.json, map/st/, map/hy/) is copied into the
 repository once and never changes. Search engines are asked not to list the site (robots meta tag and robots.txt).
 Usage: python3 make_site.py <page.html> <repo dir>"""
 import sys, os
@@ -22,7 +22,14 @@ HEAD = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin">'
         '<style>body{margin:0}[hidden]{display:none!important}</style></head><body>')
 h = HEAD + h + "</body></html>"
-open(os.path.join(repo, "index.html"), "w").write(h)
+# the web copy is split into a small page, its code and data files loaded per tab (pipeline/site/build_site.py); if that fails
+# for any reason, publish the classic one-file page instead
+try:
+    sys.path.insert(0, os.path.join(os.path.dirname(here), "site")); import build_site
+    build_site.build(h, repo)
+except Exception as ex:
+    print("::warning::split build failed, publishing the one-file page:", repr(ex)[:300], flush=True)
+    open(os.path.join(repo, "index.html"), "w").write(h)
 open(os.path.join(repo, "robots.txt"), "w").write("User-agent: *\nDisallow: /\n")
 open(os.path.join(repo, ".nojekyll"), "w").write("")
 print("site page written", os.path.join(repo, "index.html"), os.path.getsize(os.path.join(repo, "index.html")) // 1024 // 1024, "MB")

@@ -1,0 +1,27 @@
+/* web copy additions (pipeline/site/build_site.py): About button, phone layout, slide-up list on the map */
+.aboutbtn{display:none;margin-left:auto;font:600 13px var(--body);border:1px solid var(--rule);background:var(--surface);color:var(--lake);border-radius:999px;padding:5px 12px;cursor:pointer}
+.brand{display:flex;align-items:center;gap:10px}
+li.lz{display:none}
+@media (max-width:760px){
+  .aboutbtn{display:inline-block}
+  html:not(.about) #lede, html:not(.about) section.extra{display:none!important}
+  .tabs{display:flex;flex-wrap:nowrap!important;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;max-width:100%;justify-self:stretch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none;padding:7px 14px}
+  header{gap:8px}
+}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:1200;background:var(--surface);border-top:1px solid var(--rule);border-radius:14px 14px 0 0;
+  box-shadow:0 -4px 18px rgba(0,0,0,.18);display:flex;flex-direction:column;max-height:16vh;transition:max-height .25s ease;padding-bottom:env(safe-area-inset-bottom,0px)}
+.sheet[hidden]{display:none}
+.sheet.open{max-height:62vh}
+.shh{border:0;background:none;font:600 14px var(--body);color:var(--ink);padding:6px 14px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;flex:none}
+.shh .grip{width:42px;height:5px;border-radius:3px;background:var(--rule)}
+.shl{overflow-y:auto;display:none;padding:0 10px 10px;-webkit-overflow-scrolling:touch}
+.sheet.open .shl{display:grid;gap:8px}
+.shi{display:flex;gap:10px;align-items:center;border:1px solid var(--rule);border-radius:8px;padding:6px;background:var(--bg);cursor:pointer}
+.shi .dxph img{width:96px;height:64px}
+.shx{display:flex;flex-direction:column;font-size:12.5px;min-width:0;flex:1;overflow:hidden}
+.shx b{font-family:var(--mono);font-size:14px}
+.shx span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shm{font-size:12px;color:var(--muted);text-align:center;margin:4px 0}
+#mapwrap.max{position:fixed}

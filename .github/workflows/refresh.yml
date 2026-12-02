@@ -155,7 +155,7 @@ jobs:
         run: |
           git config user.name "Clearest Water refresh"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A index.html robots.txt .nojekyll pipeline export ci/last_run.json ci/health.json ci/health_history.json details.json alerts.json
+          git add -A index.html s robots.txt .nojekyll pipeline export ci/last_run.json ci/health.json ci/health_history.json details.json alerts.json
           git commit -q -m "Refresh listings $(date -u +%F)" || { echo "nothing changed"; exit 0; }
           for i in 1 2 3; do
             if git pull -q --rebase origin main; then git push -q origin HEAD:main && exit 0
@@ -166,7 +166,7 @@ jobs:
               git rebase --abort || true
               git fetch -q origin main && git reset -q --hard origin/main
               python3 ci/assemble.py
-              git add -A index.html robots.txt .nojekyll pipeline export ci/last_run.json ci/health.json ci/health_history.json details.json alerts.json
+              git add -A index.html s robots.txt .nojekyll pipeline export ci/last_run.json ci/health.json ci/health_history.json details.json alerts.json
               git commit -q -m "Refresh listings $(date -u +%F)" || { echo "nothing changed"; exit 0; }
             fi
             sleep 15

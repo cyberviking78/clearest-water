@@ -10,8 +10,28 @@ page, lp = sys.argv[1], sys.argv[2]
 h = open(page).read()
 LAND = json.load(open(lp))
 data = "const LAND=" + json.dumps(LAND, separators=(",", ":"), ensure_ascii=False) + ";\n"
+MF_OLD = """function mfApply(){if(!DX)return; const on=document.getElementById("hidemf").checked, A=DXA();
+  if(!DXO){DXO={LS:{...LS}}; Object.keys(A).forEach(n=>DXO[n]=A[n].L)}
+  const keep=pi=>x=>{const d=dxRec(pidOf(x[pi])); return !(on&&d&&d[5]===1)};
+  Object.keys(DXO.LS).forEach(k=>LS[k]=DXO.LS[k].filter(keep(12)));
+  Object.keys(A).forEach(n=>A[n].L=DXO[n].filter(keep(DXT[n])));
+  ALLL=null}"""
+MF_MID = """  let r=DXO.LS; if(!r||r.obj!==LS){r=DXO.LS={obj:LS,G:{...LS}}} Object.keys(r.G).forEach(k=>LS[k]=on?r.G[k].filter(keep(12)):r.G[k]);
+  Object.keys(A).forEach(n=>{const o=A[n]; if(!o||!Array.isArray(o.L))return; let q=DXO[n]; if(!q||q.obj!==o){q=DXO[n]={obj:o,L:o.L}} o.L=on?q.L.filter(keep(DXT[n])):q.L});"""
+NEWNEW_JS = """  let r=DXO.LS; if(!r||r.obj!==LS){r=DXO.LS={obj:LS,G:{},F:{}}}
+  Object.keys(LS).forEach(k=>{if(LS[k]!==r.F[k])r.G[k]=LS[k]; r.F[k]=LS[k]=on?r.G[k].filter(keep(12)):r.G[k]});
+  Object.keys(A).forEach(n=>{const o=A[n]; if(!o||!Array.isArray(o.L))return; let q=DXO[n]; if(!q||q.obj!==o||o.L!==q.F){q=DXO[n]={obj:o,L:o.L}} q.F=o.L=on?q.L.filter(keep(DXT[n])):q.L});"""
+MF_NEW = """function mfApply(){if(!DX)return; const on=document.getElementById("hidemf").checked, A=DXA(); DXO=DXO||{};
+  /* each table's full list is kept the first time it's filtered, and again if the table is replaced (the web copy loads tables later) */
+  const keep=pi=>x=>{const d=dxRec(pidOf(x[pi])); return !(on&&d&&d[5]===1)};
+  let r=DXO.LS; if(!r||r.obj!==LS){r=DXO.LS={obj:LS,G:{},F:{}}}
+  Object.keys(LS).forEach(k=>{if(LS[k]!==r.F[k])r.G[k]=LS[k]; r.F[k]=LS[k]=on?r.G[k].filter(keep(12)):r.G[k]});
+  Object.keys(A).forEach(n=>{const o=A[n]; if(!o||!Array.isArray(o.L))return; let q=DXO[n]; if(!q||q.obj!==o||o.L!==q.F){q=DXO[n]={obj:o,L:o.L}} q.F=o.L=on?q.L.filter(keep(DXT[n])):q.L});
+  ALLL=null}"""
 if 'id="t-land"' in h:
     h = re.sub(r"const LAND=\{.*?\};\n", lambda m: data, h, count=1, flags=re.S)
+    if MF_OLD in h: h = h.replace(MF_OLD, MF_NEW); print("manufactured-home filter updated")
+    if MF_MID in h: h = h.replace(MF_MID, NEWNEW_JS); print("manufactured-home filter updated")
     open(page, "w").write(h); print("landscape data refreshed"); sys.exit()
 def rep(old, new, count=1):
     global h
@@ -167,11 +187,12 @@ document.addEventListener("keydown",e=>{if(document.getElementById("dxbox").hidd
   bx.addEventListener("touchend",e=>{if(x0==null)return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40)dxStep(dx<0?1:-1)},{passive:true})}
 /* manufactured homes: drop them from every tab's list (and the map) while the box is ticked */
 const DXA=()=>({SH,TR,CT,OG,RF,ML,OC,UP});
-function mfApply(){if(!DX)return; const on=document.getElementById("hidemf").checked, A=DXA();
-  if(!DXO){DXO={LS:{...LS}}; Object.keys(A).forEach(n=>DXO[n]=A[n].L)}
+function mfApply(){if(!DX)return; const on=document.getElementById("hidemf").checked, A=DXA(); DXO=DXO||{};
+  /* each table's full list is kept the first time it's filtered, and again if the table is replaced (the web copy loads tables later) */
   const keep=pi=>x=>{const d=dxRec(pidOf(x[pi])); return !(on&&d&&d[5]===1)};
-  Object.keys(DXO.LS).forEach(k=>LS[k]=DXO.LS[k].filter(keep(12)));
-  Object.keys(A).forEach(n=>A[n].L=DXO[n].filter(keep(DXT[n])));
+  let r=DXO.LS; if(!r||r.obj!==LS){r=DXO.LS={obj:LS,G:{},F:{}}}
+  Object.keys(LS).forEach(k=>{if(LS[k]!==r.F[k])r.G[k]=LS[k]; r.F[k]=LS[k]=on?r.G[k].filter(keep(12)):r.G[k]});
+  Object.keys(A).forEach(n=>{const o=A[n]; if(!o||!Array.isArray(o.L))return; let q=DXO[n]; if(!q||q.obj!==o||o.L!==q.F){q=DXO[n]={obj:o,L:o.L}} q.F=o.L=on?q.L.filter(keep(DXT[n])):q.L});
   ALLL=null}
 document.getElementById("hidemf").addEventListener("input",()=>{try{localStorage.setItem("secchi-hidemf",document.getElementById("hidemf").checked?"1":"")}catch(e){} mfApply(); LIMIT=100; render()});
 try{document.getElementById("hidemf").checked=!!localStorage.getItem("secchi-hidemf")}catch(e){}
