@@ -162,7 +162,8 @@
     }
     const pressed = () => { const b = document.querySelector('.tabs button[aria-pressed="true"]'); if (b && phone()) b.scrollIntoView({ inline: "center", block: "nearest" }) };
     new MutationObserver(pressed).observe(document.querySelector(".tabs"), { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
-    if (phone() && __startMode === "map" && !/^#pair=/.test(location.hash)) setTimeout(() => { try { if (!MAPMAX.on) mapMaxSet(true) } catch (e) { } }, 50);
+    /* (the page's own full-screen button also asks the browser for full screen on the next tap; opening the map this way doesn't) */
+    if (phone() && __startMode === "map" && !/^#pair=/.test(location.hash)) setTimeout(() => { try { if (!MAPMAX.on) { const arm = mxArm; mxArm = function () { }; try { mapMaxSet(true) } finally { mxArm = arm } } } catch (e) { } }, 50);
     /* phones: the slide-up list of listings in view */
     let sheetOn = false, sheetT = null;
     function sheetInit() {

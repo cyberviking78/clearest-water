@@ -33,7 +33,8 @@ def run(P, out, threads=4, **q):
             b = (q["west"], q["east"], q["south"], q["north"])
             bl = [tuple(x) for x in e.get("boxes", [])] or [b]
             for k, bb in enumerate(bl):
-                for wf in (True, False): jobs.append((st, i if k == 0 else f"{i}_{k}", bb, wf))
+                # lakes clear by satellite keep only listings on the shore, so they need no waterfront-filter search (water/sat_search.py)
+                for wf in ((False,) if e.get("sat") else (True, False)): jobs.append((st, i if k == 0 else f"{i}_{k}", bb, wf))
     jobs = shard.take(jobs)      # one slice of the searches when the refresh runs as parallel jobs
     done = [0]; lock = threading.Lock(); fails = []
     def job(j):

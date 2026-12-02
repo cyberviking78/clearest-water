@@ -17,3 +17,4 @@ pipeline/up/wcsv/
 
 # HydroLakes deepest points (12 MB), downloaded by hand from Zenodo record 4139695 when water/sat_lakes.py is re-run
 pipeline/water/src/hydrolakes/
+pipeline/water/src/sat_outlines.json

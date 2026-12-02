@@ -944,6 +944,22 @@ ul.lsts li .xtra b{color:var(--ink);font-weight:600}
 .lg i.up{background:var(--up-map);border:2px solid var(--og-dot);box-shadow:0 0 0 1px var(--up-map);border-radius:3px;transform:rotate(45deg)}
 .mc.upc{background:var(--up-map);border-color:var(--og-dot);color:#1d1600}
 .upsub{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+/* lakes clear by satellite (pipeline/water/sat_tab.py) */
+details.sat{margin:8px 16px 12px}
+details.sat summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--lake)}
+.satl{display:grid;gap:6px;margin-top:8px}
+.satr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;padding:7px 10px;border:1px solid var(--rule);border-radius:7px;background:var(--bg);font-size:13.5px}
+.satr small{display:block;color:var(--muted);font-size:12px}
+.satr .v{font-family:var(--mono);font-size:14px;text-align:right;white-space:nowrap}
+.satr .lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;font-weight:600}
+.satr .lk a{color:var(--lake)}
+.satnote{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+
+/* water notes (pipeline/water/water_notes.py) */
+.wage{color:var(--muted)} .wage.old{color:var(--warn);font-weight:600}
+.cy{font-size:11px;font-weight:600;border-radius:4px;padding:0 5px;white-space:nowrap;background:var(--lake-soft);color:var(--lake)}
+.cy.some{background:var(--warn-soft);color:var(--warn)} .cy.freq{background:var(--warn);color:var(--surface)}
+
 /* landscape homes and listing details (pipeline/land) */
 .tt.land{color:var(--land);background:var(--land-soft)}
 .lg i.land{background:var(--land-map);border:2px solid var(--og-dot);width:0;height:0;border-radius:0;background:none;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:12px solid var(--land-map);border-top:0}
@@ -1046,6 +1062,7 @@ ul.lsts li.both{border-color:var(--trail);box-shadow:inset 3px 0 0 var(--lake)}
   <label class="toggle" data-mode="heads" hidden><input id="shrecent" type="checkbox"> Recent flow data only</label>
   <label class="toggle" data-mode="map property" hidden><input id="incnear" type="checkbox"> Include near-the-water listings (MLS waterfront, lot not touching the mapped shore)</label>
   <label class="toggle" data-mode="map" hidden><input id="showwat" type="checkbox" checked> Show the ranked lakes, rivers and springs</label>
+  <label class="toggle" data-mode="map" hidden><input id="showsat" type="checkbox"> Show lakes clear by satellite (not measured)</label>
   <label class="toggle" data-mode="map" hidden><input id="showsh" type="checkbox" checked> Show springhead listings</label>
   <label class="toggle" data-mode="map" hidden><input id="showtr" type="checkbox" checked> Show houses near bike trails</label>
   <label class="toggle" data-mode="map" hidden><input id="showog" type="checkbox" checked> Show old-growth forests and 25+ acre listings near them</label>
@@ -1251,7 +1268,7 @@ li.lz{display:none}
    lists a page at a time as you scroll, and on phones opens on the map with a slide-up list of the listings in view, a single
    scrolling row of tabs and the introductions behind an About button. */
 (function () {
-  const DF = {"LS": "s/data/LS.2ef38fdfce.json", "FSD": "s/data/FSD.c1e14554f8.json", "PR": "s/data/PR.de98191d57.json", "NL": "s/data/NL.1ae254bbf4.json", "NR": "s/data/NR.9f7e65b82e.json", "SH": "s/data/SH.6841f5c625.json", "TR": "s/data/TR.5fadff614f.json", "TR.L": "s/data/TR.L.9c0da18ee8.json", "WT": "s/data/WT.296c8e8b87.json", "CT": "s/data/CT.faaac80b0d.json", "OG": "s/data/OG.b529793fcf.json", "RF": "s/data/RF.d22f5b47fc.json", "RFZ": "s/data/RFZ.d2321dbb0f.json", "ML": "s/data/ML.d19e1733d6.json", "OC": "s/data/OC.7b5101c6cf.json", "FSI": "s/data/FSI.66ebf78d97.json", "FSB": "s/data/FSB.78cb5d532a.json", "MOS": "s/data/MOS.bf9a6864d6.json", "UP": "s/data/UP.c0b078c205.json", "LAND": "s/data/LAND.8ac36584e6.json", "SKY": "s/data/SKY.4773a235a5.json"}, SK = {"LS":{"AL":[],"AR":[],"AZ":[],"CA":[],"CO":[],"CT":[],"DE":[],"FL":[],"GA":[],"IA":[],"ID":[],"IN":[],"MA":[],"MD":[],"ME":[],"MI":[],"MN":[],"MO":[],"MT":[],"NC":[],"ND":[],"NH":[],"NJ":[],"NM":[],"NY":[],"OH":[],"OR":[],"PA":[],"RI":[],"SC":[],"TN":[],"TX":[],"UT":[],"VA":[],"VT":[],"WA":[],"WI":[],"WY":[],"WV":[],"FS":[],"SP":[]},"FSD":{"springs":[],"rivers":[]},"PR":{"AK":[],"AL":[],"AR":[],"AZ":[],"CA":[],"CO":[],"CT":[],"DE":[],"FL":[],"GA":[],"IA":[],"ID":[],"IL":[],"IN":[],"KS":[],"KY":[],"LA":[],"MA":[],"MD":[],"ME":[],"MI":[],"MN":[],"MO":[],"MS":[],"MT":[],"NC":[],"ND":[],"NE":[],"NH":[],"NJ":[],"NM":[],"NV":[],"NY":[],"OH":[],"OK":[],"OR":[],"PA":[],"RI":[],"SC":[],"SD":[],"TN":[],"TX":[],"UT":[],"VA":[],"VT":[],"WA":[],"WI":[],"WY":[],"WV":[]},"NL":[],"NR":[],"SH":{"date":"2026-12-02","prev":"2026-11-25","heads":[],"L":[],"law":{},"n_states":32},"TR":{"date":"2026-12-02","prev":"2026-11-25","trails":[],"L":[]},"WT":{"w":{},"t":{},"n_in_city":26,"n_pts":2186},"CT":{"date":"2026-12-02","prev":"2026-11-25","cities":[],"L":[],"W":[]},"OG":{"date":"2026-12-02","prev":"2026-11-25","first":false,"S":[],"L":[]},"RF":{"date":"2026-12-02","prev":"2026-11-25","first":false,"kinds":[],"og":{},"L":[]},"RFZ":{"core":[],"fog":[],"inland":[],"cloud":[],"maine":[],"alaska":[]},"ML":{"date":"2026-12-02","prev":"2026-11-25","first":false,"nlakes":15422,"K":[],"L":[],"H":[]},"OC":{"date":"2026-12-02","prev":"2026-11-25","first":false,"kdmax":0.37,"k":1.7,"P":[],"M":[],"L":[],"km":{},"kmall":{}},"FSI":[],"FSB":[],"MOS":[],"UP":{"date":"2026-12-02","prev":"2026-11-25","first":false,"minp":750000,"maxp":1250000,"lake_ft":22.0,"river_ntu":1.5,"waters":251,"L":[]},"LAND":{"date":"2026-12-02","prev":"2026-11-25","L":[]},"SKY":{"conus":{},"ak":{},"hi":{}}}, APP = "s/app.a83e93d058.js";
+  const DF = {"LS": "s/data/LS.2ef38fdfce.json", "FSD": "s/data/FSD.c1e14554f8.json", "PR": "s/data/PR.0fd820d6d5.json", "NL": "s/data/NL.1ae254bbf4.json", "NR": "s/data/NR.9f7e65b82e.json", "SH": "s/data/SH.6841f5c625.json", "TR": "s/data/TR.5fadff614f.json", "TR.L": "s/data/TR.L.9c0da18ee8.json", "WT": "s/data/WT.296c8e8b87.json", "CT": "s/data/CT.faaac80b0d.json", "OG": "s/data/OG.b529793fcf.json", "RF": "s/data/RF.d22f5b47fc.json", "RFZ": "s/data/RFZ.d2321dbb0f.json", "ML": "s/data/ML.d19e1733d6.json", "OC": "s/data/OC.7b5101c6cf.json", "FSI": "s/data/FSI.66ebf78d97.json", "FSB": "s/data/FSB.78cb5d532a.json", "MOS": "s/data/MOS.bf9a6864d6.json", "UP": "s/data/UP.c0b078c205.json", "LAND": "s/data/LAND.8ac36584e6.json", "SKY": "s/data/SKY.4773a235a5.json", "SAT": "s/data/SAT.cb6faea7f1.json"}, SK = {"LS":{"AL":[],"AR":[],"AZ":[],"CA":[],"CO":[],"CT":[],"DE":[],"FL":[],"GA":[],"IA":[],"ID":[],"IN":[],"MA":[],"MD":[],"ME":[],"MI":[],"MN":[],"MO":[],"MT":[],"NC":[],"ND":[],"NH":[],"NJ":[],"NM":[],"NY":[],"OH":[],"OR":[],"PA":[],"RI":[],"SC":[],"TN":[],"TX":[],"UT":[],"VA":[],"VT":[],"WA":[],"WI":[],"WY":[],"WV":[],"FS":[],"SP":[]},"FSD":{"springs":[],"rivers":[]},"PR":{"AK":[],"AL":[],"AR":[],"AZ":[],"CA":[],"CO":[],"CT":[],"DE":[],"FL":[],"GA":[],"IA":[],"ID":[],"IL":[],"IN":[],"KS":[],"KY":[],"LA":[],"MA":[],"MD":[],"ME":[],"MI":[],"MN":[],"MO":[],"MS":[],"MT":[],"NC":[],"ND":[],"NE":[],"NH":[],"NJ":[],"NM":[],"NV":[],"NY":[],"OH":[],"OK":[],"OR":[],"PA":[],"RI":[],"SC":[],"SD":[],"TN":[],"TX":[],"UT":[],"VA":[],"VT":[],"WA":[],"WI":[],"WY":[],"WV":[]},"NL":[],"NR":[],"SH":{"date":"2026-12-02","prev":"2026-11-25","heads":[],"L":[],"law":{},"n_states":32},"TR":{"date":"2026-12-02","prev":"2026-11-25","trails":[],"L":[]},"WT":{"w":{},"t":{},"n_in_city":26,"n_pts":2186},"CT":{"date":"2026-12-02","prev":"2026-11-25","cities":[],"L":[],"W":[]},"OG":{"date":"2026-12-02","prev":"2026-11-25","first":false,"S":[],"L":[]},"RF":{"date":"2026-12-02","prev":"2026-11-25","first":false,"kinds":[],"og":{},"L":[]},"RFZ":{"core":[],"fog":[],"inland":[],"cloud":[],"maine":[],"alaska":[]},"ML":{"date":"2026-12-02","prev":"2026-11-25","first":false,"nlakes":15422,"K":[],"L":[],"H":[]},"OC":{"date":"2026-12-02","prev":"2026-11-25","first":false,"kdmax":0.37,"k":1.7,"P":[],"M":[],"L":[],"km":{},"kmall":{}},"FSI":[],"FSB":[],"MOS":[],"UP":{"date":"2026-12-02","prev":"2026-11-25","first":false,"minp":750000,"maxp":1250000,"lake_ft":22.0,"river_ntu":1.5,"waters":251,"L":[]},"LAND":{"date":"2026-12-02","prev":"2026-11-25","L":[]},"SKY":{"conus":{},"ak":{},"hi":{}},"SAT":{"bands":[],"n_cal":682,"L":[]}}, APP = "s/app.3a46ba6c8a.js";
   const HAS = window.__HAS = {}, LOADING = {};
   for (const n in SK) if (!(n in window)) window[n] = JSON.parse(JSON.stringify(SK[n]));
   const phone = () => window.matchMedia("(max-width:760px)").matches;
@@ -1284,7 +1301,7 @@ li.lz{display:none}
       if (c("showsh")) n.push("SH"); if (c("showtr")) n.push("TR.L"); if (c("showog")) n.push("OG"); if (c("showrf")) n.push("RF", "RFZ");
       if (c("showml")) n.push("ML"); if (c("showoc")) n.push("OC"); if (c("showland")) n.push("LAND"); if (c("showct")) n.push("CT", "TR.L");
     }
-    if (c("showup")) n.push("UP"); if (c("geosky")) n.push("SKY");
+    if (c("showup")) n.push("UP"); if (c("geosky")) n.push("SKY"); if (c("showsat")) n.push("SAT");
     return n;
   };
   /* ---- the tab to open: the address (?tab=), else the old #hash or the last tab used; phones open on the map */
@@ -1408,7 +1425,8 @@ li.lz{display:none}
     }
     const pressed = () => { const b = document.querySelector('.tabs button[aria-pressed="true"]'); if (b && phone()) b.scrollIntoView({ inline: "center", block: "nearest" }) };
     new MutationObserver(pressed).observe(document.querySelector(".tabs"), { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
-    if (phone() && __startMode === "map" && !/^#pair=/.test(location.hash)) setTimeout(() => { try { if (!MAPMAX.on) mapMaxSet(true) } catch (e) { } }, 50);
+    /* (the page's own full-screen button also asks the browser for full screen on the next tap; opening the map this way doesn't) */
+    if (phone() && __startMode === "map" && !/^#pair=/.test(location.hash)) setTimeout(() => { try { if (!MAPMAX.on) { const arm = mxArm; mxArm = function () { }; try { mapMaxSet(true) } finally { mxArm = arm } } } catch (e) { } }, 50);
     /* phones: the slide-up list of listings in view */
     let sheetOn = false, sheetT = null;
     function sheetInit() {

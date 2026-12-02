@@ -32,12 +32,17 @@ for key, comid in M.items():
 try:
     PR = json.loads(re.search(r"const PR=(\{.*?\});\n", h, re.S).group(1))
     from collections import Counter
-    dup = {f"{st}|{n}" for st, v in PR.items() for n, c in Counter(norm(e[1]) for e in v if e[0] == "l").items() if c > 1}
+    dup = {f"{st}|{n}" for st, v in PR.items() for n, c in Counter(norm(e[1]) for e in v if e[0] == "l" and "satellite" not in (e[3] or "")).items() if c > 1}
     CY = {k: v for k, v in CY.items() if k not in dup}
 except AttributeError: pass
 data = "const CY=" + json.dumps(CY, separators=(",", ":")) + ";\n"
+UPGRADE = [('''${r[0]==="l"?cyChip(k,r[1]):""}''', '''${r[0]==="l"&&!/satellite/.test(r[3]||"")?cyChip(k,r[1]):""}'''),     # satellite lakes (sat_search.py)
+           ('''${w.t==="lake"?cyChip(w.st,w.n):""}''', '''${w.t==="lake"&&!/satellite/.test(w.v||"")?cyChip(w.st,w.n):""}''')]
 if "function cyFor(" in h:
-    h = re.sub(r"const CY=\{.*?\};\n", lambda m: data, h, count=1, flags=re.S); open(page, "w").write(h); print("water notes data refreshed:", len(CY), "lakes"); sys.exit()
+    h = re.sub(r"const CY=\{.*?\};\n", lambda m: data, h, count=1, flags=re.S)
+    for a, b in UPGRADE:
+        if a in h: h = h.replace(a, b)
+    open(page, "w").write(h); print("water notes data refreshed:", len(CY), "lakes"); sys.exit()
 def rep(old, new, count=1):
     global h
     assert h.count(old) == count, f"{h.count(old)}x: {old[:100]}"
@@ -67,10 +72,10 @@ rep('''${r.lq?` · <a href="https://lakequality.org${esc(r.lq)}" target="_blank"
     '''${r.lq?` · <a href="https://lakequality.org${esc(r.lq)}" target="_blank" rel="noopener">LakeQuality</a>`:""}${cyChip(k,r.n)}</small></div><div class="val"><b>${r.ft.toFixed(1)}</b>''')
 # Property tab: years and algae beside the clarity figure
 rep('''r[2]?`#${r[2]} ${r[0]==="l"?"clearest lake":"clearest river"} · ${esc(r[3])}`:"Known for clear water · not measured"}''',
-    '''r[2]?`#${r[2]} ${r[0]==="l"?"clearest lake":"clearest river"} · ${esc(r[3])}${wAge(k,r[0],r[1])}${r[0]==="l"?cyChip(k,r[1]):""}`:"Known for clear water · not measured"}''')
+    '''r[2]?`#${r[2]} ${r[0]==="l"?"clearest lake":"clearest river"} · ${esc(r[3])}${wAge(k,r[0],r[1])}${r[0]==="l"&&!/satellite/.test(r[3]||"")?cyChip(k,r[1]):""}`:"Known for clear water · not measured"}''')
 # map popups
 rep('''${w.dist!=null?`, ${w.dist} m from shore`:""}${w.fr?fsiWord(fsiRow(w.fr)):""})</span>`).join("<br>");''',
-    '''${w.dist!=null?`, ${w.dist} m from shore`:""}${w.fr?fsiWord(fsiRow(w.fr)):""}${w.t==="lake"||w.t==="river"?wAge(w.st,w.t,w.n):""})</span>${w.t==="lake"?cyChip(w.st,w.n):""}`).join("<br>");''')
+    '''${w.dist!=null?`, ${w.dist} m from shore`:""}${w.fr?fsiWord(fsiRow(w.fr)):""}${w.t==="lake"||w.t==="river"?wAge(w.st,w.t,w.n):""})</span>${w.t==="lake"&&!/satellite/.test(w.v||"")?cyChip(w.st,w.n):""}`).join("<br>");''')
 # Upscale: water rows and popups
 rep('''<small>${esc(x0[3])}${x0[20]?` · ${esc(x0[20])} Co.`:""}</small>''',
     '''<small>${esc(x0[3])}${x0[0]==="l"||x0[0]==="r"?wAge(x0[2],x0[0],x0[1]):""}${x0[20]?` · ${esc(x0[20])} Co.`:""}${x0[0]==="l"||x0[0]==="m"?cyChip(x0[2],x0[1]):""}</small>''')

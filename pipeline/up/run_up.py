@@ -19,7 +19,7 @@ P = json.load(open(os.path.join(ROOT, "props.json")))
 def val(e):
     m = re.search(r"([\d.]+)\s*(ft|NTU)", str(e.get("v") or "")); return (float(m.group(1)), m.group(2)) if m else (None, None)
 def qualifies(e):
-    if e.get("skip"): return False
+    if e.get("skip") or e.get("sat"): return False      # satellite estimates aren't measured clarity
     x, u = val(e)
     return (e.get("t") == "lake" and u == "ft" and x >= LAKE_FT) or (e.get("t") == "river" and u == "NTU" and x < RIVER_NTU)
 PU = {g: [e if qualifies(e) else {"skip": True} for e in v] for g, v in P.items()}
