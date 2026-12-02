@@ -477,3 +477,39 @@ https://cyberviking78.github.io/clearest-water/export/. pipeline/fixes/my_locati
   syncs the claude.ai artifact, sends the satellite file and the full report.
 - export/make_kml.py: a "Landscape homes" folder in the Google Earth file and a sixth My Maps layer (score 7+); "New this week"
   in the descriptions comes from first_seen.json.
+
+## Freshness, the web copy's new build, and better water data (Dec 2, 2026)
+- GitHub's actions moved to their Node 24 versions (checkout v7, setup-python v7, upload-artifact v7, download-artifact v8);
+  GitHub had begun warning that the Node 20 ones would stop working.
+- ci/health.py runs after every refresh and writes ci/health.json (and a 30-day ci/health_history.json): it flags Redfin
+  answering with far fewer homes than usual (under 60% of the last week's median) or with photos, descriptions, prices or house
+  sizes missing (the feed's format changed: pipeline/rfjson.py), failed steps, failed searches, and map checks piling up. The
+  daily Claude task passes problems on to Chad.
+- heads/match.py: a permit-service timeout (TCEQ, the Florida water districts) no longer stops the Springheads step; the listing
+  keeps the last refresh's permits.
+- The web copy (mapbuild/make_site.py -> site/build_site.py) is now a small page plus files in s/: s/lib.<hash>.js (Leaflet,
+  MarkerCluster, TopoJSON), s/app.<hash>.js (the page's code with its data tables declared but empty) and s/data/<table>.<hash>.json
+  (one file per table; the trail table is split into its trail list TR and listings TR.L). site/loader.js loads only what the
+  opening tab needs (the Lakes tab: nothing beyond the page; the map: the water listings first, then the layers that are switched
+  on), loads other tabs' tables when they're opened, and clears the page's caches when a table arrives (__afterLoad). The tables
+  it needs per tab come from instrumenting every tab and map layer (Dec 2). It also
+    - keeps the tab, every filter and the map view in the address (?tab=land&st=CO&lfeat=creek, &at=lat,lon,zoom), so a view can
+      be bookmarked or sent; the old #map, #landscape and similar links still work;
+    - draws a closed list's entries only when it's opened, and loads the next 100 rows as you scroll to the end;
+    - on phones (760 px or narrower): opens on the map, full screen, with a slide-up list of the listings in view (nearest the
+      centre first, up to 120, tap one to open it on the map); one scrolling row of tabs; the introductions and "How it works"
+      sections behind an About button.
+  The look is unchanged (site/site.css adds only the phone pieces). If the split can't match the page (a pattern it relies on
+  changed), make_site.py publishes the old one-file page and the run log says so. The claude.ai artifact stays one file.
+- water/water_notes.py: the years behind each clarity figure on the Property tab, the map popups and Upscale ("measured
+  2000-2023"; amber "last measured 2012" when the newest reading is ten or more years old), and each large lake's algae-bloom
+  history from EPA CyAN (EnviroAtlas Cyanobacteria Index, 2,196 lakes; share of weekly satellite images with cyanobacteria,
+  2017-2021 average, and 2008-2011): rare under 5%, some 5-20%, frequent 20%+. Matched by location (water/cyan_match.py, run on a
+  GitHub runner: the lake's map dot inside the CyAN outline), not by name; 175 of the Lakes tab's lakes have a record.
+- water/sat_lakes.py and water/sat_tab.py: lakes clear by satellite. LimnoSat-US summer colour (wild/lake_color.json) for every
+  lake placed by its HydroLakes deepest point (water/src/hydrolakes/, Zenodo 4139695), calibrated on the 682 measured lakes it
+  could be matched to: 470-490 nm reads about 21-32 ft (median 25), 490-500 nm about 16-22 ft (median 19); 96% of measured lakes
+  in those bands are 15 ft or clearer. Every unmeasured lake of 500 nm or bluer (8+ summer images) is listed under its state on the
+  Lakes tab ("N more lakes look clear from space") with the estimate, size and name from NHD medium-resolution waterbodies (layer
+  10; src/sat_names.json), and links to the satellite view and Zillow's waterfront listings around it; a map layer shows them too.
+  Not yet in the property search: these lakes need shorelines and Redfin search boxes like the measured ones (next step).

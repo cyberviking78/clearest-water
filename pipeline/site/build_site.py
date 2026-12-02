@@ -15,7 +15,7 @@ classic one-file page instead, so the site never breaks because of this step.
 Usage: imported by make_site.py: build(html, repo_dir)"""
 import glob, hashlib, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-LAZY = ["LS", "FSD", "PR", "NL", "NR", "SH", "TR", "WT", "CT", "OG", "RF", "RFZ", "ML", "OC", "FSI", "FSB", "MOS", "UP", "LAND", "SKY"]
+LAZY = ["LS", "FSD", "PR", "NL", "NR", "SH", "TR", "WT", "CT", "OG", "RF", "RFZ", "ML", "OC", "FSI", "FSB", "MOS", "UP", "LAND", "SKY", "SAT"]
 def _h(b): return hashlib.sha1(b if isinstance(b, bytes) else b.encode()).hexdigest()[:10]
 def _skel(o):
     """what a table looks like before its file arrives: same top-level keys, lists and maps empty, small values kept"""
@@ -34,6 +34,7 @@ def build(h, repo):
     # ---- pull the data tables out of the code
     data, out, i = {}, [], 0
     for n in LAZY:
+        if n == "SAT" and "const SAT=" not in code: continue          # added by water/sat_tab.py
         ms_ = list(re.finditer(r"(?m)^const " + n + r"=", code))
         assert len(ms_) == 1, f"table {n} found {len(ms_)} times"; m = ms_[0]
         s = m.end(); o, e = json.JSONDecoder().raw_decode(code[s:])
