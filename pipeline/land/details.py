@@ -18,7 +18,7 @@ KEEP_DAYS = 60        # a home not seen for this long is forgotten
 
 # ---- features named in the description. Each: code, label, pattern. Street, subdivision and place names are left out where
 # they'd otherwise match ("Bear Creek Rd", "Cliffside Estates").
-PLACE = r"(?!\s+(?:rd|road|dr|drive|ln|lane|way|ct|court|blvd|ave|avenue|st|street|pkwy|parkway|hwy|highway|trl|trail|cir|circle|pl|place|subdivision|sub|estates|village|ranch|farms?|elementary|middle|high|school|schools|golf|club|country|plaza|shopping|mall|township|twp|landing|crossing|commons|park|hills|heights|pointe?|community|hoa|addition|acres|area|district)\b)"
+PLACE = r"(?!\s+(?:rd|road|dr|drive|ln|lane|way|ct|court|blvd|ave|avenue|st|street|pkwy|parkway|hwy|highway|trl|trail|cir|circle|pl|place|subdivision|sub|estates|village|ranch|farms?|elementary|middle|high|school|schools|golf|club|country|plaza|shopping|mall|township|twp|landing|crossing|commons|park|hills|heights|pointe?|community|hoa|addition|acres|area|district|trail|trails|nature|preserve|greenway|trout|marina|apartments|condominiums|condos|resort|lodge|church|cemetery|library|center|centre|academy|hospital|dam)\b)"
 TAGS = [
     ("ov", "Over the creek", r"\b(?:built|sits?|sitting|perched|cantilevered|suspended|spans?|spanning|straddl\w*)\s+(?:over|above|across)\s+(?:a|the)\s+(?:creek|stream|brook|waterfall|falls)\b"
                              r"|\b(?:creek|stream|brook)\s+(?:runs|flows|passes|meanders)\s+(?:right\s+)?(?:under|beneath|below)\s+(?:the\s+)?(?:house|home|deck|cabin|structure|living)"),
@@ -30,7 +30,8 @@ TAGS = [
     ("bl", "Bluff, cliff or ravine", r"\b(?:bluffs?|cliffs?|cliffside|cliff[- ]top|gorge|ravine)\b" + PLACE),
     ("st", "Stone or timber frame", r"\btimber[- ]?fram\w*|\bpost[- ](?:and|&|n)[- ]beam\b|\bstone\s+(?:house|home|cottage|exterior|construction|masonry)\b|\b(?:native|field|natural)\s?stone\s+(?:house|home|cottage|exterior)\b|\bbuilt\s+(?:of|from|with)\s+(?:native\s+|natural\s+|local\s+)?(?:stone|fieldstone|timbers?)\b"),
     ("gl", "Walls of glass", r"\bwalls?\s+of\s+(?:glass|windows)\b|\bfloor[- ]to[- ]ceiling\s+(?:windows|glass)\b|\bwindow\s+walls?\b|\bglass\s+walls?\b"),
-    ("ar", "Architect-designed", r"\barchitect[- ]designed\b|\bdesigned\s+by\s+(?:the\s+)?(?:renowned|noted|award[- ]winning|acclaimed|famed|famous|celebrated|well[- ]known|local\s+)?\s*architect|\baward[- ]winning\s+(?:architect|design|architecture|home)\b|\barchitecturally\s+significant\b|\barchitectural\s+(?:gem|masterpiece|significance|treasure|landmark)\b|\bmid[- ]century\s+modern\b|\bmodernist\b"),
+    ("ar", "Architect-designed", r"\barchitect[- ]designed\b|\bdesigned\s+by\s+(?:the\s+)?(?:renowned|noted|award[- ]winning|acclaimed|famed|famous|celebrated|well[- ]known|local\s+)?\s*architect|\baward[- ]winning\s+(?:architect|design|architecture|home)\b|\barchitecturally\s+significant\b|\barchitectural\s+(?:gem|masterpiece|significance|treasure|landmark)\b"),
+    ("mc", "Mid-century modern", r"\bmid[- ]?century\s+modern\b|\bmodernist\b"),
     ("fl", "Frank Lloyd Wright or organic", r"\bfrank\s+lloyd\s+wright\b|\blloyd\s+wright\b|\busonian\b|\bprairie[- ]style\b|\borganic\s+(?:architecture|design|modern\w*)\b|\btaliesin\b|\bwright[- ](?:inspired|influenced|style|esque)\b|\bfay\s+jones\b|\bbruce\s+goff\b|\bjohn\s+lautner\b"),
     ("ct", "Cantilevered", r"\bcantilever\w*"),
     ("hs", "Built into the hillside", r"\bbuilt\s+into\s+(?:the\s+)?(?:hill|hillside|mountain|mountainside|rock|bluff|slope|landscape|earth)\b|\bearth[- ](?:sheltered|bermed|contact)\b|\bnestled\s+into\s+(?:the\s+)?(?:hill|hillside|mountainside|rock)\b|\bunderground\s+home\b"),
@@ -50,12 +51,17 @@ def sentence(text, a, b, n=200):
     if len(t) > n:     # keep the match in view
         c = (a + b) // 2 - s; lo = max(0, min(len(t) - n, c - n // 2)); t = ("…" if lo else "") + t[lo:lo + n].strip() + ("…" if lo + n < len(t) else "")
     return t
+# a "waterfall" that is a kitchen island, a shower head or a pool feature isn't one; Boulder, Colorado isn't a boulder
+NOT_FALLS = re.compile(r"island|counter|quartz|granite|marble|shower|faucet|rainfall|pool|\bspa\b|hot\s?tub|koi|fountain|kitchen|bath|vanity|edge|tile|sink", re.I)
 def mine(text):
     """{code: sentence} for the features a description names"""
     out = {}
     for c, _, rx in TAGRX:
         for m in rx.finditer(text):
             if c == "cr" and re.search(r"\b(?:no|not|nor)\b[^.]{0,20}$", text[max(0, m.start() - 25):m.start()], re.I): continue
+            if c == "wf" and NOT_FALLS.search(text[max(0, m.start() - 40):m.end() + 40]): continue
+            if c == "rk" and m.group(0) == "Boulder" and not re.search(r"(?:^|[.!?|]\s*)$", text[:m.start()]): continue
+            if c == "cr" and re.match(r"brook\s+trout", text[m.start():m.end() + 7], re.I): continue
             out[c] = sentence(text, m.start(), m.end()); break
     if "ov" in out: out.pop("cr", None)
     return out

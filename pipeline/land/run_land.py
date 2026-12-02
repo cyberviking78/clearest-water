@@ -72,6 +72,7 @@ WF = CK.nearest(W, cands, 3000); SP = CK.nearest(S, cands, 1000)
 LAND = []
 for p, la, lo in cands:
     f = info[p]; hm = H.get(p); feat = hm["feat"] if hm else {}
+    if (f.get("price") or 0) > 1250000: continue          # the site's ceiling (the Upscale tab's top); springhead searches have none
     tot, w, k, g, F, kr = LSC.score(C.get(p), feat, f.get("ac"), WF.get(p), SP.get(p), f.get("ty") or "h")
     if not LSC.qualifies(tot, w, kr): continue
     tabs = sorted({n for n, _ in site.get(p, [])})

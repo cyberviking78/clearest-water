@@ -41,7 +41,7 @@ def fl_permits(lon, lat, r_m=400):
 TCEQ = "https://gisweb.tceq.texas.gov/arcgis/rest/services/WaterRights/WaterRightsViewer/MapServer"
 def tx_rights(lon, lat, r_m=800):
     out = []
-    for f in _q(TCEQ + "/3", lon, lat, r_m):
+    for f in _q(TCEQ + "/3", lon, lat, r_m):     # raises if the TCEQ service is down; match.py keeps the last refresh's answer
         a = f["attributes"]; out.append(dict(agency="TCEQ", id=a.get("WR_ID"), type=a.get("WR_TYPE_NO"), kind=a.get("TYPE")))
     gcd = None
     try:

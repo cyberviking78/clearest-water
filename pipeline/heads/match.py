@@ -56,12 +56,21 @@ for c in C:
     res["vent_owner_gov"] = vgov
     out.append(res)
     print(st, c["city"], c["price"], "tier", res["tier"], s["name"], "mag", s["mag"], flush=True)
-# permits / rights near the vent of each matched spring
+# permits / rights near the vent of each matched spring. If a permit service is down, keep what the last refresh found for that
+# listing (Dec 2, 2026: a TCEQ timeout used to stop the whole Springheads step)
+try: OLD = {m.get("url"): m for m in json.load(open("matches.json"))}
+except Exception: OLD = {}
 for r in out:
-    if r["st"] == "FL":
-        r["permits"] = permits.fl_permits(r["vlon"], r["vlat"], 400)
-    elif r["st"] == "TX":
-        rights, gcd = permits.tx_rights(r["vlon"], r["vlat"], 800); r["permits"] = rights; r["gcd"] = gcd
+    try:
+        if r["st"] == "FL":
+            r["permits"] = permits.fl_permits(r["vlon"], r["vlat"], 400)
+        elif r["st"] == "TX":
+            rights, gcd = permits.tx_rights(r["vlon"], r["vlat"], 800); r["permits"] = rights; r["gcd"] = gcd
+    except Exception as e:
+        o = OLD.get(r.get("url")) or {}
+        print("permit service error", r["st"], str(e)[:120], "- keeping the last refresh's answer" if o else "", flush=True)
+        if "permits" in o: r["permits"] = o["permits"]
+        if "gcd" in o: r["gcd"] = o["gcd"]
 json.dump(out, open("matches.json", "w"), default=str)
 import collections
 print(len(out), "matches", collections.Counter((r["st"], r["tier"]) for r in out))
