@@ -5,7 +5,8 @@ b = urllib.request.urlopen(urllib.request.Request("https://enviroatlas.epa.gov/d
 zipfile.ZipFile(io.BytesIO(b)).extractall("fgdb"); print(os.listdir("fgdb"))
 import pyogrio, shapely
 from shapely import Point
-gdb = [os.path.join("fgdb", d) for d in os.listdir("fgdb") if d.endswith(".gdb")][0]
+gdb = [r for r, ds, fs in os.walk("fgdb") if r.endswith(".gdb")] or [os.path.join("fgdb", d) for d in os.listdir("fgdb")]
+gdb = gdb[0]; print("gdb", gdb, os.listdir(gdb)[:8])
 print(pyogrio.list_layers(gdb))
 lay = pyogrio.list_layers(gdb)[0][0]
 df = pyogrio.read_dataframe(gdb, layer=lay).to_crs(4326)
