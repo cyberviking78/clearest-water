@@ -1,26 +1,26 @@
 {
- "date": "2026-12-01",
- "run": "46648232121",
+ "date": "2026-12-02",
+ "run": "46848339804",
  "steps": {
   "waters": {
    "ok": true,
    "minutes": 0.3,
    "last": [
-    "FS: 419 listings (2s)",
+    "FS: 420 listings (2s)",
     "SP: 145 listings (1s)",
-    "DONE 2026-12-01: 2268 listings, 28 new since 2026-11-27, 101 gone"
+    "DONE 2026-12-02: 2264 listings, 11 new since 2026-12-01, 21 gone"
    ],
    "error": null
   },
   "springheads": {
-   "ok": true,
-   "minutes": 13.9,
+   "ok": false,
+   "minutes": 18.5,
    "last": [
-    "> sh_tab.py /home/runner/work/clearest-water/clearest-water/pipeline/page.html sh.json",
-    "data refreshed",
-    "HEADS DONE 2026-12-01: 21 springhead listings, 1 new since 2026-11-27"
+    "AL Hayden 1299000 tier 3 M 5 Faust Spring mag 4",
+    "UT Heber City 2650000 tier 1 (D- 3- 5)29bab-S1 mag 4",
+    "AZ Dugas 775000 tier 3 A-11-05 21Ada Unsurv mag 4"
    ],
-   "error": null
+   "error": "subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3', '-W', 'ignore', 'match.py']' returned non-zero exit status 1."
   },
   "trails": {
    "ok": true,
@@ -28,7 +28,7 @@
    "last": [
     "> tr_tab.py /home/runner/work/clearest-water/clearest-water/pipeline/page.html tr.json",
     "trails data refreshed",
-    "TRAILS DONE 2026-12-01: 14008 trail-side houses, 227 new since 2026-11-27, 629 gone"
+    "TRAILS DONE 2026-12-02: 13945 trail-side houses, 165 new since 2026-12-01, 285 gone"
    ],
    "error": null
   },
@@ -36,7 +36,7 @@
    "ok": true,
    "minutes": 0.0,
    "last": [
-    "WT DONE: 2194 water/springhead listings; within 400 m of a trail 55, 800 m 105, 1 mile 166; 23 trail-side houses also on the water; 24 inside big cities"
+    "WT DONE: 2191 water/springhead listings; within 400 m of a trail 54, 800 m 105, 1 mile 164; 22 trail-side houses also on the water; 26 inside big cities"
    ],
    "error": null
   },
@@ -46,26 +46,26 @@
    "last": [
     "> ct_tab.py /home/runner/work/clearest-water/clearest-water/pipeline/page.html ct.json",
     "cities data refreshed",
-    "CITIES DONE 2026-12-01: 5285 city trail-side houses, 103 new since 2026-11-27, 270 gone, 0 with water and trail access"
+    "CITIES DONE 2026-12-02: 5274 city trail-side houses, 57 new since 2026-12-01, 110 gone, 0 with water and trail access"
    ],
    "error": null
   },
   "old_growth": {
    "ok": true,
-   "minutes": 1.7,
+   "minutes": 2.8,
    "last": [
     "1404 search cells in 42 states",
-    "OG DONE 2026-12-01: 372 listings of 25+ acres near 154 of 392 old-growth forests; 141 of 50+ acres; 19 bordering or inside; 5 new since 2026-11-27; 9 gone; size 502 KB",
+    "OG DONE 2026-12-02: 371 listings of 25+ acres near 155 of 392 old-growth forests; 138 of 50+ acres; 18 bordering or inside; 4 new since 2026-12-01; 5 gone; size 501 KB",
     "old-growth data refreshed"
    ],
    "error": null
   },
   "rainforest": {
    "ok": true,
-   "minutes": 0.6,
+   "minutes": 0.8,
    "last": [
     "1045 search cells",
-    "RAIN DONE 2026-12-01: 342 listings of 25+ acres in rainforest country; 154 of 50+ acres; 189 with a creek, 18 with a pond; by zone {'alaska': 3, 'core': 166, 'fog': 77, 'inland': 10, 'maine': 86}; 1 new since 2026-11-28; 15 gone",
+    "RAIN DONE 2026-12-02: 341 listings of 25+ acres in rainforest country; 151 of 50+ acres; 188 with a creek, 19 with a pond; by zone {'alaska': 3, 'core': 169, 'fog': 74, 'inland': 10, 'maine': 85}; 4 new since 2026-12-01; 5 gone",
     "rainforest data refreshed"
    ],
    "error": null
@@ -75,7 +75,7 @@
    "minutes": 1.0,
    "last": [
     "dropped GNIS reservoirs: ['Beaver Brook Number 2 Reservoir', 'Pacific Placer Reservoir', 'Aurora-Rampart Reservoir']",
-    "ML DONE 2026-12-01: 1679 listings (598 on the shore) at 626 of 15422 wild lakes (99 unnamed); 893 houses, 786 land; 25 new since 2026-11-28; 103 gone",
+    "ML DONE 2026-12-02: 1657 listings (589 on the shore) at 623 of 15422 wild lakes (98 unnamed); 879 houses, 778 land; 14 new since 2026-12-01; 36 gone",
     "mountain lake data refreshed"
    ],
    "error": null
@@ -84,8 +84,8 @@
    "ok": true,
    "minutes": 0.0,
    "last": [
-    "340 waterfront-marked listings in the cells",
-    "OC DONE 2026-12-01: 33 oceanfront listings (4 houses, 29 land) on 4808 km of clear open coast; 1 new since 2026-11-28; by state {'CA': 2, 'FL': 4, 'MA': 2, 'NC': 6, 'OR': 19}",
+    "337 waterfront-marked listings in the cells",
+    "OC DONE 2026-12-02: 33 oceanfront listings (4 houses, 29 land) on 4808 km of clear open coast; 0 new since 2026-12-01; by state {'CA': 2, 'FL': 4, 'MA': 2, 'NC': 6, 'OR': 19}",
     "oceanfront data refreshed"
    ],
    "error": null
@@ -95,7 +95,7 @@
    "minutes": 0.1,
    "last": [
     "PREFETCH DONE 2698 of 2698 failed 0",
-    "UP DONE 2026-12-01: 506 houses at $750k-1.25M (270 on the water): lakes 51, Great Lakes 76, rivers 88, wild lakes 291; 8 new since 2026-11-29; 32 gone",
+    "UP DONE 2026-12-02: 497 houses at $750k-1.25M (265 on the water): lakes 51, Great Lakes 74, rivers 88, wild lakes 284; 4 new since 2026-12-01; 13 gone",
     "upscale data refreshed"
    ],
    "error": null
@@ -106,5 +106,9 @@
   "id=\"geosky\"": true,
   "How the wild lake search works": true,
   "found through LakeQuality": true
+ },
+ "maps export": {
+  "ok": true,
+  "last": "maps export: 1-waters 1325, 2-springheads 1345, 3-listings 1464, 4-upscale 265, 5-spring-looks 281 | Earth file: 0.3 MB"
  }
 }
