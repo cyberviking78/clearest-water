@@ -181,16 +181,110 @@ def nearest(points, cands, maxd):
     C = np.array([[c[1], c[2]] for c in cands]); d, i = T.query(xyz(C[:, 0], C[:, 1]), distance_upper_bound=maxd / 6371000)
     return {c[0]: [round(float(dd) * 6371000), points[ii][2]] for c, dd, ii in zip(cands, d, i) if np.isfinite(dd)}
 
+# ---------------------------------------------------------------- flood zones, public land, wildfire, building outlines (Dec 2, 2026)
+FLOOD = "https://services.arcgis.com/P3ePLMYs2RVChkJx/ArcGIS/rest/services/USA_Flood_Hazard_Reduced_Set_gdb/FeatureServer/0/query"
+PADUS = "https://services.arcgis.com/v01gqwM5QqNysAAi/ArcGIS/rest/services/Manager_Type_PADUS/FeatureServer/0/query"
+WHP = "https://imagery.geoplatform.gov/iipp/rest/services/Fire_Aviation/USFS_EDW_RMRS_WildfireHazardPotentialClassified/ImageServer/identify"
+STRUCT = "https://services2.arcgis.com/FiaPA4ga0iQKduv3/ArcGIS/rest/services/USA_Structures_View/FeatureServer/0/query"
+def at_point(lat, lon, dist=0, **kw):
+    q = {"geometry": f"{lon:.6f},{lat:.6f}", "geometryType": "esriGeometryPoint", "inSR": 4326, "spatialRel": "esriSpatialRelIntersects",
+         "returnGeometry": "false", "f": "json", **kw}
+    if dist: q.update(distance=round(dist), units="esriSRUnit_Meter")
+    return q
+def arc(url, q):
+    d = http(url, urllib.parse.urlencode(q).encode(), "application/x-www-form-urlencoded", timeout=90)
+    if "error" in d: raise RuntimeError(str(d["error"])[:200])
+    return [f.get("attributes") or {} for f in d.get("features", [])], d
+def flood_code(a):
+    """FEMA flood map class, most serious first: 5 regulatory floodway, 4 1%-annual-chance (100-year) zone, 3 future-conditions 1%,
+    2 0.2%-annual-chance (500-year), 1 reduced risk behind a levee"""
+    s = (a.get("esri_symbology") or "").lower()
+    if "floodway" in s: return 5
+    if s.startswith("1%"): return 4
+    if "future" in s: return 3
+    if s.startswith("0.2%"): return 2
+    if "levee" in s: return 1
+    return 4 if (a.get("FLD_ZONE") or "")[:1] in ("A", "V") else 2
+def flood(lat, lon, r):
+    """-> [class at the map point, zone at the point, worst class on the lot (within its reach), zone there]"""
+    near, _ = arc(FLOOD, at_point(lat, lon, min(r, 150), outFields="FLD_ZONE,esri_symbology"))
+    if not near: return [0, "", 0, ""]
+    w = max(near, key=flood_code)
+    pt, _ = arc(FLOOD, at_point(lat, lon, outFields="FLD_ZONE,esri_symbology"))
+    p = max(pt, key=flood_code) if pt else None
+    return [flood_code(p) if p else 0, (p or {}).get("FLD_ZONE") or "", flood_code(w), w.get("FLD_ZONE") or ""]
+PUB_WHERE = "Category='Fee' AND Own_Type NOT IN ('PVT','UNK')"
+def pubrow(a): return [a.get("Unit_Nm") or a.get("Loc_Nm") or "", a.get("Own_Type") or "", a.get("Mang_Name") or "", a.get("Pub_Access") or "", round(a.get("GIS_Acres") or 0), a.get("Des_Tp") or ""]
+def publand(lat, lon, r):
+    """public or conservation land (PAD-US fee ownership, not private): [2 borders the lot or surrounds it / 1 within 1 km / 0, name,
+    owner type, manager, public access (OA open, RA restricted, XA closed), acres, designation] for the largest such area"""
+    flds = "Unit_Nm,Loc_Nm,Own_Type,Mang_Name,Pub_Access,GIS_Acres,Des_Tp"
+    for tier, d in ((2, min(r + 15, 400)), (1, 1000)):
+        A, _ = arc(PADUS, at_point(lat, lon, d, where=PUB_WHERE, outFields=flds))
+        if A: return [tier] + pubrow(max(A, key=lambda a: a.get("GIS_Acres") or 0))
+    return [0, "", "", "", "", 0, ""]
+def wildfire(lat, lon):
+    """USFS Wildfire Hazard Potential 2023 class at the point: 1 very low .. 5 very high, 6 non-burnable, 7 water; 0 no data"""
+    d = http(WHP + "?" + urllib.parse.urlencode({"geometry": json.dumps({"x": round(lon, 6), "y": round(lat, 6), "spatialReference": {"wkid": 4326}}),
+             "geometryType": "esriGeometryPoint", "returnGeometry": "false", "returnCatalogItems": "false", "f": "json"}), timeout=60)
+    if "error" in d: raise RuntimeError(str(d["error"])[:200])
+    try: v = int(float(d.get("value")))
+    except (TypeError, ValueError): v = 0
+    return v if 0 <= v <= 7 else 0
+def building_creek(lat, lon):
+    """the house's outline (FEMA USA Structures) and the nearest natural stream to it: [found 0/1, sq ft, metres from the outline
+    to the stream (0: the stream runs under it), stream name, year-round 0/1]"""
+    q = at_point(lat, lon, 70, outFields="OCC_CLS,SQFEET"); q.update(returnGeometry="true", outSR=4326, geometryPrecision=6)
+    d = http(STRUCT, urllib.parse.urlencode(q).encode(), "application/x-www-form-urlencoded", timeout=90)
+    if "error" in d: raise RuntimeError(str(d["error"])[:200])
+    kx = 111320 * math.cos(math.radians(lat)); ky = 110540
+    loc = lambda pts: np.array([((x - lon) * kx, (y - lat) * ky) for x, y in pts], dtype=float)
+    best = None
+    for f in d.get("features", []):
+        rings = [loc(r) for r in (f.get("geometry") or {}).get("rings", []) if len(r) > 2]
+        if not rings: continue
+        r0 = rings[0]; x, y = r0[:, 0], r0[:, 1]; j = np.roll(np.arange(len(r0)), 1)
+        inside = bool(np.sum(((y > 0) != (y[j] > 0)) & (0 < (x[j] - x) * (0 - y) / np.where(y[j] - y == 0, 1e-9, y[j] - y) + x)) % 2)
+        dd = 0.0 if inside else float(seg_dist(0, 0, np.hstack([r0[:-1], r0[1:]])).min())
+        res = (f.get("attributes") or {}).get("OCC_CLS") == "Residential"
+        key = (dd > 0, not res, dd)
+        if dd <= 35 and (best is None or key < best[0]): best = (key, rings, (f.get("attributes") or {}).get("SQFEET"))
+    if not best: return [0, None, None, "", 0]
+    rings = best[1]; pts = np.vstack(rings)
+    w_, s_ = lon + pts[:, 0].min() / kx - 0.003, lat + pts[:, 1].min() / ky - 0.003
+    e_, n_ = lon + pts[:, 0].max() / kx + 0.003, lat + pts[:, 1].max() / ky + 0.003
+    bd = None
+    for f in nhd_query(6, (w_, s_, e_, n_), "gnis_name,fcode"):
+        a = f["attributes"]; fc = a.get("fcode")
+        if fc not in STREAM: continue
+        for path in (f.get("geometry") or {}).get("paths", []):
+            p = loc(path)
+            if len(p) < 2: continue
+            segs = np.hstack([p[:-1], p[1:]])
+            # crossing: any stream vertex inside the outline, or the smallest distance from outline vertices and edges
+            dmin = min(min(float(seg_dist(vx, vy, segs).min()) for vx, vy in r) for r in rings)
+            r0 = rings[0]; x, y = r0[:, 0], r0[:, 1]; j = np.roll(np.arange(len(r0)), 1)
+            for px, py in p:
+                if np.sum(((y > py) != (y[j] > py)) & (px < (x[j] - x) * (py - y) / np.where(y[j] - y == 0, 1e-9, y[j] - y) + x)) % 2: dmin = 0.0; break
+            if bd is None or dmin < bd[0]: bd = (dmin, (a.get("gnis_name") or "").strip(), 1 if fc == 46006 else 0)
+    sq = best[2]
+    return [1, round(sq) if sq else None, round(bd[0], 1) if bd else None, bd[1] if bd else "", bd[2] if bd else 0]
+
 # ---------------------------------------------------------------- run
-def run(cands, threads=8, budget_min=None, parts="nre"):
-    """cands: [[pid, lat, lon], ...]; parts: which checks to run (n streams and ponds, r rock, e terrain). Fills checks.json."""
+PARTS_ALL = "nrefpwb"
+def run(cands, threads=8, budget_min=None, parts=PARTS_ALL):
+    """cands: [[pid, lat, lon, acres?], ...]; parts: which checks to run (n streams and ponds, r rock, e terrain, f flood zone,
+    p public land, w wildfire, b building outline against the stream: only where a stream runs within 60 m). Fills checks.json."""
     t0 = time.time()
     C = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
     MUI = json.load(open(MU)) if os.path.exists(MU) else {}
     moved = lambda c, lat, lon: abs(c["ll"][0] - lat) > 3e-4 or abs(c["ll"][1] - lon) > 3e-4
+    AC = {c[0]: (c[3] if len(c) > 3 else None) for c in cands}
+    cands = [c[:3] for c in cands]
     for pid, lat, lon in cands:
         c = C.get(pid)
         if c is None or moved(c, lat, lon): C[pid] = {"ll": [round(lat, 5), round(lon, 5)], "n": None, "r": None, "e": None, "d": TODAY}
+        for k in "fpwb": C[pid].setdefault(k, None)
     lock = threading.Lock(); saved = [time.time()]
     def save(force=False):
         with lock:
@@ -239,6 +333,30 @@ def run(cands, threads=8, budget_min=None, parts="nre"):
         C[p]["e"] = v
     with ThreadPoolExecutor(threads) as ex: list(ex.map(one_el, el))
     print(f"terrain: {len(el)} listings, {ef[0]} failed, {round((time.time() - t1) / 60, 1)} min", flush=True)
+    # flood zone, public land, wildfire: one listing at a time against the federal map services
+    import landscape as _L
+    def simple(part, fn, label, nthreads, keep=None):
+        todo_ = [p for p in (todo(part) if part in parts else []) if keep is None or keep(p)]; nf = [0]; t1 = time.time()
+        def one(p):
+            if over(): return
+            try: v = fn(p)
+            except Exception as ex:
+                nf[0] += 1
+                if nf[0] <= 3: print(f"{label} failed:", str(ex)[:140], flush=True)
+                return
+            with lock: C[p][part] = v
+            save()
+        with ThreadPoolExecutor(nthreads) as ex: list(ex.map(one, todo_))
+        print(f"{label}: {len(todo_)} listings, {nf[0]} failed, {round((time.time() - t1) / 60, 1)} min", flush=True)
+    simple("f", lambda p: flood(*LL[p], _L.reach(AC.get(p))), "flood zones (FEMA)", threads)
+    simple("p", lambda p: publand(*LL[p], _L.reach(AC.get(p))), "public land (PAD-US)", threads)
+    simple("w", lambda p: wildfire(*LL[p]), "wildfire hazard (USFS)", threads)
+    # the house's outline against the stream, where the map point has a stream within 60 m
+    if "b" in parts:
+        for p in LL:
+            n = C[p].get("n")
+            if C[p].get("b") is None and n is not None and not (n[0] is not None and n[0] <= 60): C[p]["b"] = []      # nothing to check
+    simple("b", lambda p: building_creek(*LL[p]), "house outlines by streams (FEMA USA Structures)", max(2, threads // 2), keep=lambda p: C[p].get("n") is not None)
     save(True)
     return C
 
@@ -248,6 +366,6 @@ def points():
 
 if __name__ == "__main__":
     cands = json.load(open(sys.argv[1]))
-    C = run([c[:3] for c in cands], threads=int(os.environ.get("CHECK_THREADS", 8)), parts=os.environ.get("CHECK_PARTS", "nre"))
-    done = {k: sum(1 for c in cands if C[c[0]][k] is not None) for k in "nre"}
+    C = run(cands, threads=int(os.environ.get("CHECK_THREADS", 8)), parts=os.environ.get("CHECK_PARTS", PARTS_ALL))
+    done = {k: sum(1 for c in cands if C[c[0]].get(k) is not None) for k in PARTS_ALL}
     print("CHECKS DONE", len(cands), "listings:", done, flush=True)

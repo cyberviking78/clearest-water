@@ -60,17 +60,17 @@ cands = []
 for p, f in info.items():
     if f.get("lat") is None or f.get("lon") is None: continue
     hm = H.get(p)
-    if p in site or (hm and hm["kind"] == "h" and not hm["mf"] and STRONG & set(hm["feat"])): cands.append([p, f["lat"], f["lon"]])
+    if p in site or (hm and hm["kind"] == "h" and not hm["mf"] and STRONG & set(hm["feat"])): cands.append([p, f["lat"], f["lon"], f.get("ac")])
 print(f"map checks for {len(cands)} listings ({sum(1 for c in cands if c[0] in site)} on the site)", flush=True)
 try:
-    C = CK.run(cands, threads=8, budget_min=float(os.environ.get("LAND_BUDGET", 75)), parts=os.environ.get("CHECK_PARTS", "nre"))
+    C = CK.run(cands, threads=8, budget_min=float(os.environ.get("LAND_BUDGET", 75)), parts=os.environ.get("CHECK_PARTS", CK.PARTS_ALL))
 except Exception as ex:
     print("::warning::map checks failed:", ex, flush=True); C = json.load(open(CK.CACHE)) if os.path.exists(CK.CACHE) else {}
 W, S = CK.points()
-WF = CK.nearest(W, cands, 3000); SP = CK.nearest(S, cands, 1000)
+WF = CK.nearest(W, [c[:3] for c in cands], 3000); SP = CK.nearest(S, [c[:3] for c in cands], 1000)
 # ---- landscape score and the tab
 LAND = []
-for p, la, lo in cands:
+for p, la, lo, _ac in cands:
     f = info[p]; hm = H.get(p); feat = hm["feat"] if hm else {}
     if (f.get("price") or 0) > 1250000: continue          # the site's ceiling (the Upscale tab's top); springhead searches have none
     tot, w, k, g, F, kr = LSC.score(C.get(p), feat, f.get("ac"), WF.get(p), SP.get(p), f.get("ty") or "h")
@@ -98,6 +98,6 @@ print(f"details.json: {len(DD)} listings, {sum(1 for v in DD.values() if v[0])} 
 import alerts
 alerts.build(h, H, site, reg, meta, LAND, info, os.path.join(REPO, "alerts.json"))
 # ---- numbers for the health check (ci/health.py)
-json.dump(dict(date=TODAY, **D.STATS, landscape=len(LAND), checks_pending={k: sum(1 for p, _, _ in cands if (C.get(p) or {}).get(k) is None) for k in "nre"}),
+json.dump(dict(date=TODAY, **D.STATS, landscape=len(LAND), checks_pending={k: sum(1 for c in cands if (C.get(c[0]) or {}).get(k) is None) for k in CK.PARTS_ALL}),
           open(os.path.join(HERE, "metrics.json"), "w"), indent=1)
 print(f"LAND DONE in {round((time.time() - t0) / 60, 1)} min", flush=True)

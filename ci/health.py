@@ -35,8 +35,10 @@ else:
             problems.append(f"Only {round(m[k] * 100)}% of Redfin homes came with {label} (normally nearly all): the feed's format may have changed (pipeline/rfjson.py).")
     if m.get("rows_without_details"): notes.append(f"{m['rows_without_details']:,} saved search rows had no detail columns (older downloads).")
     cp = m.get("checks_pending") or {}
-    names = {"n": "stream and pond (USGS NHD)", "r": "soil survey (USDA)", "e": "terrain (AWS Terrain Tiles)"}
+    names = {"n": "stream and pond (USGS NHD)", "r": "soil survey (USDA)", "e": "terrain (AWS Terrain Tiles)", "f": "flood zone (FEMA)",
+             "p": "public land (USGS PAD-US)", "w": "wildfire hazard (USFS)", "b": "house outline (FEMA USA Structures)"}
     for k, v in cp.items():
+        if k not in names: continue
         if v > 2000: notes.append(f"{v:,} listings are still waiting for the {names[k]} check; that map service may be down (they're retried daily).")
 # ---- measured waters (Chad, Dec 2: never lose a lake with Secchi readings or a river with turbidity readings): every lake and
 # river on the Lakes and Rivers tabs and every measured water the Property tab searches, compared with the last refresh

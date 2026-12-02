@@ -1,7 +1,9 @@
 """Landscape score (Dec 2, 2026): how much a listing's own ground has the things that make a house sit in its landscape rather
 than on a lot: water running through or past it, rock, a real rise and fall of the land, and a house designed for that.
 Points (from the map checks in checks.py and the description tags in details.py):
-  Water (up to 6)    a stream at the house point (12 m or less) 3, or 4 if it runs year-round; a stream on the lot (within the
+  Water (up to 6)    a stream at the house point (12 m or less) 3, or 4 if it runs year-round; where FEMA's building outline
+                     for the house is found (checks.py, part b), the outline is used instead: the stream running under it 4 (5
+                     year-round), within 8 m of its walls 3 (4); a stream on the lot (within the
                      lot's reach of the point) 2, or 3 year-round; within 100 m 1. The description says the house is built over a
                      creek 4; names a creek or stream 1 when the map found none on the lot. A waterfall within 400 m 3, within a
                      mile 2; named in the description 2. A spring on the lot 2, within 250 m 1; "spring-fed" 1. A small pond on the
@@ -28,7 +30,15 @@ def score(chk, feat, acres, wf=None, sp=None, ty="h"):
     cs = 0
     if n and n[0] is not None:
         d, fc, nm = n[0], n[1], n[2]; yr = fc == 46006; nmt = (nm + ", " if nm else "") + (YR.get(fc) + " " if YR.get(fc) else "")
-        if d <= 12: cs = 4 if yr else 3; F.append(["creek-h", cs, f"{nmt}stream at {at} ({d} m from its map point)" if ty == "h" else f"{nmt}stream at the lot's map point ({d} m)"])
+        b = (chk or {}).get("b")
+        if ty == "h" and b and b[0] == 1 and b[2] is not None and b[2] <= 60:
+            # the house's own outline (FEMA USA Structures): the stream under it, against it, or further off than the map point suggested
+            d = round(b[2])
+            if d == 0: cs = 5 if yr else 4; F.append(["creek-h", cs, f"{nmt}stream runs under the house (its building outline)"])
+            elif d <= 8: cs = 4 if yr else 3; F.append(["creek-h", cs, f"{nmt}stream beside the house, {d} m from its walls"])
+            elif d <= R: cs = 3 if yr else 2; F.append(["creek", cs, f"{nmt}stream on the lot, {d} m from the house"])
+            elif d <= 100: cs = 1; F.append(["creek", 1, f"{nmt}stream {d} m from the house"])
+        elif d <= 12: cs = 4 if yr else 3; F.append(["creek-h", cs, f"{nmt}stream at {at} ({d} m from its map point)" if ty == "h" else f"{nmt}stream at the lot's map point ({d} m)"])
         elif d <= R: cs = 3 if yr else 2; F.append(["creek", cs, f"{nmt}stream on the lot, {d} m from {at}"])
         elif d <= 100: cs = 1; F.append(["creek", 1, f"{nmt}stream {d} m away"])
     if "ov" in feat: F.append(["over", max(0, 4 - cs), "described as built over a creek or stream"]); cs = max(cs, 4)
