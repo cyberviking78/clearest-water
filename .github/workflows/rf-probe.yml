@@ -7,8 +7,11 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
         with: {sparse-checkout: ci}
+      - uses: actions/checkout@v5
+        with: {ref: map-test, path: src, sparse-checkout: pipeline}
+      - run: pip install -q numpy scipy pillow
       - run: python3 ci/map_probe.py
