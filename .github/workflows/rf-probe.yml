@@ -11,4 +11,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: ci}
-      - run: python3 ci/land_probe.py
+      - run: pip install -q pillow && python3 ci/land_probe.py
