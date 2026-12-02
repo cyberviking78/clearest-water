@@ -1,4 +1,4 @@
-name: Redfin photo probe
+name: Landscape services probe
 on:
   push:
     branches: [ci-probe]
@@ -11,4 +11,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {sparse-checkout: ci}
-      - run: python3 ci/rf_photo.py
+      - run: python3 ci/land_probe.py
