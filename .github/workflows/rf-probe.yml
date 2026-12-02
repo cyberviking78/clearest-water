@@ -12,3 +12,5 @@ jobs:
       - uses: actions/checkout@v7
         with: {sparse-checkout: ci}
       - run: python3 ci/water_probe.py
+      - uses: actions/upload-artifact@v7
+        with: {name: cyan, path: out, retention-days: 3}
