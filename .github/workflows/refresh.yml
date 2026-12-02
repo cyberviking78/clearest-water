@@ -1,4 +1,4 @@
-# Twice-monthly listings refresh for the Clearest Water by State site.
+# Daily listings refresh for the Clearest Water by State site.
 # The Redfin searches are split across parallel jobs (each GitHub runner searches its own slice, four at a time), then one
 # final job gathers every download, runs the refresh steps in order, rebuilds index.html and commits it straight to main,
 # which GitHub Pages publishes. Nothing outside GitHub is needed to update the site.
@@ -8,9 +8,10 @@ name: Refresh listings
 
 on:
   schedule:
-    - cron: "23 11 1,15 * *"     # 6:23 am Indianapolis in winter (7:23 in summer) on the 1st and 15th
-    - cron: "17 15 1,15 * *"     # back-up start, 10:17 am: GitHub sometimes starts scheduled runs late or drops them; the
-                                 # "check" job below skips it when a refresh already ran or is running that day
+    - cron: "23 11 * * *"        # every day, 6:23 am Indianapolis in winter (7:23 in summer)
+    - cron: "17 15 * * *"        # back-up start, 10:17 am: GitHub sometimes starts scheduled runs late or drops them; the
+                                 # "check" job below skips it when a refresh already ran or is running that day. The Claude
+                                 # scheduled task also starts one ("Run workflow") if none has started by about 9 am.
   workflow_dispatch:
     inputs:
       test:
@@ -30,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  PY_DEPS: pandas numpy shapely pyproj scipy pyshp
+  PY_DEPS: pandas numpy shapely pyproj scipy pyshp pillow
 
 jobs:
   check:
@@ -154,7 +155,7 @@ jobs:
         run: |
           git config user.name "Clearest Water refresh"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A index.html robots.txt .nojekyll pipeline export ci/last_run.json
+          git add -A index.html robots.txt .nojekyll pipeline export ci/last_run.json details.json alerts.json
           git commit -q -m "Refresh listings $(date -u +%F)" || { echo "nothing changed"; exit 0; }
           for i in 1 2 3; do
             if git pull -q --rebase origin main; then git push -q origin HEAD:main && exit 0
@@ -165,7 +166,7 @@ jobs:
               git rebase --abort || true
               git fetch -q origin main && git reset -q --hard origin/main
               python3 ci/assemble.py
-              git add -A index.html robots.txt .nojekyll pipeline export ci/last_run.json
+              git add -A index.html robots.txt .nojekyll pipeline export ci/last_run.json details.json alerts.json
               git commit -q -m "Refresh listings $(date -u +%F)" || { echo "nothing changed"; exit 0; }
             fi
             sleep 15
@@ -189,3 +190,6 @@ jobs:
             ci/last_run.json
             pipeline/listings.json
             pipeline/meta.json
+            details.json
+            alerts.json
+            pipeline/land/land.json

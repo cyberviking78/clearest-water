@@ -16,7 +16,7 @@ old = ("<b>Private copy.</b> Street, topo and satellite maps load from OpenStree
        "The shareable page has the same layers on a plain map.")
 assert old in h
 h = h.replace(old, "Street, topo and satellite maps from OpenStreetMap, USGS and Esri: use the switcher in the map's top-right corner. "
-                   "Listings refresh on the 1st and 15th of each month.")
+                   "Listings refresh every morning.")
 HEAD = ('<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
         '<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="strict-origin-when-cross-origin">'
