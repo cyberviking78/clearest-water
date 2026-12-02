@@ -8,7 +8,7 @@ os.environ["KEEP_RF"] = "1"; os.environ.pop("SHARD", None); os.environ.pop("PULL
 STEPS = [("waters", "run.py"), ("springheads", "heads/run_heads.py"), ("trails", "trails/run_trails.py"),
          ("water_trails", "trails/water_trails.py"), ("cities", "cities/run_cities.py"), ("old_growth", "og/run_og.py"),
          ("rainforest", "rain/run_rain.py"), ("wild_lakes", "wild/run_wild.py"), ("oceanfront", "ocean/run_ocean.py"),
-         ("upscale", "up/run_up.py")]
+         ("upscale", "up/run_up.py"), ("landscape", "land/run_land.py")]   # landscape last: it reads every tab and sets "New"
 out = dict(date=datetime.date.today().isoformat(), run=os.environ.get("GITHUB_RUN_ID"), steps={})
 def save(): json.dump(out, open(os.path.join(REPO, "ci", "last_run.json"), "w"), indent=1)
 for name, script in STEPS:

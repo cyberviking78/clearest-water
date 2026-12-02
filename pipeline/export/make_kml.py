@@ -7,6 +7,7 @@ published with the site at https://cyberviking78.github.io/clearest-water/export
   mymaps/3-listings.kml   houses and land on the water up to $750k, plus springhead listings
   mymaps/4-upscale.kml    houses $750k-1.25M on the water
   mymaps/5-spring-looks.kml  Florida and Missouri springs rated clear blue or clear, with photo links
+  mymaps/6-landscape.kml  Landscape homes: a stream, waterfall, spring, rock or steep ground on or by the lot (score 7+ for My Maps)
 Each point carries its facts and links (Redfin, Google Maps, satellite) in its description.
 Usage: make_kml.py <page.html> <out dir>"""
 import json, os, re, sys, zipfile, html
@@ -22,6 +23,16 @@ P = json.load(open(ROOT + "/props.json")); LS = json.load(open(ROOT + "/listings
 SH = json.load(open(ROOT + "/heads/sh.json")); UP = json.load(open(ROOT + "/up/up.json"))
 FSI = obj("FSI") or []; MOS = obj("MOS") or []
 FSIU = "https://floridaspringsinstitute.org/wp-content/uploads/"
+# "New": first seen by any search in the last week (land/first_seen.json, kept by land/run_land.py)
+import datetime
+try:
+    REG = json.load(open(ROOT + "/land/first_seen.json")); RMETA = json.load(open(ROOT + "/land/first_seen_meta.json"))
+except Exception: REG, RMETA = {}, {}
+CUT = (datetime.date.today() - datetime.timedelta(days=7)).isoformat()
+def is_new(path):
+    m = re.search(r"/home/(\d+)", path or ""); v = REG.get(m.group(1)) if m else None
+    return bool(v) and v[0] > CUT and v[0] > RMETA.get("first_run_date", "9999")
+LANDJ = json.load(open(ROOT + "/land/land.json")) if os.path.exists(ROOT + "/land/land.json") else {"L": []}
 money = lambda p: f"${p:,.0f}"
 gm = lambda la, lo: f"https://www.google.com/maps/search/?api=1&query={la:.5f},{lo:.5f}"
 sat = lambda la, lo: f"https://www.google.com/maps/@?api=1&map_action=map&center={la:.5f},{lo:.5f}&zoom=18&basemap=satellite"
@@ -41,6 +52,8 @@ STYLES = {  # KML colours are aabbggrr
     "up": ("ff00b4f0", "http://maps.google.com/mapfiles/kml/paddle/ylw-stars.png"),
     "blue": ("ffe08a1e", "http://maps.google.com/mapfiles/kml/paddle/ltblu-stars.png"),
     "clear": ("ffa0c026", "http://maps.google.com/mapfiles/kml/paddle/ltblu-circle.png"),
+    "land": ("ff2a8a7a", "http://maps.google.com/mapfiles/kml/paddle/grn-blank.png"),
+    "landh": ("ff2a8a7a", "http://maps.google.com/mapfiles/kml/paddle/grn-stars.png"),
 }
 def doc(name, desc, body):
     # names stay hidden (thousands of labels bury the map); hovering or selecting a point shows its name
@@ -75,7 +88,7 @@ for g, rows in LS.items():
         facts = " · ".join(t for t in ["House" if house else "Land", f"{x[4]:g} bd" if house and x[4] else "", f"{x[5]:g} ba" if house and x[5] else "",
                                          f"{x[6]:,} sq ft" if house and x[6] else "", f"{x[7]:g} acres" if x[7] else ""] if t)
         LI.append(pm(f"{money(x[2])} · {e['n']}", x[16], x[17], "listing" if house else "land",
-                     [facts, f"{x[8]}, {x[9]}, {st}", f"On {e['n']} ({e['v']})" + (f", {x[11]} m from the shore" if x[11] is not None else ""), "New this refresh" if x[15] else ""],
+                     [facts, f"{x[8]}, {x[9]}, {st}", f"On {e['n']} ({e['v']})" + (f", {x[11]} m from the shore" if x[11] is not None else ""), "New this week" if is_new(x[12]) else ""],
                      [a("https://www.redfin.com" + x[12], "Redfin")]))
 SHL = []
 TIER = ["vent on the lot", "vent at the lot's edge", "vent on adjoining land, same owner", "vent likely on the lot", "vent on the parent parcel"]
@@ -93,7 +106,7 @@ for x in UP["L"]:
     if x[18] == 1 or x[16] is None: continue
     UL.append(pm(f"{money(x[4])} · {x[1]}", x[16], x[17], "up",
                  [" · ".join(t for t in ["House", f"{x[5]:g} bd" if x[5] else "", f"{x[6]:g} ba" if x[6] else "", f"{x[7]:,} sq ft" if x[7] else "", f"{x[8]:g} acres" if x[8] else ""] if t),
-                  f"{x[9]}, {x[10]}, {x[2]}", f"On {x[1]} ({UPK[x[0]]}, {x[3]})", "New this refresh" if x[15] else ""],
+                  f"{x[9]}, {x[10]}, {x[2]}", f"On {x[1]} ({UPK[x[0]]}, {x[3]})", "New this week" if is_new(x[13]) else ""],
                  [a("https://www.redfin.com" + x[13], "Redfin")]))
 # ---- spring looks (Florida and Missouri)
 SL = {"blue": [], "clear": []}
@@ -104,6 +117,15 @@ for r in list(FSI) + list(MOS):
     if mo and r[12]: links.append(a(f"https://digital.library.missouri.edu/sites/default/files/2025-02/mu_417688.pdf#page={r[12]}", "1944 photo"))
     SL[r[5]].append(pm(r[2], r[0], r[1], r[5], [("Clear blue" if r[5] == "blue" else "Clear") + (f" · magnitude {r[4]}" if r[4] and r[4] < 9 else ""),
                                                f"{r[3]} Co., {'MO' if mo else 'FL'}", (r[8] or "")[:300]], links))
+# ---- landscape homes
+LH = []
+for x in LANDJ["L"]:
+    pid, path, la, lo, price, ty = x[:6]; sc, F = x[14], x[18]
+    facts = " · ".join(t for t in ["Land" if ty == "l" else "House", f"{x[6]:g} bd" if ty == "h" and x[6] else "", f"{x[7]:g} ba" if ty == "h" and x[7] else "",
+                                     f"{x[8]:,} sq ft" if ty == "h" and x[8] else "", f"{x[9]:g} acres" if x[9] else ""] if t)
+    LH.append((sc, pm(f"{money(price) if price else ''} · landscape {sc}", la, lo, "landh" if sc >= 9 else "land",
+                      [facts, f"{x[11]}, {x[12]}, {x[13]}"] + [f[2][0].upper() + f[2][1:] for f in sorted(F, key=lambda f: -f[1])[:4]] + ["New this week" if x[21] else ""],
+                      [a("https://www.redfin.com" + path, "Redfin")])))
 date = UP.get("date", "")
 os.makedirs(out + "/mymaps", exist_ok=True)
 ABOUT = f"Clearest Water by State, refreshed {date}. https://cyberviking78.github.io/clearest-water/"
@@ -111,14 +133,18 @@ earth = doc("Clearest Water by State (for Google Earth, not My Maps)", ABOUT, ""
     folder("Clear lakes", W["lake"]), folder("Clear rivers", W["river"]), folder("Clear springs", W["spring"]),
     folder("Springheads", [folder(f"Magnitude {m}", H[m]) for m in (1, 2, 3, 4)]),
     folder("Spring looks (Florida and Missouri)", [folder("Clear blue", SL["blue"]), folder("Clear", SL["clear"])]),
-    folder("Listings on the water (to $750k)", LI), folder("Springhead listings", SHL), folder("Upscale houses ($750k-1.25M)", UL)]))
+    folder("Listings on the water (to $750k)", LI), folder("Springhead listings", SHL), folder("Upscale houses ($750k-1.25M)", UL),
+    folder("Landscape homes (streams, waterfalls, springs, rock, steep ground)", [folder("Score 9 and up", [p for sc, p in LH if sc >= 9]),
+                                                                                 folder("Score 7-8", [p for sc, p in LH if 7 <= sc < 9]),
+                                                                                 folder("Score 5-6", [p for sc, p in LH if sc < 7])])]))
 with zipfile.ZipFile(out + "/clearest-water.kmz", "w", zipfile.ZIP_DEFLATED) as z: z.writestr("doc.kml", earth)
 layers = [("1-waters", "Clear lakes, rivers and springs", W["lake"] + W["river"] + W["spring"]),
           ("2-springheads", "Springheads, magnitude 1-3", H[1] + H[2] + H[3]),
           ("3-listings", "Listings on the water to $750k and springhead listings", LI + SHL),
           ("4-upscale", "Upscale houses $750k-1.25M on the water", UL),
-          ("5-spring-looks", "Clear blue and clear springs (FL, MO)", SL["blue"] + SL["clear"])]
+          ("5-spring-looks", "Clear blue and clear springs (FL, MO)", SL["blue"] + SL["clear"]),
+          ("6-landscape", "Landscape homes, score 7 and up", [p for sc, p in sorted(LH, key=lambda t: -t[0]) if sc >= 7][:2000])]
 for fn, name, items in layers:
     assert len(items) <= 2000, (fn, len(items))
-    open(f"{out}/mymaps/{fn}.kml", "w").write(doc(f"My Maps layer {fn[0]} of 5: {name}", ABOUT, "".join(items)))
+    open(f"{out}/mymaps/{fn}.kml", "w").write(doc(f"My Maps layer {fn[0]} of 6: {name}", ABOUT, "".join(items)))
 print("maps export:", ", ".join(f"{fn} {len(items)}" for fn, _, items in layers), "| Earth file:", round(os.path.getsize(out + "/clearest-water.kmz") / 1e6, 1), "MB")

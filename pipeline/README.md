@@ -436,3 +436,44 @@ export/clearest-water.kmz (everything in folders, for Google Earth) and export/m
 layer each, under My Maps' 2,000-points-a-layer import limit; magnitude-4 springheads are in the Earth file only). Published at
 https://cyberviking78.github.io/clearest-water/export/. pipeline/fixes/my_location.py adds a "My location" button on the map
 (browser geolocation, follows as you move; nothing leaves the browser).
+
+## Listing details, Landscape homes and daily refresh with alerts (Dec 2, 2026) -- pipeline/land/
+- rfjson.py keeps ten more columns from Redfin's map-data feed after the CSV's 27 (property and listing ids, Redfin's property-type
+  codes, data source, photo set, photo count, stories, tags/key facts, the description, flattened to one line). The positional
+  parsers read only columns 0-26, so nothing else changed. Photos: https://ssl.cdn-redfin.com/photo/<data source>/<mbphotov3 with
+  "genMid." | bigphoto>/<last 3 of MLS#>/<MLS#>_<n>[_<version>].jpg; n = 0 is the main photo, the others take the version from the
+  photo set ("0-43:2" -> _1_2 ... _43_2; "0-50:3,51-57:2" has two ranges). The page asks for them with no referrer.
+- land/run_land.py is the last refresh step (ci/assemble.py "landscape"):
+  1. details.py reads every saved search (wcsv, heads/rf, trails/rf, cities/rf, og/csv, rain/csv, wild/csv, ocean/csv, up/wcsv),
+     mines each description for features (TAGS: over the creek, creek or stream, waterfall, spring-fed, pond, boulders or rock
+     outcrops, bluff/cliff/ravine, stone or timber frame, walls of glass, architect-designed, Frank Lloyd Wright or organic,
+     cantilevered, built into the hillside, off-grid; street and subdivision names are left out) and flags manufactured homes (1:
+     Redfin type 10 / UI type 7, or a house whose description says manufactured, mobile, single-wide or double-wide, skipping "no
+     mobile homes allowed" and the like; 2: land with a mobile home on it).
+     first_seen.json is the shared first-seen record by property id (kept 60 days after a home was last seen, so a listing that
+     drops out of one refresh isn't new again; seeded from the tabs' own first-seen dates on its first run). Every tab's "New"
+     is rewritten to "first seen in the last 7 days", and each tab's "prev" to that cutoff, so the chips read "N new since <date>".
+  2. checks.py: streams and ponds from the NHD map service (hydro.nationalmap.gov, layers 6 and 12, by zoom-14 tile), waterfalls
+     and springs from src/waterfalls.json and src/springs.json (every NHD point of FCODE 48700 and 45800; nhd_points.py, run once),
+     rock from the soil survey (Soil Data Access, 40 points a query: map units within about 100 m, their rock-outcrop share, and
+     bouldery/stony names; mukeys.json caches the map-unit names), terrain from AWS Terrain Tiles (zoom-14 Terrarium PNGs from
+     3DEP, about 7-10 m a pixel: elevation, relief within 50 and 100 m, drop below the house). The soil survey and the tiles answer
+     only GitHub's runners, not the Claude workspace. Results are cached by property id in checks.json; a part that fails is
+     retried on the next run; LAND_BUDGET (minutes, default 75) caps one run. Checked: every listing on the site, plus every other
+     house in the searches whose description names a creek, waterfall, spring, rock, bluff, hillside or notable architecture.
+     The first pass for the site's 24,121 listings ran on Dec 2: streams and ponds from the workspace, rock and terrain on four
+     runners (a one-off workflow on the ci-probe branch).
+  3. landscape.py scores each one (water up to 6, rock and terrain up to 6, design up to 4; the docstring has the points) and
+     land_tab.py adds the Landscape tab (photo cards, filters by feature, score, price and sort) and map layer for scores of 5+,
+     with at least 2 points for water or rock. land.json keeps the rows (the Google Earth export reads it).
+  4. ../../details.json (photos, tag codes, the sentence each tag came from, manufactured flag; for every listing on the site and
+     the Landscape tab) and ../../alerts.json (alerts.py: standout listings first seen today).
+- land_tab.py also gives every tab's listings and the map popups a photo (tap for the set, with arrows, swipe and Esc), the tag
+  chips (hover for the sentence) and a Landscape score chip, and the "Hide manufactured homes" box, which filters every tab's
+  table in place (and the map) while ticked and is remembered in the browser.
+- The refresh now runs every day (refresh.yml: 11:23 UTC, back-up 15:17 UTC; the "check" job skips a scheduled start when a run
+  already succeeded or is running). The Claude scheduled task runs every morning at 8:53 Indianapolis: it starts "Run workflow"
+  if no refresh has started, waits for it, and sends a short alert when alerts.json has standouts; on the 1st and 15th it also
+  syncs the claude.ai artifact, sends the satellite file and the full report.
+- export/make_kml.py: a "Landscape homes" folder in the Google Earth file and a sixth My Maps layer (score 7+); "New this week"
+  in the descriptions comes from first_seen.json.
