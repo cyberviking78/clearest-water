@@ -1,4 +1,69 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script src="s/lib.9a1a2945fd.js"></script></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}/*<explore-css>*/
+/* Explore, stars and notes, map-check badges (pipeline/explore) */
+.exctl{display:flex;flex-direction:column;gap:8px;width:100%}
+.exws{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.exws label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.exws input[type=range]{width:92px;accent-color:var(--lake)}
+.exws output{font-family:var(--mono);font-size:12px;min-width:1ch;color:var(--lake)}
+.exsel{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.exctl .exsel .toggle{flex-basis:auto!important;display:inline-flex!important;width:auto!important;margin:0!important;align-items:center;gap:6px}
+.exctl .exsel select{width:auto;flex:0 1 auto;min-width:0}
+.exctl{flex-basis:100%}
+.exbtn{font:600 12.5px var(--body);border:1px solid var(--lake);color:var(--lake);background:var(--surface);border-radius:999px;padding:4px 12px;cursor:pointer}
+.exbtn:hover{background:var(--lake-soft)}
+#exwrap{width:min(860px,calc(100vw - 32px))}
+.exgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
+#exmapbox{position:sticky;top:12px;height:calc(100vh - 140px);min-height:420px;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+#exmap{width:100%;height:100%}
+.exlg{width:100%;grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}
+.exfit{position:absolute;left:8px;top:8px;background:var(--lake);color:#fff;font:700 14px/1 var(--mono);padding:6px 8px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.exbars{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
+.exbar{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:6px;font-size:11px;color:var(--muted);cursor:help}
+.exbar i{display:block;height:6px;border-radius:3px;background:var(--rule);overflow:hidden}
+.exbar b{display:block;height:100%;background:var(--lake)}
+.exbar.f b{background:var(--og-map,#2f7d32)} .exbar.l b{background:var(--land-map)} .exbar.t b{background:var(--trail,#b35c00)} .exbar.q b{background:var(--sky)} .exbar.r b{background:var(--none)}
+.exwhy{margin:0;padding:0;list-style:none;font-size:12.5px;display:grid;gap:2px}
+.exwhy li b{font-weight:600;color:var(--muted);margin-right:4px}
+.exwhy li.r{color:var(--warn)}
+.exshn{margin:0;font-size:12.5px;background:var(--lake-soft);border-radius:6px;padding:4px 8px}
+.excard.exhl{outline:3px solid var(--lake);outline-offset:2px}
+#exban .exnote{border:1px solid var(--lake);background:var(--lake-soft);border-radius:8px;padding:8px 12px;margin:0 0 12px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.exlink{flex:1 1 320px;font:12px var(--mono);padding:4px 6px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--ink)}
+#exby{font:12.5px var(--body);padding:3px 6px;border:1px solid var(--rule);border-radius:4px;width:10em}
+.dxc.fz{background:var(--warn);color:var(--surface)} .dxc.fzl{background:var(--warn-soft);color:var(--warn)}
+.dxc.pub{background:var(--og-soft,#e5f1e5);color:var(--og,#2f6b31)} .dxc.pubn{background:var(--surface);color:var(--og,#2f6b31);border:1px solid var(--og-soft,#cfe3cf)}
+.dxc.fire{background:#fde3d6;color:#a2350c} .dxc.fwy{background:var(--none-soft);color:var(--none)}
+.minew{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
+.mine{display:inline-flex;gap:6px}
+.mine button,.medit button{font:600 12px var(--body);border:1px solid var(--rule);background:var(--surface);color:var(--muted);border-radius:999px;padding:2px 10px;cursor:pointer;min-height:28px}
+.mine .mst.on{border-color:#e8590c;color:#e8590c;background:#fff3ea} .mine .mhd.on{background:var(--none-soft)} .mine .mnt.on{border-color:var(--lake);color:var(--lake)}
+.mnote{font-size:12.5px;background:#fff7df;border-left:3px solid #e8a20c;padding:3px 8px;border-radius:3px;white-space:pre-wrap;flex:1 1 200px}
+.medit{display:flex;flex-direction:column;gap:4px;width:100%}
+.medit textarea{font:13px var(--body);width:100%;box-sizing:border-box;border:1px solid var(--rule);border-radius:6px;padding:6px;background:var(--surface);color:var(--ink)}
+html:not(.showhid) ul.lsts>li.mine-h{display:none} html.showhid ul.lsts>li.mine-h{opacity:.5}
+.lcard.mine-h{opacity:.55} .lcard.mine-s{box-shadow:0 0 0 2px #e8590c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mnote{background:#3a3220;color:var(--ink)} :root:not([data-theme="light"]) .dxc.fire{background:#4a2216;color:#ffb193} :root:not([data-theme="light"]) .mine .mst.on{background:#3b2416}}
+:root[data-theme="dark"] .mnote{background:#3a3220;color:var(--ink)} :root[data-theme="dark"] .dxc.fire{background:#4a2216;color:#ffb193} :root[data-theme="dark"] .mine .mst.on{background:#3b2416}
+@media (max-width:760px){
+  .exgrid{grid-template-columns:1fr}
+  #exmapbox{position:relative;top:0;height:42vh;min-height:260px;order:-1}
+  .exws input[type=range]{width:70px}
+  #exwrap{width:calc(100vw - 24px)}
+}
+/* listing rows as photo cards (every tab) */
+ul.lsts li.phc{grid-template-columns:168px auto 1fr auto;align-items:start;column-gap:12px}
+ul.lsts li.phc>.dxph{grid-column:1;grid-row:1/span 3}
+ul.lsts li.phc>.dxph img{width:168px;height:112px}
+ul.lsts li.phc>.dx{grid-column:2/-1}
+@media (max-width:480px){
+  ul.lsts li.phc{grid-template-columns:1fr auto}
+  ul.lsts li.phc>.dxph{grid-column:1/-1;grid-row:auto;order:-1;width:100%}
+  ul.lsts li.phc>.dxph img{width:100%;height:180px}
+  ul.lsts li.phc>.dx{grid-column:1/-1}
+}
+
+/*</explore-css>*/
+</style><script src="s/lib.9a1a2945fd.js"></script></head><body>
 <title>Clearest Water by State</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>/* fonts from Fontsource (OFL), embedded so the page loads nothing from other sites */
@@ -1029,13 +1094,13 @@ ul.lsts li.both{border-color:var(--trail);box-shadow:inset 3px 0 0 var(--lake)}
 <header>
   <div class="brand"><div class="disk" aria-hidden="true"></div><h1>Clearest Water by State</h1></div>
   <p class="lede" id="lede"></p>
-  <div class="tabs" role="group" aria-label="Water type"><button id="t-lakes" type="button" aria-pressed="true">Lakes</button><button id="t-rivers" type="button" aria-pressed="false">Rivers</button><button id="t-national" type="button" aria-pressed="false">National</button><button id="t-property" type="button" aria-pressed="false">Property</button><button id="t-springs" type="button" aria-pressed="false">Springs</button><button id="t-heads" type="button" aria-pressed="false">Springheads</button><button id="t-trails" type="button" aria-pressed="false">Trails</button><button id="t-cities" type="button" aria-pressed="false">Cities</button><button id="t-og" type="button" aria-pressed="false">Old Growth</button><button id="t-rf" type="button" aria-pressed="false">Rainforest</button><button id="t-ml" type="button" aria-pressed="false">Wild Lakes</button><button id="t-oc" type="button" aria-pressed="false">Oceanfront</button><button id="t-up" type="button" aria-pressed="false">Upscale</button><button id="t-land" type="button" aria-pressed="false">Landscape</button><button id="t-map" type="button" aria-pressed="false">Map</button></div>
+  <div class="tabs" role="group" aria-label="Water type"><button id="t-lakes" type="button" aria-pressed="true">Lakes</button><button id="t-rivers" type="button" aria-pressed="false">Rivers</button><button id="t-national" type="button" aria-pressed="false">National</button><button id="t-property" type="button" aria-pressed="false">Property</button><button id="t-springs" type="button" aria-pressed="false">Springs</button><button id="t-heads" type="button" aria-pressed="false">Springheads</button><button id="t-trails" type="button" aria-pressed="false">Trails</button><button id="t-cities" type="button" aria-pressed="false">Cities</button><button id="t-og" type="button" aria-pressed="false">Old Growth</button><button id="t-rf" type="button" aria-pressed="false">Rainforest</button><button id="t-ml" type="button" aria-pressed="false">Wild Lakes</button><button id="t-oc" type="button" aria-pressed="false">Oceanfront</button><button id="t-up" type="button" aria-pressed="false">Upscale</button><button id="t-land" type="button" aria-pressed="false">Landscape</button><button id="t-explore" type="button" aria-pressed="false">Explore</button><button id="t-map" type="button" aria-pressed="false">Map</button></div>
   <div class="facts" id="facts"></div>
 </header>
 
 <div class="controls">
   <input id="q" type="search" placeholder="Find a lake, river or state" aria-label="Find a lake, river or state">
-  <select id="st" aria-label="State" data-mode="lakes rivers national property springs heads trails cities og rf ml oc up land map"><option value="">All states</option></select>
+  <select id="st" aria-label="State" data-mode="lakes rivers national property springs heads trails cities og rf ml oc up land explore map"><option value="">All states</option></select>
   <select id="kind" aria-label="What to rank" data-mode="national" hidden><option value="lakes">Lakes by clarity</option><option value="rivers">Rivers by turbidity</option></select>
   <select id="dir" aria-label="Sort order" data-mode="national" hidden><option value="clear">Clearest first</option><option value="murky">Murkiest first</option></select>
   <select id="ptype" aria-label="Property type" data-mode="property springs heads land map" hidden><option value="">Houses and land</option><option value="h">Houses only</option><option value="l">Land only</option></select><select id="wtd" aria-label="Distance to a major bike trail" data-mode="property springs heads map" hidden><option value="">Bike trail: any distance</option><option value="400">Bike trail within ¼ mile</option><option value="800">Bike trail within ½ mile</option><option value="1609">Bike trail within 1 mile</option></select>
@@ -1052,8 +1117,35 @@ ul.lsts li.both{border-color:var(--trail);box-shadow:inset 3px 0 0 var(--lake)}
   <select id="upkind" aria-label="Upscale: which waters" data-mode="up map" hidden><option value="">Upscale: all waters</option><option value="l">Upscale: lakes 22 ft+</option><option value="g">Upscale: Great Lakes</option><option value="r">Upscale: rivers under 1.5 NTU</option><option value="m">Upscale: wild and alpine lakes</option></select><select id="upprice" aria-label="Upscale price" data-mode="up map" hidden><option value="">$750k–$1.25M</option><option value="a">$750k–$1M</option><option value="b">$1M–$1.25M</option></select>
   <label class="toggle" data-mode="up map" hidden><input id="upnear" type="checkbox"> Upscale: include houses near the water, not on it</label>
   <select id="lfeat" aria-label="Landscape feature" data-mode="land map" hidden><option value="">Landscape: any feature</option><option value="creek">A stream on the lot or at the house</option><option value="over">A stream at the house, or built over one</option><option value="falls">A waterfall within a mile</option><option value="spring">A spring</option><option value="rock">Rock outcrops or boulders</option><option value="relief">Steep ground (50+ ft of rise within 330 ft)</option><option value="design">Notable architecture</option></select><select id="lmin" aria-label="Landscape score" data-mode="land map" hidden><option value="5">Landscape score 5+</option><option value="7">Score 7+</option><option value="9">Score 9+</option></select><select id="lprice" aria-label="Price" data-mode="land map" hidden><option value="">Any price</option><option value="a">Up to $750k</option><option value="b">$750k–$1.25M</option></select><select id="lsort" aria-label="Sort" data-mode="land" hidden><option value="">Highest score first</option><option value="p">Lowest price first</option><option value="n">Newest first</option></select>
-  <label class="toggle" data-mode="property springs heads trails cities og rf ml oc up land map" hidden><input id="newonly" type="checkbox"> Only new listings (first seen this week)</label>
-  <label class="toggle" data-mode="property springs heads trails cities og rf ml oc up land map" hidden><input id="hidemf" type="checkbox"> Hide manufactured homes</label>
+<!--<explore-ctl-html>-->
+<div class="exctl" data-mode="explore" hidden>
+    <div class="exws" role="group" aria-label="How much each counts">
+      <label>Water <input id="exww" type="range" min="0" max="5" step="1" value="3"><output>3</output></label>
+      <label>Forest <input id="exwf" type="range" min="0" max="5" step="1" value="2"><output>2</output></label>
+      <label>Landscape <input id="exwl" type="range" min="0" max="5" step="1" value="2"><output>2</output></label>
+      <label>Trail <input id="exwt" type="range" min="0" max="5" step="1" value="1"><output>1</output></label>
+      <label>Quiet <input id="exwq" type="range" min="0" max="5" step="1" value="1"><output>1</output></label>
+      <label>Low risk <input id="exwr" type="range" min="0" max="5" step="1" value="1"><output>1</output></label>
+    </div>
+    <div class="exsel">
+      <select id="exsort" aria-label="Sort"><option value="fit">Best fit first</option><option value="p">Lowest price first</option><option value="n">Newest first</option><option value="a">Most acres first</option></select>
+      <select id="exty" aria-label="Property type"><option value="">Houses and land</option><option value="h">Houses only</option><option value="l">Land only</option></select>
+      <select id="exprice" aria-label="Price"><option value="">Any price</option><option value="a">Up to $750,000</option><option value="b">$750,000–$1,250,000</option></select>
+      <select id="exlens" aria-label="Strong on several things"><option value="0">Any listing</option><option value="2">Strong on 2+ of water, trail, forest, landscape</option><option value="3">Strong on 3+</option><option value="4">Strong on all 4</option></select>
+    </div>
+    <div class="exsel">
+      <label class="toggle"><input id="exnofire" type="checkbox"> Hide high wildfire hazard</label>
+      <label class="toggle"><input id="expub" type="checkbox"> Borders public land</label>
+      <label class="toggle"><input id="exstar" type="checkbox"> Only my stars</label>
+      <label class="toggle"><input id="exhid" type="checkbox"> Show hidden</label>
+      <button id="exshare" type="button" class="exbtn">Share shortlist</button>
+    </div>
+  </div>
+
+<!--</explore-ctl-html>-->
+  <label class="toggle" data-mode="property springs heads trails cities og rf ml oc up land explore map" hidden><input id="newonly" type="checkbox"> Only new listings (first seen this week)</label>
+  <label class="toggle" data-mode="property springs heads trails cities og rf ml oc up land explore map" hidden><input id="hidemf" type="checkbox"> Hide manufactured homes</label>
+  <label class="toggle" data-mode="property springs heads trails cities og rf ml oc up land explore map" hidden title="Hides listings whose house point is in FEMA's 1%-a-year flood zone or floodway"><input id="hideflood" type="checkbox"> Hide flood zones</label>
   <label class="toggle" data-mode="ml" hidden><input id="mlnear" type="checkbox"> Include listings near the lake (shore within about 250 m of the lot)</label>
   <label class="toggle" data-mode="og" hidden><input id="ogall" type="checkbox"> Also list forests with nothing for sale nearby</label>
   <label class="toggle" data-mode="trails" hidden><input id="trall" type="checkbox"> Also list trails with no houses for sale</label>
@@ -1163,6 +1255,21 @@ ul.lsts li.both{border-color:var(--trail);box-shadow:inset 3px 0 0 var(--lake)}
   <p><b>On the water.</b> The same test as the Property and Wild Lakes tabs: the house counts as on the water when the shore is within its lot's reach of its map point (the side of a square of the lot's area plus 60 m on lakes and rivers, plus 30 m on wild lakes). On a lake or river with no mapped shoreline, the listing agent's waterfront flag decides. <b>Near the water</b> (shown only with the box ticked): an agent-marked waterfront house up to 600 m beyond that on lakes and rivers, or the shore within 250 m beyond it on wild lakes. The Great Lakes keep only houses on the lake.</p>
 </section>
 
+<!--<explore-html>-->
+<section class="extra" data-mode="explore" hidden>
+  <h2>How Explore scores a listing</h2>
+  <p><b>Every listing on the site</b>, from every tab, is scored from 0 to 100 on six things, and the sliders set how much each counts toward its overall fit.
+  <b>Water</b>: the clearest water it's on or near (a measured lake or river by its clarity, a clear spring or springhead, the Great Lakes, a wild or satellite-clear lake, clear ocean), or a stream, pond, spring or waterfall on the lot.
+  <b>Trail</b>: distance to the nearest major gravel, mountain-bike or paved trail (200 m or closer scores 100, a mile 40, five miles 0).
+  <b>Forest</b>: distance to old-growth forest, bordering large public land, rainforest country, and 25+ acres of your own.
+  <b>Landscape</b>: the Landscape tab's score (streams at the house, waterfalls, rock, steep ground, notable design).
+  <b>Quiet</b>: distance from interstates and freeways, and how dark the night sky is.
+  <b>Low risk</b>: FEMA flood zones and the Forest Service's wildfire hazard.</p>
+  <p><b>Flood zones</b> come from FEMA's flood maps at the listing's map point (usually the house) and across the lot. Waterfront lots very often have a flood zone along the shore while the house sits above it, so "Hide flood zones" hides only listings whose house point is in a 1%-a-year zone or floodway. Some rural counties have no digital FEMA map yet, so no flood zone there means "not mapped", not "no risk". <b>Public land</b> is from the USGS Protected Areas Database (land owned by federal, state, local or conservation bodies). <b>Wildfire hazard</b> is the USDA Forest Service's 2023 Wildfire Hazard Potential. <b>Freeways</b> are the Census Bureau's interstates and other limited-access highways.</p>
+  <p><b>Stars, hidden listings and notes</b> are kept in this browser on this device. <b>Share shortlist</b> makes a link with your starred listings and notes: whoever opens it sees them here and can add them to their own stars.</p>
+</section>
+
+<!--</explore-html>-->
 <section class="extra" data-mode="land" hidden>
   <h2>How the landscape search works</h2>
   <p><b>Every listing on the site, and every other house our searches saw whose description names a creek, waterfall, spring, boulders, a bluff, a hillside or notable architecture,</b> is checked against the map: the USGS National Hydrography Dataset for streams, ponds, waterfalls and springs; the USDA soil survey for rock outcrops and bouldery ground; USGS 3DEP elevation (AWS Terrain Tiles) for how much the ground rises and falls within 330 ft (100 m). The description adds what the map can't see: a house built over a creek, boulders, a hillside, a Frank Lloyd Wright or organic design, walls of glass. Checked <span class="landdate"></span>.</p>
@@ -1267,7 +1374,7 @@ li.lz{display:none}
    lists a page at a time as you scroll, and on phones opens on the map with a slide-up list of the listings in view, a single
    scrolling row of tabs and the introductions behind an About button. */
 (function () {
-  const DF = {"LS": "s/data/LS.a719a4eec0.json", "FSD": "s/data/FSD.c1e14554f8.json", "PR": "s/data/PR.0fd820d6d5.json", "NL": "s/data/NL.1ae254bbf4.json", "NR": "s/data/NR.9f7e65b82e.json", "SH": "s/data/SH.ee9d72728b.json", "TR": "s/data/TR.5fadff614f.json", "TR.L": "s/data/TR.L.4d92e186c5.json", "WT": "s/data/WT.296c8e8b87.json", "CT": "s/data/CT.1d0d2be1e3.json", "OG": "s/data/OG.4fc8eb78b2.json", "RF": "s/data/RF.78b324fa7a.json", "RFZ": "s/data/RFZ.d2321dbb0f.json", "ML": "s/data/ML.8e8eb5d491.json", "OC": "s/data/OC.43d6cc1241.json", "FSI": "s/data/FSI.66ebf78d97.json", "FSB": "s/data/FSB.78cb5d532a.json", "MOS": "s/data/MOS.bf9a6864d6.json", "UP": "s/data/UP.554b057396.json", "LAND": "s/data/LAND.b9ea8948bc.json", "SKY": "s/data/SKY.4773a235a5.json", "SAT": "s/data/SAT.cb6faea7f1.json"}, SK = {"LS":{"AL":[],"AR":[],"AZ":[],"CA":[],"CO":[],"CT":[],"DE":[],"FL":[],"GA":[],"IA":[],"ID":[],"IN":[],"MA":[],"MD":[],"ME":[],"MI":[],"MN":[],"MO":[],"MT":[],"NC":[],"ND":[],"NH":[],"NJ":[],"NM":[],"NY":[],"OH":[],"OR":[],"PA":[],"RI":[],"SC":[],"TN":[],"TX":[],"UT":[],"VA":[],"VT":[],"WA":[],"WI":[],"WY":[],"WV":[],"FS":[],"SP":[]},"FSD":{"springs":[],"rivers":[]},"PR":{"AK":[],"AL":[],"AR":[],"AZ":[],"CA":[],"CO":[],"CT":[],"DE":[],"FL":[],"GA":[],"IA":[],"ID":[],"IL":[],"IN":[],"KS":[],"KY":[],"LA":[],"MA":[],"MD":[],"ME":[],"MI":[],"MN":[],"MO":[],"MS":[],"MT":[],"NC":[],"ND":[],"NE":[],"NH":[],"NJ":[],"NM":[],"NV":[],"NY":[],"OH":[],"OK":[],"OR":[],"PA":[],"RI":[],"SC":[],"SD":[],"TN":[],"TX":[],"UT":[],"VA":[],"VT":[],"WA":[],"WI":[],"WY":[],"WV":[]},"NL":[],"NR":[],"SH":{"date":"2026-12-02","prev":"2026-11-25","heads":[],"L":[],"law":{},"n_states":32},"TR":{"date":"2026-12-02","prev":"2026-11-25","trails":[],"L":[]},"WT":{"w":{},"t":{},"n_in_city":26,"n_pts":2186},"CT":{"date":"2026-12-02","prev":"2026-11-25","cities":[],"L":[],"W":[]},"OG":{"date":"2026-12-02","prev":"2026-11-25","first":false,"S":[],"L":[]},"RF":{"date":"2026-12-02","prev":"2026-11-25","first":false,"kinds":[],"og":{},"L":[]},"RFZ":{"core":[],"fog":[],"inland":[],"cloud":[],"maine":[],"alaska":[]},"ML":{"date":"2026-12-02","prev":"2026-11-25","first":false,"nlakes":15422,"K":[],"L":[],"H":[]},"OC":{"date":"2026-12-02","prev":"2026-11-25","first":false,"kdmax":0.37,"k":1.7,"P":[],"M":[],"L":[],"km":{},"kmall":{}},"FSI":[],"FSB":[],"MOS":[],"UP":{"date":"2026-12-02","prev":"2026-11-25","first":false,"minp":750000,"maxp":1250000,"lake_ft":22.0,"river_ntu":1.5,"waters":251,"L":[]},"LAND":{"date":"2026-12-02","prev":"2026-11-25","L":[]},"SKY":{"conus":{},"ak":{},"hi":{}},"SAT":{"bands":[],"n_cal":682,"L":[]}}, APP = "s/app.4fb963def9.js";
+  const DF = {"LS": "s/data/LS.a719a4eec0.json", "FSD": "s/data/FSD.c1e14554f8.json", "PR": "s/data/PR.0fd820d6d5.json", "NL": "s/data/NL.1ae254bbf4.json", "NR": "s/data/NR.9f7e65b82e.json", "SH": "s/data/SH.ee9d72728b.json", "TR": "s/data/TR.5fadff614f.json", "TR.L": "s/data/TR.L.4d92e186c5.json", "WT": "s/data/WT.296c8e8b87.json", "CT": "s/data/CT.1d0d2be1e3.json", "OG": "s/data/OG.4fc8eb78b2.json", "RF": "s/data/RF.78b324fa7a.json", "RFZ": "s/data/RFZ.d2321dbb0f.json", "ML": "s/data/ML.8e8eb5d491.json", "OC": "s/data/OC.43d6cc1241.json", "FSI": "s/data/FSI.66ebf78d97.json", "FSB": "s/data/FSB.78cb5d532a.json", "MOS": "s/data/MOS.bf9a6864d6.json", "UP": "s/data/UP.554b057396.json", "LAND": "s/data/LAND.b9ea8948bc.json", "SKY": "s/data/SKY.4773a235a5.json", "SAT": "s/data/SAT.cb6faea7f1.json", "EX": "s/data/EX.f53da2c293.json"}, SK = {"LS":{"AL":[],"AR":[],"AZ":[],"CA":[],"CO":[],"CT":[],"DE":[],"FL":[],"GA":[],"IA":[],"ID":[],"IN":[],"MA":[],"MD":[],"ME":[],"MI":[],"MN":[],"MO":[],"MT":[],"NC":[],"ND":[],"NH":[],"NJ":[],"NM":[],"NY":[],"OH":[],"OR":[],"PA":[],"RI":[],"SC":[],"TN":[],"TX":[],"UT":[],"VA":[],"VT":[],"WA":[],"WI":[],"WY":[],"WV":[],"FS":[],"SP":[]},"FSD":{"springs":[],"rivers":[]},"PR":{"AK":[],"AL":[],"AR":[],"AZ":[],"CA":[],"CO":[],"CT":[],"DE":[],"FL":[],"GA":[],"IA":[],"ID":[],"IL":[],"IN":[],"KS":[],"KY":[],"LA":[],"MA":[],"MD":[],"ME":[],"MI":[],"MN":[],"MO":[],"MS":[],"MT":[],"NC":[],"ND":[],"NE":[],"NH":[],"NJ":[],"NM":[],"NV":[],"NY":[],"OH":[],"OK":[],"OR":[],"PA":[],"RI":[],"SC":[],"SD":[],"TN":[],"TX":[],"UT":[],"VA":[],"VT":[],"WA":[],"WI":[],"WY":[],"WV":[]},"NL":[],"NR":[],"SH":{"date":"2026-12-02","prev":"2026-11-25","heads":[],"L":[],"law":{},"n_states":32},"TR":{"date":"2026-12-02","prev":"2026-11-25","trails":[],"L":[]},"WT":{"w":{},"t":{},"n_in_city":26,"n_pts":2186},"CT":{"date":"2026-12-02","prev":"2026-11-25","cities":[],"L":[],"W":[]},"OG":{"date":"2026-12-02","prev":"2026-11-25","first":false,"S":[],"L":[]},"RF":{"date":"2026-12-02","prev":"2026-11-25","first":false,"kinds":[],"og":{},"L":[]},"RFZ":{"core":[],"fog":[],"inland":[],"cloud":[],"maine":[],"alaska":[]},"ML":{"date":"2026-12-02","prev":"2026-11-25","first":false,"nlakes":15422,"K":[],"L":[],"H":[]},"OC":{"date":"2026-12-02","prev":"2026-11-25","first":false,"kdmax":0.37,"k":1.7,"P":[],"M":[],"L":[],"km":{},"kmall":{}},"FSI":[],"FSB":[],"MOS":[],"UP":{"date":"2026-12-02","prev":"2026-11-25","first":false,"minp":750000,"maxp":1250000,"lake_ft":22.0,"river_ntu":1.5,"waters":251,"L":[]},"LAND":{"date":"2026-12-02","prev":"2026-11-25","L":[]},"SKY":{"conus":{},"ak":{},"hi":{}},"SAT":{"bands":[],"n_cal":682,"L":[]},"EX":{"date":"2026-12-02","n":24796,"T":[],"sky":[],"L":[]}}, APP = "s/app.d18b5542c9.js";
   const HAS = window.__HAS = {}, LOADING = {};
   for (const n in SK) if (!(n in window)) window[n] = JSON.parse(JSON.stringify(SK[n]));
   const phone = () => window.matchMedia("(max-width:760px)").matches;
@@ -1293,7 +1400,7 @@ li.lz{display:none}
   window.__has = names => names.every(n => !DF[n] || HAS[n]);
   const BASE = ["LS", "FSD", "PR", "FSB", "WT", "TR", "FSI", "MOS"];
   window.__MODE = { lakes: [], rivers: [], national: ["NL", "NR"], property: BASE, springs: BASE, heads: ["SH", "WT", "TR", "FSI", "MOS", "FSD"],
-    trails: ["TR", "TR.L", "WT"], cities: ["CT", "TR", "TR.L"], og: ["OG"], rf: ["RF", "RFZ"], ml: ["ML"], oc: ["OC"], up: ["UP"], land: ["LAND"], map: BASE };
+    trails: ["TR", "TR.L", "WT"], cities: ["CT", "TR", "TR.L"], og: ["OG"], rf: ["RF", "RFZ"], ml: ["ML"], oc: ["OC"], up: ["UP"], land: ["LAND"], explore: ["EX"], map: BASE };
   window.__mapNeed = function () {
     const c = id => { const e = document.getElementById(id); return !!(e && e.checked) }, so = c("upsolo"), n = BASE.slice();
     if (!so) {
@@ -1305,14 +1412,15 @@ li.lz{display:none}
   };
   /* ---- the tab to open: the address (?tab=), else the old #hash or the last tab used; phones open on the map */
   const Q = new URLSearchParams(location.search);
-  const MODES = ["lakes", "rivers", "national", "property", "springs", "heads", "trails", "cities", "og", "rf", "ml", "oc", "up", "land", "map"];
+  const MODES = ["lakes", "rivers", "national", "property", "springs", "heads", "trails", "cities", "og", "rf", "ml", "oc", "up", "land", "explore", "map"];
   const HASH = { "#rivers": "rivers", "#lakes": "lakes", "#national": "national", "#property": "property", "#springs": "springs", "#map": "map",
     "#springheads": "heads", "#trails": "trails", "#cities": "cities", "#oldgrowth": "og", "#rainforest": "rf", "#mountainlakes": "ml",
-    "#oceanfront": "oc", "#upscale": "up", "#landscape": "land" };
+    "#oceanfront": "oc", "#upscale": "up", "#landscape": "land", "#explore": "explore" };
   let m0 = Q.get("tab");
   if (!MODES.includes(m0)) {
     m0 = HASH[location.hash] || null;
     if (!m0 && /^#pair=/.test(location.hash)) m0 = "map";
+    if (!m0 && /^#short=/.test(location.hash)) m0 = "explore";
     if (!m0 && phone()) m0 = "map";
     if (!m0) { try { const s = localStorage.getItem("secchi-mode"); if (MODES.includes(s)) m0 = s } catch (e) { } }
     m0 = m0 || "lakes";
@@ -1335,7 +1443,8 @@ li.lz{display:none}
       try { if (n === "CT") { for (const k in CTW) delete CTW[k]; CT.W.forEach(w => { CTW[w[4]] = [w[1], w[2], w[3]] }); CT.L.forEach(x => { if (x[19]) CTW[x[12]] = [x[1], x[11], x[13]] }) } } catch (e) { }
       try { if (n === "RFZ" && MAPV) MAPV.rfZ = null } catch (e) { }
       try { if (window.__fills) __fills() } catch (e) { }
-      try { if (DX && $("hidemf") && $("hidemf").checked) mfApply() } catch (e) { }
+      try { if (DX && (($("hidemf") && $("hidemf").checked) || ($("hideflood") && $("hideflood").checked))) mfApply() } catch (e) { }
+      try { if (n === "EX" && mode === "explore") { const w = $("exwrap"); if (w) w.remove() } } catch (e) { }
     };
     /* tabs: load what the tab needs first */
     const setMode0 = setMode, render0 = render, skyLoad0 = skyLoad;

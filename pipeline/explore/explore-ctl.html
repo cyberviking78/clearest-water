@@ -1,0 +1,23 @@
+<div class="exctl" data-mode="explore" hidden>
+    <div class="exws" role="group" aria-label="How much each counts">
+      <label>Water <input id="exww" type="range" min="0" max="5" step="1" value="3"><output>3</output></label>
+      <label>Forest <input id="exwf" type="range" min="0" max="5" step="1" value="2"><output>2</output></label>
+      <label>Landscape <input id="exwl" type="range" min="0" max="5" step="1" value="2"><output>2</output></label>
+      <label>Trail <input id="exwt" type="range" min="0" max="5" step="1" value="1"><output>1</output></label>
+      <label>Quiet <input id="exwq" type="range" min="0" max="5" step="1" value="1"><output>1</output></label>
+      <label>Low risk <input id="exwr" type="range" min="0" max="5" step="1" value="1"><output>1</output></label>
+    </div>
+    <div class="exsel">
+      <select id="exsort" aria-label="Sort"><option value="fit">Best fit first</option><option value="p">Lowest price first</option><option value="n">Newest first</option><option value="a">Most acres first</option></select>
+      <select id="exty" aria-label="Property type"><option value="">Houses and land</option><option value="h">Houses only</option><option value="l">Land only</option></select>
+      <select id="exprice" aria-label="Price"><option value="">Any price</option><option value="a">Up to $750,000</option><option value="b">$750,000–$1,250,000</option></select>
+      <select id="exlens" aria-label="Strong on several things"><option value="0">Any listing</option><option value="2">Strong on 2+ of water, trail, forest, landscape</option><option value="3">Strong on 3+</option><option value="4">Strong on all 4</option></select>
+    </div>
+    <div class="exsel">
+      <label class="toggle"><input id="exnofire" type="checkbox"> Hide high wildfire hazard</label>
+      <label class="toggle"><input id="expub" type="checkbox"> Borders public land</label>
+      <label class="toggle"><input id="exstar" type="checkbox"> Only my stars</label>
+      <label class="toggle"><input id="exhid" type="checkbox"> Show hidden</label>
+      <button id="exshare" type="button" class="exbtn">Share shortlist</button>
+    </div>
+  </div>

@@ -31,7 +31,7 @@
   window.__has = names => names.every(n => !DF[n] || HAS[n]);
   const BASE = ["LS", "FSD", "PR", "FSB", "WT", "TR", "FSI", "MOS"];
   window.__MODE = { lakes: [], rivers: [], national: ["NL", "NR"], property: BASE, springs: BASE, heads: ["SH", "WT", "TR", "FSI", "MOS", "FSD"],
-    trails: ["TR", "TR.L", "WT"], cities: ["CT", "TR", "TR.L"], og: ["OG"], rf: ["RF", "RFZ"], ml: ["ML"], oc: ["OC"], up: ["UP"], land: ["LAND"], map: BASE };
+    trails: ["TR", "TR.L", "WT"], cities: ["CT", "TR", "TR.L"], og: ["OG"], rf: ["RF", "RFZ"], ml: ["ML"], oc: ["OC"], up: ["UP"], land: ["LAND"], explore: ["EX"], map: BASE };
   window.__mapNeed = function () {
     const c = id => { const e = document.getElementById(id); return !!(e && e.checked) }, so = c("upsolo"), n = BASE.slice();
     if (!so) {
@@ -43,14 +43,15 @@
   };
   /* ---- the tab to open: the address (?tab=), else the old #hash or the last tab used; phones open on the map */
   const Q = new URLSearchParams(location.search);
-  const MODES = ["lakes", "rivers", "national", "property", "springs", "heads", "trails", "cities", "og", "rf", "ml", "oc", "up", "land", "map"];
+  const MODES = ["lakes", "rivers", "national", "property", "springs", "heads", "trails", "cities", "og", "rf", "ml", "oc", "up", "land", "explore", "map"];
   const HASH = { "#rivers": "rivers", "#lakes": "lakes", "#national": "national", "#property": "property", "#springs": "springs", "#map": "map",
     "#springheads": "heads", "#trails": "trails", "#cities": "cities", "#oldgrowth": "og", "#rainforest": "rf", "#mountainlakes": "ml",
-    "#oceanfront": "oc", "#upscale": "up", "#landscape": "land" };
+    "#oceanfront": "oc", "#upscale": "up", "#landscape": "land", "#explore": "explore" };
   let m0 = Q.get("tab");
   if (!MODES.includes(m0)) {
     m0 = HASH[location.hash] || null;
     if (!m0 && /^#pair=/.test(location.hash)) m0 = "map";
+    if (!m0 && /^#short=/.test(location.hash)) m0 = "explore";
     if (!m0 && phone()) m0 = "map";
     if (!m0) { try { const s = localStorage.getItem("secchi-mode"); if (MODES.includes(s)) m0 = s } catch (e) { } }
     m0 = m0 || "lakes";
@@ -73,7 +74,8 @@
       try { if (n === "CT") { for (const k in CTW) delete CTW[k]; CT.W.forEach(w => { CTW[w[4]] = [w[1], w[2], w[3]] }); CT.L.forEach(x => { if (x[19]) CTW[x[12]] = [x[1], x[11], x[13]] }) } } catch (e) { }
       try { if (n === "RFZ" && MAPV) MAPV.rfZ = null } catch (e) { }
       try { if (window.__fills) __fills() } catch (e) { }
-      try { if (DX && $("hidemf") && $("hidemf").checked) mfApply() } catch (e) { }
+      try { if (DX && (($("hidemf") && $("hidemf").checked) || ($("hideflood") && $("hideflood").checked))) mfApply() } catch (e) { }
+      try { if (n === "EX" && mode === "explore") { const w = $("exwrap"); if (w) w.remove() } } catch (e) { }
     };
     /* tabs: load what the tab needs first */
     const setMode0 = setMode, render0 = render, skyLoad0 = skyLoad;

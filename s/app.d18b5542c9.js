@@ -43,7 +43,13 @@ var LAND;
 const CY={"AL|smithlake":[7.9,18.9,1.1],"AL|laketuscaloosa":[4.9,8.1,0.5],"AL|lakemartin":[0.5,0.8,0.0],"AL|gsalake":[4.9,8.1,0.5],"AR|beaverlake":[4.3,6.9,0.2],"AR|bullshoalslake":[2.8,5.0,0.1],"AR|greersferrylake":[1.2,1.6,0.1],"AR|lakeouachita":[2.0,3.2,0.5],"AZ|lakepowell":[4.8,6.5,0.4],"AZ|lakehavasu":[1.2,2.5,0.3],"CA|laketahoe":[0.4,0.6,0.0],"CA|lakehavasu":[1.2,2.5,0.3],"CO|standleylake":[1.0,3.0,0.0],"CO|lakegranby":[3.8,10.3,0.0],"CO|bluemesareservoir":[19.6,38.8,1.7],"CT|lakecandlewood":[8.7,14.4,2.9],"GA|lakehartwell":[0.6,0.9,0.6],"GA|lakeblueridge":[2.1,3.8,0.0],"GA|lakechatuge":[0.9,1.2,0.0],"IA|westlakeokoboji":[4.5,5.7,5.1],"ID|bearlake":[0.4,0.6,0.3],"ID|palisadesreservoir":[4.4,9.4,8.9],"ID|arrowrockreservoir":[3.1,6.9,0.5],"KS|hillsdalelake":[29.0,39.9,24.0],"KS|milfordlake":[24.7,51.3,30.1],"LA|toledobendreservoir":[13.9,15.9,11.8],"LA|lakepontchartrain":[10.0,14.3,2.5],"LA|eaglelake":[32.4,39.9,36.7],"MA|wachusettreservoir":[22.2,27.4,5.3],"ME|westgrandlake":[12.2,16.7,3.9],"ME|sebagolake":[13.0,18.3,2.1],"ME|westmusquashlake":[18.6,22.4,7.4],"ME|pocumcuslake":[12.2,16.7,3.9],"ME|sysladobsislake":[22.4,26.1,7.1],"ME|juniorlake":[12.2,16.7,3.9],"ME|pleasantlake":[22.9,28.1,5.7],"ME|eastmusquashlake":[20.5,31.1,18.7],"ME|scragglylake":[12.2,16.7,3.9],"ME|uppersysladobsislake":[26.6,33.6,6.8],"ME|biglake":[15.3,25.0,5.3],"MI|higginslake":[2.9,7.0,0.9],"MI|torchlake":[6.9,10.1,0.0],"MI|longlake":[8.7,12.5,1.1],"MI|crystallake":[0.4,0.8,0.0],"MI|lakecharlevoix":[2.5,3.6,0.1],"MI|chicagonlake":[15.6,25.2,1.5],"MI|hubbardlake":[5.4,10.2,0.1],"MI|mullettlake":[2.5,3.3,0.0],"MI|walloonlake":[1.9,4.1,0.0],"MI|lakegratiot":[17.5,30.2,1.7],"MI|lakeann":[6.5,15.4,0.4],"MI|beaverlake":[19.4,30.0,2.3],"MI|fifelake":[4.3,7.0,0.9],"MI|gulllake":[4.0,5.7,0.1],"MI|lakeantoine":[5.1,8.9,0.1],"MI|lakeleelanau":[5.3,8.0,0.2],"MN|bigsandlake":[3.0,5.3,5.0],"MN|knifelake":[1.9,6.6,3.5],"MN|eaglelake":[2.9,4.6,0.0],"MN|kekekabiclake":[12.0,20.8,9.4],"MN|burntsidelake":[11.1,17.7,6.4],"MN|bigcormorantlake":[2.3,4.5,0.1],"MN|belletainelake":[2.5,3.9,0.0],"MN|sandlake":[10.8,18.9,35.2],"MN|wabanalake":[5.1,7.6,1.7],"MN|gunflintlake":[8.9,17.4,4.4],"MN|serpentlake":[8.0,11.5,2.4],"MN|moseslake":[2.3,2.8,0.0],"MN|lowerhaylake":[9.5,22.2,1.7],"MN|deerlake":[4.3,5.4,1.2],"MN|strawberrylake":[3.8,7.5,0.2],"MN|snowbanklake":[3.6,6.1,1.4],"MN|thunderlake":[5.3,10.6,0.9],"MN|mukoodalake":[7.1,8.4,1.1],"MN|alexanderlake":[8.5,15.5,6.1],"MN|hubertlake":[4.0,6.3,0.4],"MN|greenwoodlake":[4.3,10.2,0.1],"MN|pleasantlake":[3.7,6.0,0.4],"MN|midgelake":[33.2,52.8,37.3],"MN|sturgeonlake":[5.3,11.4,7.0],"MN|kekekabicpond":[12.0,20.8,9.4],"MN|lizzielake":[13.3,25.7,1.5],"MN|basslake":[7.7,18.2,10.6],"MN|carloslake":[5.9,8.0,0.1],"MN|littlemcdonaldlake":[2.5,3.9,0.6],"MN|tenmilelake":[3.7,4.5,0.4],"MN|siseebakwetlake":[4.3,6.1,0.6],"MT|whitefishlake":[6.3,9.7,0.0],"MT|flatheadlake":[0.7,1.4,0.0],"MT|swanlake":[4.9,8.0,0.0],"MT|lakemaryronan":[16.1,34.0,4.2],"MT|placidlake":[18.7,34.5,1.3],"MT|ashleylake":[5.8,9.0,0.9],"MT|holterreservoir":[23.7,40.0,14.4],"ND|lakesakakawea":[1.7,3.9,3.1],"NE|boxbuttereservoir":[5.6,14.8,0.5],"NE|lakeminatare":[7.6,24.9,0.6],"NH|spoffordlake":[16.0,21.7,4.9],"NH|merrymeetinglake":[21.3,28.8,8.4],"NH|lakesunapee":[19.6,26.1,5.4],"NH|lakewinnisquam":[11.9,15.7,2.8],"NH|newfoundlake":[14.4,23.7,3.0],"NH|lakewinnipesaukee":[5.9,8.8,1.1],"NH|lakewentworth":[14.9,22.8,5.8],"NH|conwaylake":[27.7,37.6,14.5],"NJ|roundvalleyreservoir":[4.4,6.6,0.1],"NM|navajoreservoir":[1.4,2.8,0.1],"NV|pyramidlake":[7.8,9.6,3.7],"NV|walkerlake":[51.1,79.2,5.3],"NY|skaneateleslake":[5.1,8.6,0.0],"NY|canandaigualake":[6.3,7.7,0.3],"NY|cannonsvillereservoir":[3.9,9.5,4.9],"NY|neversinkreservoir":[3.7,7.1,1.9],"NY|lakebonaparte":[9.8,16.6,4.0],"NY|lakegeorge":[12.4,18.4,2.5],"NY|bluemountainlake":[12.2,16.1,10.2],"NY|keukalake":[8.2,10.9,0.1],"OK|brokenbowlake":[0.8,1.3,0.6],"OK|lakemurray":[0.2,1.1,0.0],"OR|odelllake":[11.8,17.8,10.7],"OR|wickiupreservoir":[37.0,47.7,16.9],"OR|thiefvalleyreservoir":[41.4,50.6,24.4],"PA|raystownlake":[4.3,11.2,0.8],"PA|conneautlake":[13.4,21.5,0.9],"PA|lakewallenpaupack":[44.2,50.8,21.1],"SC|clarkshilllake":[0.8,1.3,1.0],"SC|lakehartwell":[0.6,0.8,0.6],"SD|bigstonelake":[44.4,55.2,61.0],"TN|lakesmithville":[2.8,5.8,0.1],"TN|oldhickorylake":[1.7,3.1,2.4],"TX|amistadreservoir":[2.6,11.7,0.0],"UT|flaminggorgereservoir":[14.4,28.0,12.8],"UT|bearlake":[0.4,0.6,0.3],"UT|lakepowell":[4.8,6.5,0.4],"UT|strawberryreservoir":[16.9,29.6,36.9],"UT|starvationreservoir":[6.7,17.4,0.0],"VT|maidstonelake":[25.1,34.8,8.0],"VT|lakewilloughby":[16.5,24.3,4.0],"VT|caspianlake":[9.0,17.2,5.4],"VT|lakebomoseen":[13.1,17.0,4.2],"VT|seymourlake":[10.0,16.4,5.0],"VT|lakedunmore":[9.4,12.0,1.9],"VT|greataverillpond":[11.3,14.3,3.2],"WA|bankslake":[1.3,2.9,0.0],"WA|americanlake":[4.4,7.5,0.5],"WI|whitefishlake":[3.9,7.5,0.7],"WI|metongalake":[8.6,18.0,0.1],"WI|presqueislelake":[7.8,14.6,0.1],"WI|lakelucerne":[11.5,18.9,2.6],"WI|roundlake":[3.4,7.9,0.0],"WI|genevalake":[1.5,3.0,0.0],"WI|sandlake":[5.8,13.3,0.0],"WI|butternutlake":[7.4,10.7,3.4],"WI|grindstonelake":[5.3,12.1,0.7],"WI|uppereauclairelake":[5.9,16.3,1.3],"WI|littletomahawklake":[3.0,6.0,0.2],"WI|whitesandlake":[2.8,7.8,0.9],"WI|twosisterslake":[4.6,13.7,2.3],"WI|fencelake":[4.3,7.2,0.2],"WI|tomahawklake":[3.0,6.0,0.2],"WI|crawlingstonelake":[6.0,9.7,0.5],"WI|lowereauclairelake":[7.8,14.7,7.5],"WI|bardonlake":[3.9,7.5,0.7],"WI|longinterlakenlake":[6.5,10.5,1.4],"WI|flambeaulake":[6.5,10.5,1.4],"WY|jacksonlake":[2.3,3.2,0.1],"WY|flaminggorgereservoir":[14.4,28.0,12.8],"WY|fontenellereservoir":[14.4,32.9,20.6],"WY|glendoreservoir":[1.7,2.6,3.6],"WY|alcovareservoir":[8.9,19.1,22.6],"WY|fremontlake":[26.4,43.1,0.0],"WY|lakedesmet":[6.3,13.5,0.2],"WY|boulderlake":[13.9,16.8,0.4],"WY|halfmoonlake":[6.7,10.1,0.0],"WY|lowernewforklake":[12.3,19.0,0.0]};
 var SAT;
 const SATC={"AL":16,"AR":14,"AZ":3,"CA":263,"CO":60,"CT":152,"DC":1,"DE":1,"FL":498,"GA":37,"IA":1,"ID":80,"IL":16,"IN":25,"KY":17,"LA":31,"MA":331,"MD":6,"ME":1104,"MI":292,"MN":1038,"MO":7,"MS":5,"MT":234,"NC":61,"ND":2,"NE":2,"NH":331,"NJ":80,"NM":1,"NV":5,"NY":838,"OH":44,"OK":2,"OR":91,"PA":195,"RI":48,"SC":46,"SD":2,"TN":22,"TX":8,"UT":6,"VA":27,"VT":84,"WA":360,"WI":916,"WV":13,"WY":192};
+var EX;
 const SRC=[
+ ["FEMA National Flood Hazard Layer (through Esri's USA Flood Hazard Areas): flood zones at each listing","https://www.fema.gov/flood-maps/national-flood-hazard-layer"],
+ ["USGS Protected Areas Database (PAD-US 4.1): public and conservation land next to each listing","https://www.usgs.gov/programs/gap-analysis-project/science/pad-us-data-overview"],
+ ["USDA Forest Service Wildfire Hazard Potential 2023 (through the federal GeoPlatform)","https://research.fs.usda.gov/firelab/products/dataandtools/wildfire-hazard-potential"],
+ ["FEMA USA Structures: building outlines, for streams that run under or beside a house","https://gis-fema.hub.arcgis.com/pages/usa-structures"],
+ ["US Census Bureau TIGER/Line primary roads: distance to interstates and freeways","https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html"],
  ["LimnoSat-US (Topp, Pavelsky and others, 2020), Landsat colour of US lakes, Zenodo 4139695: lakes clear by satellite","https://zenodo.org/records/4139695"],
  ["EPA Cyanobacteria Assessment Network (CyAN), EnviroAtlas: algae-bloom frequency of large lakes, 2008-2011 and 2017-2021","https://www.epa.gov/water-research/cyanobacteria-assessment-network-cyan"],
  ["USGS National Hydrography Dataset (streams, ponds, waterfalls, springs) for the Landscape tab","https://www.usgs.gov/national-hydrography"],
@@ -107,14 +113,15 @@ const LEDE={
  ml:"Houses and land on the shore of clear, unspoiled lakes and ponds, named or not, at any elevation, in the West and in Tennessee, West Virginia, North Carolina, Maine, Vermont and New Hampshire: lakes whose water reads blue from satellite, and ponds ringed by forest or wild land. Each has a satellite link to check the water.",
  oc:"Houses and land priced $100,000 to $750,000 with direct frontage on the open Atlantic or Pacific where the water is clear from satellite: no bays, sounds or inlets, and the agent must have marked the listing waterfront. Each has a satellite link.",
  up:"Houses priced $750,000 to $1,250,000 on the clearest water: lakes with 22 ft or more of visibility, the Great Lakes, rivers under 1.5 NTU and the wild and alpine lakes of the West. Each has a satellite link.",
+ explore:"Every listing on the site in one list and map, scored on water, trails, forest, landscape, quiet and risk with weights you set, so the property that ticks several boxes rises to the top. Star, hide and note listings, and share your shortlist.",
  land:"Houses and land whose own ground has something special: a stream at the house or on the lot, a waterfall or spring close by, rock outcrops, steep ground, or architecture made for its setting. Every listing is checked against USGS and USDA maps and its description.",
  map:"Every waterfront, springhead and trail-side listing on one map. Click a marker for details and a link to the listing.",
  springs:"The clearest springs and spring-fed rivers in the country, ranked by median turbidity, with houses and land for sale on their runs and shores. Lower turbidity is clearer; under 0.5 NTU is gin-clear.",
  property:"Houses and land for sale on the shore of every lake and river on the state lists, priced $100,000 to $750,000, each checked against the real shoreline. Only waters clear enough are searched: rivers at or under 3 NTU and lakes 15 ft or clearer, plus rivers known for clear water that have no record. Listings on the water show first; tick Include near-the-water listings for the rest. Live Zillow and LandWatch links under each water show what's been listed since.",
  national:"Every qualifying lake and river ranked against each other across all states. Lakes are ranked by long-term average Secchi depth, where deeper means clearer. Rivers are ranked by median turbidity, where lower means clearer."};
 let mode="lakes";
-try{const sm=localStorage.getItem("secchi-mode");if(sm==="rivers"||sm==="national"||sm==="property"||sm==="springs"||sm==="map"||sm==="heads"||sm==="trails"||sm==="cities"||sm==="og"||sm==="rf"||sm==="ml"||sm==="oc"||sm==="up"||sm==="land")mode=sm;const sk=localStorage.getItem("secchi-kind");if(sk==="rivers")document.getElementById("kind").value="rivers"}catch(e){}
-if(location.hash==="#rivers")mode="rivers";if(location.hash==="#lakes")mode="lakes";if(location.hash==="#national")mode="national";if(location.hash==="#property")mode="property";if(location.hash==="#springs")mode="springs";if(location.hash==="#map")mode="map";if(location.hash==="#springheads")mode="heads";if(location.hash==="#trails")mode="trails";if(location.hash==="#cities")mode="cities";if(location.hash==="#oldgrowth")mode="og";if(location.hash==="#rainforest")mode="rf";if(location.hash==="#mountainlakes")mode="ml";if(location.hash==="#oceanfront")mode="oc";if(location.hash==="#upscale")mode="up";if(location.hash==="#landscape")mode="land";
+try{const sm=localStorage.getItem("secchi-mode");if(sm==="rivers"||sm==="national"||sm==="property"||sm==="springs"||sm==="map"||sm==="heads"||sm==="trails"||sm==="cities"||sm==="og"||sm==="rf"||sm==="ml"||sm==="oc"||sm==="up"||sm==="land"||sm==="explore")mode=sm;const sk=localStorage.getItem("secchi-kind");if(sk==="rivers")document.getElementById("kind").value="rivers"}catch(e){}
+if(location.hash==="#rivers")mode="rivers";if(location.hash==="#lakes")mode="lakes";if(location.hash==="#national")mode="national";if(location.hash==="#property")mode="property";if(location.hash==="#springs")mode="springs";if(location.hash==="#map")mode="map";if(location.hash==="#springheads")mode="heads";if(location.hash==="#trails")mode="trails";if(location.hash==="#cities")mode="cities";if(location.hash==="#oldgrowth")mode="og";if(location.hash==="#rainforest")mode="rf";if(location.hash==="#mountainlakes")mode="ml";if(location.hash==="#oceanfront")mode="oc";if(location.hash==="#upscale")mode="up";if(location.hash==="#landscape")mode="land";if(location.hash==="#explore"||/^#short=/.test(location.hash))mode="explore";
 
 const pill=(st,full)=>st==="full"?`<span class="pill p-full">${full}</span>`:st==="part"?'<span class="pill p-part">Partial</span>':'<span class="pill p-none">No data</span>';
 function hit(q,name,k,items){const s=!q||name.toLowerCase().includes(q)||k.toLowerCase()===q;return s?items:items.filter(r=>r.n.toLowerCase().includes(q))}
@@ -321,6 +328,7 @@ function render(){
   if(mode==="oc"){renderOC();return}
   if(mode==="up"){renderUP();return}
   if(mode==="land"){renderLand();return}
+  if(mode==="explore"){renderExplore();return}
   if(mode==="cities"){renderCities();return}
   if(mode==="trails"){renderTrails();return}
   if(mode==="heads"){renderHeads();return}
@@ -350,8 +358,9 @@ function setMode(m){mode=m;
   document.getElementById("t-oc").setAttribute("aria-pressed",m==="oc");
   document.getElementById("t-up").setAttribute("aria-pressed",m==="up");
   document.getElementById("t-land").setAttribute("aria-pressed",m==="land");
+  document.getElementById("t-explore").setAttribute("aria-pressed",m==="explore");
   document.getElementById("t-cities").setAttribute("aria-pressed",m==="cities");
-  {const qi=document.getElementById("q"), ph=m==="land"?"Find a town, county or state":m==="up"?"Find a lake, river, town or state":m==="oc"?"Find a town, county or state":m==="ml"?"Find a lake, town or state":m==="rf"?"Find a town, county or state":m==="og"?"Find a forest, town or state":m==="trails"?"Find a trail, town or state":m==="cities"?"Find a city, trail or state":"Find a lake, river or state";qi.placeholder=ph;qi.setAttribute("aria-label",ph)}
+  {const qi=document.getElementById("q"), ph=m==="explore"?"Find a town, county or state":m==="land"?"Find a town, county or state":m==="up"?"Find a lake, river, town or state":m==="oc"?"Find a town, county or state":m==="ml"?"Find a lake, town or state":m==="rf"?"Find a town, county or state":m==="og"?"Find a forest, town or state":m==="trails"?"Find a trail, town or state":m==="cities"?"Find a city, trail or state":"Find a lake, river or state";qi.placeholder=ph;qi.setAttribute("aria-label",ph)}
   document.getElementById("lede").textContent=LEDE[m];
   document.querySelectorAll("[data-mode]").forEach(el=>el.hidden=!el.dataset.mode.split(" ").includes(m));
   LIMIT=100;
@@ -365,6 +374,7 @@ function setMode(m){mode=m;
     document.getElementById("facts").innerHTML=`<span class="chip"><b>${CT.L.length.toLocaleString()}</b> houses within 400 m of a major bike trail in ${nc} of the ${CT.cities.length} cities over 200,000</span><span class="chip trc"><b>${nb}</b> with both water and trail access</span>`+(CT.prev?`<span class="chip"><b>${nn}</b> new since ${fmtD(CT.prev)}</span>`:`<span class="chip">First check · new houses are flagged from next month</span>`)+`<span class="chip">Redfin, ${fmtD(CT.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
+  if(m==="explore"){exFacts(); try{localStorage.setItem("secchi-mode",m)}catch(e){} render(); return;}
   if(m==="land"){
     const A=LAND.L, nh=A.filter(x=>x[5]==="h").length, nn=A.filter(x=>x[21]).length, c=f=>A.filter(x=>landHas(x,f)).length;
     document.getElementById("facts").innerHTML=`<span class="chip"><b>${A.length.toLocaleString()}</b> listings with a landscape score of 5+</span><span class="chip"><b>${nh.toLocaleString()}</b> houses · <b>${(A.length-nh).toLocaleString()}</b> land</span><span class="chip"><b>${c("creek")}</b> with a stream on the lot · <b>${c("falls")}</b> near a waterfall · <b>${c("rock")}</b> rocky</span><span class="chip"><b>${nn}</b> new since ${fmtD(LAND.prev)}</span><span class="chip">Checked ${fmtD(LAND.date)}</span>`;
@@ -443,6 +453,7 @@ document.getElementById("t-ml").addEventListener("click",()=>setMode("ml"));
 document.getElementById("t-oc").addEventListener("click",()=>setMode("oc"));
 document.getElementById("t-up").addEventListener("click",()=>setMode("up"));
 document.getElementById("t-land").addEventListener("click",()=>setMode("land"));
+document.getElementById("t-explore").addEventListener("click",()=>setMode("explore"));
 document.getElementById("t-cities").addEventListener("click",()=>setMode("cities"));
 document.getElementById("t-lakes").addEventListener("click",()=>setMode("lakes"));
 document.getElementById("t-rivers").addEventListener("click",()=>setMode("rivers"));
@@ -965,12 +976,12 @@ document.addEventListener("keydown",e=>{if(document.getElementById("dxbox").hidd
   bx.addEventListener("touchend",e=>{if(x0==null)return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40)dxStep(dx<0?1:-1)},{passive:true})}
 /* manufactured homes: drop them from every tab's list (and the map) while the box is ticked */
 const DXA=()=>({SH,TR,CT,OG,RF,ML,OC,UP});
-function mfApply(){if(!DX)return; const on=document.getElementById("hidemf").checked, A=DXA(); DXO=DXO||{};
+function mfApply(){if(!DX)return; const on=document.getElementById("hidemf").checked, off=!!(document.getElementById("hideflood")||{}).checked, A=DXA(); DXO=DXO||{};
   /* each table's full list is kept the first time it's filtered, and again if the table is replaced (the web copy loads tables later) */
-  const keep=pi=>x=>{const d=dxRec(pidOf(x[pi])); return !(on&&d&&d[5]===1)};
+  const keep=pi=>x=>{const p=pidOf(x[pi]), d=dxRec(p), g=DX.G&&DX.G[p]; return !(on&&d&&d[5]===1)&&!(off&&g&&g[0]>=4)};
   let r=DXO.LS; if(!r||r.obj!==LS){r=DXO.LS={obj:LS,G:{},F:{}}}
-  Object.keys(LS).forEach(k=>{if(LS[k]!==r.F[k])r.G[k]=LS[k]; r.F[k]=LS[k]=on?r.G[k].filter(keep(12)):r.G[k]});
-  Object.keys(A).forEach(n=>{const o=A[n]; if(!o||!Array.isArray(o.L))return; let q=DXO[n]; if(!q||q.obj!==o||o.L!==q.F){q=DXO[n]={obj:o,L:o.L}} q.F=o.L=on?q.L.filter(keep(DXT[n])):q.L});
+  Object.keys(LS).forEach(k=>{if(LS[k]!==r.F[k])r.G[k]=LS[k]; r.F[k]=LS[k]=(on||off)?r.G[k].filter(keep(12)):r.G[k]});
+  Object.keys(A).forEach(n=>{const o=A[n]; if(!o||!Array.isArray(o.L))return; let q=DXO[n]; if(!q||q.obj!==o||o.L!==q.F){q=DXO[n]={obj:o,L:o.L}} q.F=o.L=(on||off)?q.L.filter(keep(DXT[n])):q.L});
   ALLL=null}
 document.getElementById("hidemf").addEventListener("input",()=>{try{localStorage.setItem("secchi-hidemf",document.getElementById("hidemf").checked?"1":"")}catch(e){} mfApply(); LIMIT=100; render()});
 try{document.getElementById("hidemf").checked=!!localStorage.getItem("secchi-hidemf")}catch(e){}
@@ -978,8 +989,8 @@ document.addEventListener("toggle",e=>{if(DX&&e.target.open&&e.target.tagName===
 let dxPend=false;
 new MutationObserver(()=>{if(DX&&!dxPend){dxPend=true;requestAnimationFrame(()=>{dxPend=false;dxDecorate(document.getElementById("list"))})}}).observe(document.getElementById("list"),{childList:true,subtree:true});
 function dxLoad(){if(typeof fetch!=="function")return;
-  fetch("details.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DX=d; if(document.getElementById("hidemf").checked){mfApply(); render()}
-    else{dxDecorate(document.getElementById("list")); if(mode==="land")render()}}).catch(()=>{})}
+  fetch("details.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DX=d; if(document.getElementById("hidemf").checked||document.getElementById("hideflood").checked){mfApply(); render()}
+    else{dxDecorate(document.getElementById("list")); if(mode==="land"||mode==="explore")render()}}).catch(()=>{})}
 setTimeout(dxLoad,300);
 /* Landscape tab */
 const LANDF={creek:["creek","creek-h","over","creek-d"],over:["creek-h","over"],falls:["falls","falls-d"],spring:["spring","spring-d"],rock:["rock","boulders","rock-d","bluff-d","hill-d"],relief:["relief"],design:["fl-d","ct-d","ar-d","gl-d","st-d"]};
@@ -1050,6 +1061,183 @@ document.addEventListener("toggle",e=>{const d=e.target; if(!d.open||!d.classLis
   const fill=()=>{const el=d.querySelector(".satl"); if(el)el.innerHTML=satList(d.dataset.st)};
   (window.__need?__need(["SAT"]):Promise.resolve()).then(fill,fill)},true);
 
+/*<explore-js>*/
+/* ---------- Explore: every listing in one list and map, scored with weights you set; stars, hidden listings, notes and shared
+   shortlists; flood, public-land, wildfire and freeway badges on every tab (pipeline/explore, source files explore.js/.css/.html) ---------- */
+const EXK=["w","f","l","t","q","r"], EXN={w:"Water",t:"Trail",f:"Forest",l:"Landscape",q:"Quiet",r:"Low risk"};
+const EXC={w:17,t:19,f:22,l:24,q:26,r:28}, EXLB={w:18,t:21,f:23,l:25,q:27,r:29};
+const EXV={map:null,lay:null,base:null,shared:null,sharedBy:"",sel:null,fit:false};
+const $x=id=>document.getElementById(id);
+function exW(){const o={};EXK.forEach(k=>{const e=$x("exw"+k); o[k]=e?+e.value:0});return o}
+function exFit(x,w){let s=0,t=0;EXK.forEach(k=>{s+=w[k]*(x[EXC[k]]||0);t+=w[k]});return t?Math.round(s/t):0}
+const exLab=(x,k)=>k==="t"?(x[21]!=null&&x[20]!=null?EX.T[x[21]]+", "+exDist(x[20]):""):k==="q"?exQuiet(x):x[EXLB[k]];
+const exStrong=x=>[17,19,22,24].filter(i=>(x[i]||0)>=60).length;
+/* ---- mine: stars, hidden, notes, kept in this browser */
+const MINE=(()=>{let m={};try{m=JSON.parse(localStorage.getItem("cw-mine")||"{}")||{}}catch(e){} return m})();
+function mineSave(){try{localStorage.setItem("cw-mine",JSON.stringify(MINE))}catch(e){}}
+const mineGet=p=>MINE[p]||{};
+function mineSet(p,k,v){const o=Object.assign({},MINE[p]); if(v)o[k]=v; else delete o[k]; o.t=Date.now();
+  if(!o.s&&!o.h&&!o.n)delete MINE[p]; else MINE[p]=o; mineSave(); mineRefresh(p)}
+function mineInner(p){const m=mineGet(p);
+  return `<span class="mine"><button type="button" class="mst${m.s?" on":""}" data-act="s" aria-pressed="${!!m.s}" title="${m.s?"Starred: tap to unstar":"Star: add to my shortlist"}">${m.s?"★ Starred":"☆ Star"}</button><button type="button" class="mhd${m.h?" on":""}" data-act="h" aria-pressed="${!!m.h}" title="${m.h?"Hidden: tap to show it again":"Hide this listing everywhere"}">${m.h?"Hidden":"Hide"}</button><button type="button" class="mnt${m.n?" on":""}" data-act="n" title="${m.n?"Edit my note":"Add a note"}">${m.n?"Edit note":"Note"}</button></span>${m.n?`<span class="mnote">${esc(m.n)}</span>`:""}`}
+const mineBtns=p=>`<span class="minew" data-pid="${p}">${mineInner(p)}</span>`;
+function mineMark(el,p){if(!el)return; const m=mineGet(p); el.classList.toggle("mine-h",!!m.h); el.classList.toggle("mine-s",!!m.s)}
+function mineRefresh(p){document.querySelectorAll(`.minew[data-pid="${p}"]`).forEach(w=>{w.innerHTML=mineInner(p); mineMark(w.closest("li,article"),p)});
+  exFacts(); if(mode==="explore")exMarkers()}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".minew button[data-act]"); if(!b)return; e.preventDefault(); e.stopPropagation();
+  const w=b.closest(".minew"), p=w.dataset.pid, a=b.dataset.act, m=mineGet(p);
+  if(a==="s")mineSet(p,"s",m.s?0:1);
+  else if(a==="h"){mineSet(p,"h",m.h?0:1); if(mode==="explore"&&!$x("exhid").checked)setTimeout(()=>{LIMIT=Math.max(LIMIT,100);render()},150)}
+  else if(a==="n"){if(w.querySelector("textarea"))return;
+    w.insertAdjacentHTML("beforeend",`<span class="medit"><textarea rows="3" maxlength="600" aria-label="My note">${esc(m.n||"")}</textarea><span><button type="button" data-act="ns">Save note</button> <button type="button" data-act="nc">Cancel</button></span></span>`);
+    w.querySelector("textarea").focus()}
+  else if(a==="ns"){mineSet(p,"n",(w.querySelector("textarea").value||"").trim().slice(0,600))}
+  else if(a==="nc"){mineRefresh(p)}
+},true);
+/* ---- badges from the map checks (details.json G): flood zone, public land, wildfire, freeway */
+const OWN={FED:"federal",STAT:"state",LOC:"local",DIST:"regional district",TRIB:"tribal",NGO:"conservation group",JNT:"jointly owned",TERR:"territorial"};
+const ACC={OA:"open to the public",RA:"restricted access",XA:"closed to the public",UK:"access unknown"};
+const pubNm=g=>{const n=(g[5]||"").trim(); return !n||/^(unknown|unnamed( property)?|miscellaneous.*|other|park|l?oth\d*|open space)$/i.test(n)?`${OWN[g[7]]||"public"} land`:n};
+function geoChips(p){const g=DX&&DX.G&&DX.G[p]; if(!g)return""; const o=[];
+  if(g[0]>=4)o.push(`<span class="dxc fz" title="FEMA flood map: the listing's map point (usually the house) is in ${g[0]===5?"the regulatory floodway":"the 1%-a-year (100-year) flood zone"}, zone ${esc(g[1])}. Flood insurance is usually required with a mortgage.">${g[0]===5?"Floodway":"Flood zone "+esc(g[1])}</span>`);
+  else if(g[2]>=4)o.push(`<span class="dxc fzl" title="FEMA flood map: part of the lot (within its reach of the map point) is in the 1%-a-year flood zone ${esc(g[3])}; the house point isn't. Common along a shore.">Flood zone on part of the lot</span>`);
+  else if(g[0]>=2||g[2]>=2)o.push(`<span class="dxc fzl" title="FEMA flood map: 0.2%-a-year (500-year) flood zone or a levee-protected area">500-year flood zone</span>`);
+  if(g[4]===2)o.push(`<span class="dxc pub" title="${esc(pubNm(g))}: ${OWN[g[7]]||"public"} land, ${(g[6]||0).toLocaleString()} acres, ${ACC[g[8]]||"access unknown"} (USGS PAD-US)">Borders ${esc(pubNm(g))}</span>`);
+  else if(g[4]===1&&g[6]>=1000)o.push(`<span class="dxc pubn" title="${esc(pubNm(g))}: ${OWN[g[7]]||"public"} land, ${(g[6]||0).toLocaleString()} acres, within 1 km (USGS PAD-US)">Near ${esc(pubNm(g))}</span>`);
+  if(g[9]>=4)o.push(`<span class="dxc fire" title="USDA Forest Service Wildfire Hazard Potential 2023 at the listing">Wildfire hazard ${g[9]===5?"very high":"high"}</span>`);
+  if(g[10]!=null&&g[10]<1609)o.push(`<span class="dxc fwy" title="Distance to the nearest interstate or freeway (US Census TIGER primary roads)">Freeway ${g[10]<805?Math.round(g[10]*3.281/50)*50+" ft":(g[10]/1609.34).toFixed(1)+" mi"}</span>`);
+  return o.join("")}
+/* ---- the Explore tab */
+function exFacts(){if(mode!=="explore")return; const f=$x("facts"); if(!f)return;
+  if(typeof EX==="undefined"||!EX.L||!EX.L.length){f.innerHTML="";return}
+  const ns=Object.values(MINE).filter(m=>m.s).length, n3=EX.L.filter(x=>exStrong(x)>=3).length;
+  f.innerHTML=`<span class="chip"><b>${EX.L.length.toLocaleString()}</b> listings from every tab</span><span class="chip"><b>${n3.toLocaleString()}</b> strong on 3+ of water, trail, forest, landscape</span><span class="chip"><b>${ns}</b> starred</span>`}
+function exOK(x,o){
+  if(o.s&&x[13]!==o.s)return false; if(o.ty&&x[5]!==o.ty)return false; if(o.nw&&!x[15])return false;
+  if(o.pr==="a"&&x[4]>750000)return false; if(o.pr==="b"&&(x[4]<=750000||x[4]>1250000))return false;
+  if(o.mf&&x[34]===1)return false; if(o.fl&&x[30]>=4)return false; if(o.fi&&x[33]>=4)return false; if(o.pb&&x[32]!==2)return false;
+  if(o.ln&&exStrong(x)<o.ln)return false;
+  const m=MINE[x[0]]; if(o.st&&!(m&&m.s))return false; if(!o.hid&&m&&m.h)return false;
+  if(o.sh&&!(x[0] in o.sh))return false;
+  if(o.q&&!(x[11]+" "+x[12]+" "+(NAMES[x[13]]||"")+" "+x[13]).toLowerCase().includes(o.q))return false;
+  return true}
+function exList(){
+  const w=exW(), o={s:sel.value, ty:$x("exty").value, nw:$x("newonly").checked, pr:$x("exprice").value, mf:$x("hidemf").checked, fl:$x("hideflood").checked,
+    fi:$x("exnofire").checked, pb:$x("expub").checked, ln:+$x("exlens").value, st:$x("exstar").checked, hid:$x("exhid").checked, sh:EXV.shared,
+    q:$x("q").value.trim().toLowerCase()};
+  const F=EX.L.filter(x=>exOK(x,o)).map(x=>[x,exFit(x,w)]), so=$x("exsort").value;
+  F.sort(so==="p"?(a,b)=>(a[0][4]||0)-(b[0][4]||0):so==="n"?(a,b)=>(b[0][14]||"").localeCompare(a[0][14]||"")||b[1]-a[1]:so==="a"?(a,b)=>(b[0][9]||0)-(a[0][9]||0):(a,b)=>b[1]-a[1]||(a[0][4]||0)-(b[0][4]||0));
+  return F}
+const TABW={LS:"Property",SH:"Springheads",TR:"Trails",CT:"Cities",OG:"Old Growth",RF:"Rainforest",ML:"Wild Lakes",OC:"Oceanfront",UP:"Upscale",LAND:"Landscape"};
+function exFacts1(x){const [,,,,,ty,beds,baths,sqft,ac,yr]=x;
+  return (ty==="l"?["Land",ac?ac+" acres":null]:["House",beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" acres":null,yr?"built "+yr:null]).filter(Boolean).join(" · ")}
+const exDist=m=>m<805?Math.round(m*3.281/50)*50+" ft":(m/1609.34).toFixed(1)+" mi";
+const exQuiet=x=>`${x[35]!=null?"Freeway "+exDist(x[35]):"No freeway within 12 mi"}${x[36]!=null?` · night sky zone ${EX.sky[x[36]]} (${SKYW[x[36]]})`:""}`;
+function exWhy(x){const L=[];
+  if(x[18])L.push(["w",x[18]]);
+  const tn=x[21]!=null?EX.T[x[21]]:""; if(tn&&x[20]!=null&&x[19]>0)L.push(["t",`${tn}, ${exDist(x[20])}`]);
+  if(x[23])L.push(["f",x[23]]); if(x[25])L.push(["l",x[25]]); L.push(["q",exQuiet(x)]); if(x[29])L.push(["r",x[29]]);
+  return L}
+function exCard(it){const [x,fit]=it, p=x[0], d=dxRec(p), m=mineGet(p), sh=EXV.shared&&EXV.shared[p];
+  const ph=d&&d[0]?dxThumb(p):`<div class="lnoph">${DX?"No photos":"Loading photos…"}</div>`;
+  const bars=EXK.map(k=>`<div class="exbar ${k}" title="${EXN[k]} ${x[EXC[k]]}/100${exLab(x,k)?": "+esc(exLab(x,k)):""}"><span>${EXN[k]}</span><i><b style="width:${x[EXC[k]]}%"></b></i></div>`).join("");
+  const why=exWhy(x).map(([k,t])=>`<li class="${k}"><b>${EXN[k]}</b> ${esc(t)}</li>`).join("");
+  const tabs=(x[16]||"").split(",").filter(Boolean).map(t=>TABW[t]).filter(Boolean);
+  const z="https://www.zillow.com/homes/"+encodeURIComponent(`${x[11]}, ${x[12]}, ${x[13]}`).replace(/%20/g,"-")+"_rb/";
+  return `<article class="lcard excard${x[15]?" is-new":""}${m.h?" mine-h":""}${m.s?" mine-s":""}" data-pid="${p}"><div class="lph">${ph}<span class="exfit" title="Overall fit with your weights">${fit}</span></div><div class="lb">
+    <div class="lpr">${x[4]?money(x[4]):""}${x[15]?' <span class="newb">New</span>':""}</div>
+    <div class="lad">${esc(x[11])}, ${esc(x[12])}, ${esc(x[13]||"")}<small>${exFacts1(x)}${x[14]?` · first seen ${fmtD(x[14])}`:""}</small></div>
+    ${sh&&sh.n?`<p class="exshn"><b>${esc(EXV.sharedBy||"Shared")} note:</b> ${esc(sh.n)}</p>`:""}
+    <div class="exbars">${bars}</div><ul class="exwhy">${why}</ul>${dxChips(p,false)}${geoChipsWrap(p)}
+    ${tabs.length?`<div class="ltabs">On the ${tabs.join(", ")} tab${tabs.length>1?"s":""}</div>`:""}
+    <div class="llk"><a href="https://www.redfin.com${esc(x[1])}" target="_blank" rel="noopener">Redfin</a><a href="${z}" target="_blank" rel="noopener">Zillow</a><a href="${satUrl(x[2],x[3],18)}" target="_blank" rel="noopener">Satellite</a><a href="#" class="exon" data-pid="${p}">On the map</a></div>
+    ${mineBtns(p)}</div></article>`}
+const geoChipsWrap=p=>{const g=geoChips(p); return g?`<span class="dxt">${g}</span>`:""};
+function renderExplore(){
+  const list=$x("list");
+  if(typeof EX==="undefined"||!EX.L||!EX.L.length){list.innerHTML='<p class="empty">Loading…</p>';return}
+  if(!$x("exwrap")){
+    if(EXV.map){try{EXV.map.remove()}catch(e){} EXV.map=null; EXV.lay=null}
+    list.innerHTML=`<div id="exwrap"><div id="exban"></div><div class="exgrid"><div id="exlist"></div><div id="exmapbox"><div id="exmap"></div></div></div></div>`}
+  exBanner(); exFacts();
+  const F=exList(), view=F.slice(0,LIMIT); EXV.F=F;
+  let html=`<p class="count">${F.length.toLocaleString()} listing${F.length===1?"":"s"}${F.length?" · best fit first with your weights":""}</p><div class="lgrid exlg">${view.map(exCard).join("")}</div>`;
+  if(F.length>LIMIT)html+=`<div class="more"><button id="more" type="button">Show ${Math.min(100,F.length-LIMIT)} more of ${F.length.toLocaleString()}</button></div>`;
+  if(!F.length)html=`<p class="empty">${$x("exstar").checked?"No starred listings match. Star listings with ☆ on any tab.":"No listings match those filters."}</p>`;
+  $x("exlist").innerHTML=html;
+  exMarkers()}
+function exMapInit(){
+  if(EXV.map||typeof L==="undefined"||!$x("exmap"))return;
+  const m=EXV.map=L.map("exmap",{zoomControl:true,preferCanvas:true,worldCopyJump:true}).setView([39.5,-96],4);
+  const streets=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"});
+  const sat=L.layerGroup([L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagery: Esri, Maxar, Earthstar Geographics"}),
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,opacity:.9})]);
+  let b="Streets"; try{b=localStorage.getItem("cw-exbase")||b}catch(e){}
+  (b==="Satellite"?sat:streets).addTo(m); L.control.layers({Streets:streets,Satellite:sat},null,{collapsed:false}).addTo(m);
+  m.on("baselayerchange",e=>{try{localStorage.setItem("cw-exbase",e.name)}catch(_){}});
+  EXV.lay=L.layerGroup().addTo(m); EXV.fit=true}
+function exColor(f){return f>=70?"#0d6b78":f>=55?"#2f8f6f":f>=40?"#c99700":"#9aa3a5"}
+function exMarkers(){if(mode!=="explore"||!EXV.F)return; exMapInit(); if(!EXV.map)return;
+  const m=EXV.map; EXV.lay.clearLayers();
+  const top=EXV.F.slice(0,Math.max(LIMIT,400));
+  top.slice().reverse().forEach(([x,fit])=>{const st=mineGet(x[0]).s;
+    L.circleMarker([x[2],x[3]],{radius:st?8:6,weight:st?3:1.5,color:st?"#e8590c":"#ffffff",fillColor:exColor(fit),fillOpacity:.92})
+      .bindPopup(()=>`<div class="pp-price">${x[4]?money(x[4]):""} <span class="tt">Fit ${fit}</span></div><div class="pp-sub">${exFacts1(x)}</div><div>${esc(x[11])}, ${esc(x[12])}, ${esc(x[13]||"")}</div><div class="pp-water">${exWhy(x).slice(0,3).map(([k,t])=>`<b>${EXN[k]}</b> ${esc(t)}`).join("<br>")}</div><div class="pp-links"><a href="https://www.redfin.com${esc(x[1])}" target="_blank" rel="noopener">View listing on Redfin</a><a class="alt" href="#" onclick="exGoCard('${x[0]}');return false">Show in the list</a></div>`,{maxWidth:300})
+      .addTo(EXV.lay)});
+  setTimeout(()=>{try{m.invalidateSize()}catch(e){}},50);
+  if(EXV.fit&&top.length){EXV.fit=false; const b=L.latLngBounds(top.slice(0,200).map(([x])=>[x[2],x[3]])); try{m.fitBounds(b.pad(0.08),{maxZoom:11})}catch(e){}}}
+function exGoCard(p){let el=document.querySelector(`.excard[data-pid="${p}"]`);
+  if(!el){const i=(EXV.F||[]).findIndex(([x])=>x[0]===p); if(i>=LIMIT){LIMIT=Math.ceil((i+1)/100)*100; render(); el=document.querySelector(`.excard[data-pid="${p}"]`)}}
+  if(el){el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.add("exhl"); setTimeout(()=>el.classList.remove("exhl"),1800)}}
+document.addEventListener("click",e=>{const a=e.target.closest(".exon"); if(!a)return; e.preventDefault();
+  const x=EX.L.find(r=>r[0]===a.dataset.pid); if(!x||!EXV.map)return;
+  const box=$x("exmapbox"); if(box&&window.__phone&&__phone())box.scrollIntoView({behavior:"smooth",block:"start"});
+  EXV.map.setView([x[2],x[3]],15); EXV.lay.eachLayer(l=>{const ll=l.getLatLng&&l.getLatLng(); if(ll&&Math.abs(ll.lat-x[2])<1e-6&&Math.abs(ll.lng-x[3])<1e-6)l.openPopup()})});
+["exww","exwf","exwl","exwt","exwq","exwr"].forEach(id=>{const e=$x(id); if(!e)return; const out=e.nextElementSibling;
+  const sync=()=>{if(out)out.textContent=e.value}; sync(); e.addEventListener("input",()=>{sync(); LIMIT=100; if(mode==="explore")render()})});
+$x("exhid")&&$x("exhid").addEventListener("input",()=>document.documentElement.classList.toggle("showhid",$x("exhid").checked));
+["exsort","exty","exprice","exlens","exnofire","expub","exstar","exhid"].forEach(id=>{const e=$x(id); if(e)e.addEventListener("input",()=>{LIMIT=100; EXV.fit=true; if(mode==="explore")render()})});
+document.getElementById("st").addEventListener("input",()=>{EXV.fit=true});
+/* ---- sharing a shortlist: a link carrying the starred listings and notes */
+const b64u={enc:s=>{const b=new TextEncoder().encode(s); let t=""; b.forEach(c=>t+=String.fromCharCode(c)); return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")},
+  dec:s=>{const t=atob(s.replace(/-/g,"+").replace(/_/g,"/")); return new TextDecoder().decode(Uint8Array.from(t,c=>c.charCodeAt(0)))}};
+function exShareLink(){const L=Object.entries(MINE).filter(([,m])=>m.s).map(([p,m])=>m.n?[p,m.n]:[p]);
+  if(!L.length)return null;
+  let by=""; try{by=localStorage.getItem("cw-name")||""}catch(e){}
+  return location.origin+location.pathname+"?tab=explore#short="+b64u.enc(JSON.stringify({v:1,by,L}))}
+$x("exshare")&&$x("exshare").addEventListener("click",async()=>{
+  let by=""; try{by=localStorage.getItem("cw-name")||""}catch(e){}
+  const u=exShareLink(); const ban=$x("exban");
+  if(!u){if(ban)ban.innerHTML=`<div class="exnote">Star some listings first (☆ Star on any listing, on any tab), then share them.</div>`; return}
+  const n=Object.values(MINE).filter(m=>m.s).length;
+  try{if(navigator.share&&window.__phone&&__phone()){await navigator.share({title:"Shortlist: Clearest Water by State",text:`${n} listing${n>1?"s":""} I've starred`,url:u});return}}catch(e){if(e&&e.name==="AbortError")return}
+  let ok=false; try{await navigator.clipboard.writeText(u); ok=true}catch(e){}
+  if(ban)ban.innerHTML=`<div class="exnote"><b>${ok?"Link copied.":"Your shortlist link:"}</b> It carries your ${n} starred listing${n>1?"s":""} and notes; whoever opens it sees them here and can add them to their own stars.
+    <input class="exlink" readonly value="${esc(u)}" onclick="this.select()"> <label>Sign it as <input id="exby" value="${esc(by)}" placeholder="your name" maxlength="30"></label></div>`;
+  const nm=$x("exby"); nm&&nm.addEventListener("change",()=>{try{localStorage.setItem("cw-name",nm.value.trim())}catch(e){} $x("exshare").click()})});
+function exReadShared(){const m=/^#short=([A-Za-z0-9_-]+)/.exec(location.hash); if(!m)return;
+  try{const o=JSON.parse(b64u.dec(m[1])); EXV.shared={}; (o.L||[]).forEach(([p,n])=>EXV.shared[p]={n:n||""}); EXV.sharedBy=o.by?o.by+"'s":"Their"; EXV.sharedName=o.by||""}catch(e){EXV.shared=null}}
+exReadShared();
+function exBanner(){const ban=$x("exban"); if(!ban||!EXV.shared){if(ban&&!ban.querySelector(".exnote"))ban.innerHTML="";return}
+  const ids=Object.keys(EXV.shared), have=ids.filter(p=>EX.L.some(x=>x[0]===p)).length;
+  ban.innerHTML=`<div class="exnote exshared"><b>${EXV.sharedName?esc(EXV.sharedName)+"'s shortlist":"A shared shortlist"}</b>: ${ids.length} listing${ids.length>1?"s":""}${have<ids.length?` (${ids.length-have} no longer listed)`:""}.
+    <button type="button" class="exbtn" id="exadd">Add them to my stars</button> <button type="button" class="exbtn" id="exclose">Show all listings</button></div>`;
+  $x("exadd").onclick=()=>{ids.forEach(p=>{const o=Object.assign({},MINE[p]); o.s=1; if(EXV.shared[p].n&&!o.n)o.n=(EXV.sharedName?EXV.sharedName+": ":"")+EXV.shared[p].n; o.t=Date.now(); MINE[p]=o}); mineSave(); $x("exadd").textContent="Added ✓"; exFacts(); render()};
+  $x("exclose").onclick=()=>{EXV.shared=null; try{history.replaceState(null,"",location.pathname+location.search)}catch(e){} EXV.fit=true; render()}}
+/* ---- every tab: stars/hide/notes and the map-check badges on each listing; hidden listings dimmed away */
+{const d0=dxDecorate; dxDecorate=function(root){d0(root); if(!root)return;
+  root.querySelectorAll('ul.lsts>li[data-dx="1"]:not([data-mine])').forEach(li=>{const a=li.querySelector('a[href^="https://www.redfin.com/"]'), p=a&&pidOf(a.getAttribute("href")); li.dataset.mine="1"; if(!p)return;
+    let dx=li.querySelector(":scope>.dx"); if(!dx){li.insertAdjacentHTML("beforeend",'<div class="dx"></div>'); dx=li.querySelector(":scope>.dx")}
+    const g=geoChips(p); if(g){const t=dx.querySelector(".dxt"); t?t.insertAdjacentHTML("beforeend",g):dx.insertAdjacentHTML("beforeend",`<span class="dxt">${g}</span>`)}
+    dx.insertAdjacentHTML("beforeend",mineBtns(p)); mineMark(li,p);
+    const ph=dx.querySelector(":scope>.dxph"); if(ph){li.prepend(ph); li.classList.add("phc")}})}}   /* photo cards: the photo beside the listing */
+{const lc=landCard; landCard=function(x){return lc(x).replace('<div class="llk">',`${geoChipsWrap(x[0])}<div class="llk">`).replace(/<\/div><\/div><\/article>$/,`</div>${mineBtns(x[0])}</div></article>`)}}
+{const lo=landOK; landOK=function(x,o){if(!lo(x,o))return false; const g=DX&&DX.G&&DX.G[x[0]]; if($x("hideflood").checked&&g&&g[0]>=4)return false; const m=MINE[x[0]]; return !(m&&m.h)}}
+$x("hideflood").addEventListener("input",()=>{try{localStorage.setItem("secchi-hideflood",$x("hideflood").checked?"1":"")}catch(e){} mfApply(); LIMIT=100; render()});
+try{if(!/[?&]hideflood=/.test(location.search))$x("hideflood").checked=!!localStorage.getItem("secchi-hideflood")}catch(e){}
+
+/*</explore-js>*/
 /* ---------- map tab ---------- */
 const MAPV={map:null,base:null,counties:null,cluster:null,waters:null,topo:null,ready:false,fitted:false};
 const tok=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();

@@ -518,3 +518,19 @@ https://cyberviking78.github.io/clearest-water/export/. pipeline/fixes/my_locati
   gets one Redfin search a day (prefetch.py skips the waterfront-filter search for them, since they keep only listings on the
   shore), the Property tab lists one only once it has a listing, the map popups say "clear by satellite (about 16-22 ft)", and
   Upscale leaves them out. The waters search went from 4 to 6 parallel jobs for the extra searches.
+
+## Map checks, Explore, stars and shortlists (Dec 2, 2026, evening)
+- `land/checks.py` gained four checks, cached per listing in `land/checks.json` like the stream, rock and terrain checks:
+  **f** FEMA flood zone at the map point and across the lot (Esri's copy of the National Flood Hazard Layer), **p** public or
+  conservation land bordering the lot or within 1 km (USGS PAD-US 4.1 fee ownership), **w** USFS Wildfire Hazard Potential 2023
+  (through the federal GeoPlatform; the Forest Service's own server refuses scripts), and **b** where a stream runs within 60 m of
+  the map point, the house's own outline (FEMA USA Structures) against the stream. `land/landscape.py` uses the outline when it
+  has one: "stream runs under the house" or "within 8 m of its walls" instead of the map-point estimate.
+- `explore/explore.py` (step "explore", after "landscape"): scores every listing on water, trail, forest, landscape, quiet and
+  low risk; writes the Explore table (`const EX`, loaded only for that tab), adds badges data to `details.json` (field G: flood
+  zone, public land, wildfire, freeway distance), and installs the Explore tab from `explore.html`, `explore-ctl.html`,
+  `explore.css` and `explore.js` (those files are the source; edit them, not page.html). Freeway lines are the Census TIGER
+  primary roads, downloaded each run (cached in `explore/src/`, not committed).
+- Stars, hidden listings and notes are per browser (localStorage `cw-mine`); "Share shortlist" makes a link (`#short=...`) with the
+  starred listings and notes. "Hide flood zones" works on every tab (house point in a 1% zone or floodway).
+- Listing rows with a photo show as photo cards on every tab.

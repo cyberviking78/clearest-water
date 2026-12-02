@@ -15,7 +15,7 @@ classic one-file page instead, so the site never breaks because of this step.
 Usage: imported by make_site.py: build(html, repo_dir)"""
 import glob, hashlib, json, os, re
 HERE = os.path.dirname(os.path.abspath(__file__))
-LAZY = ["LS", "FSD", "PR", "NL", "NR", "SH", "TR", "WT", "CT", "OG", "RF", "RFZ", "ML", "OC", "FSI", "FSB", "MOS", "UP", "LAND", "SKY", "SAT"]
+LAZY = ["LS", "FSD", "PR", "NL", "NR", "SH", "TR", "WT", "CT", "OG", "RF", "RFZ", "ML", "OC", "FSI", "FSB", "MOS", "UP", "LAND", "SKY", "SAT", "EX"]
 def _h(b): return hashlib.sha1(b if isinstance(b, bytes) else b.encode()).hexdigest()[:10]
 def _skel(o):
     """what a table looks like before its file arrives: same top-level keys, lists and maps empty, small values kept"""
