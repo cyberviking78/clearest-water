@@ -97,4 +97,7 @@ print(f"details.json: {len(DD)} listings, {sum(1 for v in DD.values() if v[0])} 
 # ---- alerts: standout listings first seen today
 import alerts
 alerts.build(h, H, site, reg, meta, LAND, info, os.path.join(REPO, "alerts.json"))
+# ---- numbers for the health check (ci/health.py)
+json.dump(dict(date=TODAY, **D.STATS, landscape=len(LAND), checks_pending={k: sum(1 for p, _, _ in cands if (C.get(p) or {}).get(k) is None) for k in "nre"}),
+          open(os.path.join(HERE, "metrics.json"), "w"), indent=1)
 print(f"LAND DONE in {round((time.time() - t0) / 60, 1)} min", flush=True)

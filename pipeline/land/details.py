@@ -84,14 +84,14 @@ def num(x, f=float):
     except (TypeError, ValueError): return None
 def collect():
     """every home in the saved searches with the extra columns -> {pid: record}"""
-    H = {}; files = 0
+    H = {}; files = 0; short = 0
     for d in DIRS:
         for f in glob.glob(os.path.join(PL, d, "**", "*.csv"), recursive=True):
             files += 1
             try: rows = list(csv.reader(open(f, encoding="utf-8", errors="replace")))
             except Exception: continue
             for r in rows[1:]:
-                if len(r) < 37: continue
+                if len(r) < 37: short += 1; continue
                 m = re.search(r"/home/(\d+)", r[20])
                 if not m or not r[25]: continue
                 pid = m.group(1)
@@ -101,7 +101,15 @@ def collect():
                               lot=num(r[12]), year=num(r[13], int), dom=num(r[14], int), lat=num(r[25]), lon=num(r[26]), mls=r[22], ds=r[31],
                               ph=r[32], np=num(r[33], int) or 0, stories=num(r[34]), tags=r[35], text=r[36], src={d.split("/")[0]})
     print(f"details: {len(H)} homes from {files} saved searches", flush=True)
+    global STATS
+    n = max(len(H), 1)
+    STATS = dict(homes=len(H), searches=files, rows_without_details=short,
+                 photos=round(sum(1 for h in H.values() if h["ds"] and h["mls"] and h["np"]) / n, 3),
+                 descriptions=round(sum(1 for h in H.values() if len(h["text"]) > 40) / n, 3),
+                 prices=round(sum(1 for h in H.values() if h["price"]) / n, 3),
+                 sizes=round(sum(1 for h in H.values() if h["kind"] != "h" or h["sqft"]) / n, 3))
     return H
+STATS = {}
 def enrich(H):
     for h in H.values():
         h["feat"] = mine(h["text"] + " | " + h["tags"].replace(" | ", ". "))

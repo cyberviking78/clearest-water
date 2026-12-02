@@ -34,4 +34,8 @@ subprocess.run([sys.executable, os.path.join(PL, "mapbuild", "make_site.py"), PA
 # Google Earth / My Maps files, published with the site under export/ (a failure here doesn't stop the refresh)
 r = subprocess.run([sys.executable, os.path.join(PL, "export", "make_kml.py"), PAGE, os.path.join(REPO, "export")], capture_output=True, text=True)
 out["maps export"] = {"ok": r.returncode == 0, "last": (r.stdout.strip().splitlines() or [r.stderr.strip()[-300:]])[-1]}
+save()
+# health check: Redfin's format, failed steps, map services (ci/health.json, read by the daily report)
+r = subprocess.run([sys.executable, os.path.join(REPO, "ci", "health.py")], capture_output=True, text=True)
+sys.stdout.write(r.stdout[-3000:]); out["health"] = (r.stdout.strip().splitlines() or [r.stderr.strip()[-300:]])[-1]
 save(); print(json.dumps(out, indent=1))

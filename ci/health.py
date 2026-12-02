@@ -1,0 +1,45 @@
+"""Health check after each refresh (Dec 2, 2026): is Redfin still answering in the format the pipeline reads, did every step
+run, did the map services answer? Writes ci/health.json, which the daily Claude report reads and passes on to Chad, and prints
+GitHub warnings. Keeps 30 days of numbers in ci/health_history.json to compare against. Exits 0 always (a warning, not a stop).
+Problems it looks for:
+  - Redfin's feed changed shape: far fewer homes than usual (under 60% of the last week's median), or the extra columns
+    went blank (photos, descriptions, prices or house sizes missing for more than 20% of homes)
+  - a refresh step failed (its tab kept the previous day's data), or any Redfin searches failed
+  - landscape map checks piling up (a map service has been down for a while)
+Usage (from the repository root): python3 ci/health.py"""
+import json, os, re, statistics, datetime
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TODAY = datetime.date.today().isoformat()
+run = json.load(open(os.path.join(REPO, "ci", "last_run.json")))
+m = {}
+try: m = json.load(open(os.path.join(REPO, "pipeline", "land", "metrics.json")))
+except Exception: pass
+hp = os.path.join(REPO, "ci", "health_history.json")
+hist = json.load(open(hp)) if os.path.exists(hp) else []
+problems, notes = [], []
+for name, st in run.get("steps", {}).items():
+    if not st.get("ok"): problems.append(f"The {name} step failed ({(st.get('error') or '')[:160]}); its tab kept the previous data.")
+    for line in st.get("last") or []:
+        f = re.search(r"failed (\d+)", line)
+        if "PREFETCH DONE" in line and f and int(f.group(1)) > 0: notes.append(f"{name}: {f.group(1)} Redfin searches failed and were skipped.")
+if run.get("maps export", {}).get("ok") is False: notes.append("The Google Earth / My Maps export failed.")
+if not m or m.get("date") != TODAY:
+    problems.append("The listing-details step didn't record today's numbers, so the Redfin format couldn't be checked.")
+else:
+    prev = [h["homes"] for h in hist if h.get("date") != TODAY and h.get("homes")][-7:]
+    if prev and m["homes"] < 0.6 * statistics.median(prev):
+        problems.append(f"Redfin returned {m['homes']:,} homes, far fewer than the recent median of {int(statistics.median(prev)):,}: its feed may have changed or be blocking the searches.")
+    for k, label, lo in (("photos", "photos", .8), ("descriptions", "descriptions", .8), ("prices", "prices", .95), ("sizes", "house sizes", .6)):
+        if m.get(k) is not None and m[k] < lo:
+            problems.append(f"Only {round(m[k] * 100)}% of Redfin homes came with {label} (normally nearly all): the feed's format may have changed (pipeline/rfjson.py).")
+    if m.get("rows_without_details"): notes.append(f"{m['rows_without_details']:,} saved search rows had no detail columns (older downloads).")
+    cp = m.get("checks_pending") or {}
+    names = {"n": "stream and pond (USGS NHD)", "r": "soil survey (USDA)", "e": "terrain (AWS Terrain Tiles)"}
+    for k, v in cp.items():
+        if v > 2000: notes.append(f"{v:,} listings are still waiting for the {names[k]} check; that map service may be down (they're retried daily).")
+hist = [h for h in hist if h.get("date") != TODAY] + ([{k: m.get(k) for k in ("date", "homes", "photos", "descriptions", "prices", "sizes")}] if m else [])
+json.dump(hist[-30:], open(hp, "w"), indent=0)
+out = dict(date=TODAY, ok=not problems, problems=problems, notes=notes, metrics=m)
+json.dump(out, open(os.path.join(REPO, "ci", "health.json"), "w"), indent=1)
+for p in problems: print("::warning::" + p)
+print("HEALTH", "OK" if not problems else f"{len(problems)} problem(s)", "|", len(notes), "note(s)")

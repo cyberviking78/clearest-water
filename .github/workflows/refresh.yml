@@ -88,14 +88,14 @@ jobs:
           - {name: up-2, kind: up, shard: 2/4}
           - {name: up-3, kind: up, shard: 3/4}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # main runs (scheduled, "Run workflow", or "Re-run" of an old run) always use the newest code on main
           ref: ${{ github.ref_name == 'main' && 'main' || github.sha }}
           sparse-checkout: |
             pipeline
             ci
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -q $PY_DEPS
@@ -118,7 +118,7 @@ jobs:
           esac
           mkdir -p "$OUT"; echo "OUT=pipeline/$OUT" >> "$GITHUB_ENV"
           echo "$(find "$OUT" -type f | wc -l) files saved"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dl-${{ matrix.kind }}-${{ strategy.job-index }}
           path: ${{ env.OUT }}
@@ -132,22 +132,22 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 300
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name == 'main' && 'main' || github.sha }}
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -q $PY_DEPS
-      - {uses: actions/download-artifact@v4, with: {pattern: dl-waters-*, merge-multiple: true, path: pipeline/wcsv}}
-      - {uses: actions/download-artifact@v4, with: {pattern: dl-heads-*, merge-multiple: true, path: pipeline/heads/rf}}
-      - {uses: actions/download-artifact@v4, with: {pattern: dl-trails-*, merge-multiple: true, path: pipeline/trails/rf}}
-      - {uses: actions/download-artifact@v4, with: {pattern: dl-cities-*, merge-multiple: true, path: pipeline/cities/rf}}
-      - {uses: actions/download-artifact@v4, with: {pattern: dl-og-*, merge-multiple: true, path: pipeline/og/csv}}
-      - {uses: actions/download-artifact@v4, with: {pattern: dl-rain-*, merge-multiple: true, path: pipeline/rain/csv}}
-      - {uses: actions/download-artifact@v4, with: {pattern: dl-wild-*, merge-multiple: true, path: pipeline/wild/csv}}
-      - {uses: actions/download-artifact@v4, with: {pattern: dl-ocean-*, merge-multiple: true, path: pipeline/ocean/csv}}
-      - {uses: actions/download-artifact@v4, with: {pattern: dl-up-*, merge-multiple: true, path: pipeline/up/wcsv}}
+      - {uses: actions/download-artifact@v8, with: {pattern: dl-waters-*, merge-multiple: true, path: pipeline/wcsv}}
+      - {uses: actions/download-artifact@v8, with: {pattern: dl-heads-*, merge-multiple: true, path: pipeline/heads/rf}}
+      - {uses: actions/download-artifact@v8, with: {pattern: dl-trails-*, merge-multiple: true, path: pipeline/trails/rf}}
+      - {uses: actions/download-artifact@v8, with: {pattern: dl-cities-*, merge-multiple: true, path: pipeline/cities/rf}}
+      - {uses: actions/download-artifact@v8, with: {pattern: dl-og-*, merge-multiple: true, path: pipeline/og/csv}}
+      - {uses: actions/download-artifact@v8, with: {pattern: dl-rain-*, merge-multiple: true, path: pipeline/rain/csv}}
+      - {uses: actions/download-artifact@v8, with: {pattern: dl-wild-*, merge-multiple: true, path: pipeline/wild/csv}}
+      - {uses: actions/download-artifact@v8, with: {pattern: dl-ocean-*, merge-multiple: true, path: pipeline/ocean/csv}}
+      - {uses: actions/download-artifact@v8, with: {pattern: dl-up-*, merge-multiple: true, path: pipeline/up/wcsv}}
       - name: Run the refresh steps and rebuild the site
         run: python3 ci/assemble.py
       - name: Commit to main (GitHub Pages publishes it)
@@ -155,7 +155,7 @@ jobs:
         run: |
           git config user.name "Clearest Water refresh"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A index.html robots.txt .nojekyll pipeline export ci/last_run.json details.json alerts.json
+          git add -A index.html robots.txt .nojekyll pipeline export ci/last_run.json ci/health.json ci/health_history.json details.json alerts.json
           git commit -q -m "Refresh listings $(date -u +%F)" || { echo "nothing changed"; exit 0; }
           for i in 1 2 3; do
             if git pull -q --rebase origin main; then git push -q origin HEAD:main && exit 0
@@ -166,7 +166,7 @@ jobs:
               git rebase --abort || true
               git fetch -q origin main && git reset -q --hard origin/main
               python3 ci/assemble.py
-              git add -A index.html robots.txt .nojekyll pipeline export ci/last_run.json details.json alerts.json
+              git add -A index.html robots.txt .nojekyll pipeline export ci/last_run.json ci/health.json ci/health_history.json details.json alerts.json
               git commit -q -m "Refresh listings $(date -u +%F)" || { echo "nothing changed"; exit 0; }
             fi
             sleep 15
@@ -180,7 +180,7 @@ jobs:
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --jq .status
       - name: Keep test results
         if: github.ref != 'refs/heads/main' || inputs.test
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-result
           retention-days: 7
@@ -188,6 +188,7 @@ jobs:
             index.html
             pipeline/page.html
             ci/last_run.json
+            ci/health.json
             pipeline/listings.json
             pipeline/meta.json
             details.json
