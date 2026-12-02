@@ -60,13 +60,15 @@ jobs:
     timeout-minutes: 240
     strategy:
       fail-fast: false
-      max-parallel: 24
+      max-parallel: 26
       matrix:
         include:
-          - {name: waters-0, kind: waters, shard: 0/4}
-          - {name: waters-1, kind: waters, shard: 1/4}
-          - {name: waters-2, kind: waters, shard: 2/4}
-          - {name: waters-3, kind: waters, shard: 3/4}
+          - {name: waters-0, kind: waters, shard: 0/6}
+          - {name: waters-1, kind: waters, shard: 1/6}
+          - {name: waters-2, kind: waters, shard: 2/6}
+          - {name: waters-3, kind: waters, shard: 3/6}
+          - {name: waters-4, kind: waters, shard: 4/6}
+          - {name: waters-5, kind: waters, shard: 5/6}
           - {name: heads-0, kind: heads, shard: 0/2}
           - {name: heads-1, kind: heads, shard: 1/2}
           - {name: trails-0, kind: trails, shard: 0/8}

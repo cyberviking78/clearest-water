@@ -512,4 +512,9 @@ https://cyberviking78.github.io/clearest-water/export/. pipeline/fixes/my_locati
   in those bands are 15 ft or clearer. Every unmeasured lake of 500 nm or bluer (8+ summer images) is listed under its state on the
   Lakes tab ("N more lakes look clear from space") with the estimate, size and name from NHD medium-resolution waterbodies (layer
   10; src/sat_names.json), and links to the satellite view and Zillow's waterfront listings around it; a map layer shows them too.
-  Not yet in the property search: these lakes need shorelines and Redfin search boxes like the measured ones (next step).
+  water/sat_search.py (Chad, Dec 2: MI, MN, WI, VT, NH, ME, NY and NC only; Zillow links elsewhere) put 4,264 of them into the
+  property search: props.json entries with "sat": true, "rk": null, "on_only": true and the estimate as "v" ("about 16-22 ft by
+  satellite"); NHD medium-resolution outlines as their shorelines (shore/<ST>.json, method "nhd-medium"); the matching PR rows. Each
+  gets one Redfin search a day (prefetch.py skips the waterfront-filter search for them, since they keep only listings on the
+  shore), the Property tab lists one only once it has a listing, the map popups say "clear by satellite (about 16-22 ft)", and
+  Upscale leaves them out. The waters search went from 4 to 6 parallel jobs for the extra searches.
