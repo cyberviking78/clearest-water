@@ -39,6 +39,8 @@ def build(h, repo):
         assert len(ms_) == 1, f"table {n} found {len(ms_)} times"; m = ms_[0]
         s = m.end(); o, e = json.JSONDecoder().raw_decode(code[s:])
         assert code[s + e] == ";", f"table {n} isn't followed by ;"
+        if isinstance(o, dict) and o.get("src") and not o.get("L"):          # a stub whose rows live in their own file (explore/ex.json)
+            o = json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), o["src"].replace("pipeline/", "", 1))))
         data[n] = (m.start(), s + e + 1, o)
     spans = sorted((a, b, n) for n, (a, b, o) in data.items())
     for a, b, n in spans:

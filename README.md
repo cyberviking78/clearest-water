@@ -16,3 +16,14 @@ Map data: trails © OpenStreetMap contributors and USGS; water from the USGS Nat
 Natural Earth; roads, towns and outlines from the US Census Bureau. Basemaps: OpenStreetMap, USGS The National Map, Esri.
 Satellite water clarity for the oceanfront search: NOAA CoastWatch (VIIRS Kd490). Landscape checks: USGS National Hydrography
 Dataset, USDA NRCS soil survey (SSURGO), USGS 3DEP elevation via AWS Terrain Tiles. Listings and listing photos: Redfin.
+
+## Dec 2, 2026 (evening): map checks, Explore, your own shortlist, and the page as a template
+- Every listing is checked against FEMA flood maps, USGS public land (PAD-US), the Forest Service's wildfire hazard, interstate
+  and freeway distance, and (for houses near a stream) the house's own building outline. Badges show on every tab; "Hide flood
+  zones" works on every tab.
+- **Explore** tab: every listing from every tab in one list and map, scored on water, forest, landscape, trail, quiet and low
+  risk with weights you set.
+- Star, hide and add notes to any listing (kept in your browser); **Share shortlist** makes a link with your stars and notes.
+- Listing rows with photos are photo cards.
+- The page's code now lives in source files (`pipeline/site/src`, `pipeline/explore`) with the data in `pipeline/site/data`;
+  `pipeline/page.html` is built from them (see pipeline/README.md).

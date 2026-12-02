@@ -24,6 +24,7 @@ for name, st in run.get("steps", {}).items():
         f = re.search(r"failed (\d+)", line)
         if "PREFETCH DONE" in line and f and int(f.group(1)) > 0: notes.append(f"{name}: {f.group(1)} Redfin searches failed and were skipped.")
 if run.get("maps export", {}).get("ok") is False: notes.append("The Google Earth / My Maps export failed.")
+if run.get("template", {}).get("ok") is False: notes.append("A refresh step changed the page's code, not just its data; the change isn't in the source files (pipeline/site/src) and will be lost on the next refresh.")
 if not m or m.get("date") != TODAY:
     problems.append("The listing-details step didn't record today's numbers, so the Redfin format couldn't be checked.")
 else:

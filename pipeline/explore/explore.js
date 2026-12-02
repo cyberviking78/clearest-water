@@ -92,7 +92,10 @@ function exCard(it){const [x,fit]=it, p=x[0], d=dxRec(p), m=mineGet(p), sh=EXV.s
 const geoChipsWrap=p=>{const g=geoChips(p); return g?`<span class="dxt">${g}</span>`:""};
 function renderExplore(){
   const list=$x("list");
-  if(typeof EX==="undefined"||!EX.L||!EX.L.length){list.innerHTML='<p class="empty">Loading…</p>';return}
+  if(typeof EX==="undefined"||!EX.L||!EX.L.length){list.innerHTML='<p class="empty">Loading…</p>';
+    if(typeof EX!=="undefined"&&EX.src&&!EXV.fetching&&!window.__need){EXV.fetching=1;   /* the one-file page: rows in their own file */
+      fetch(EX.src).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{Object.assign(EX,d); if(mode==="explore")render()}).catch(()=>{list.innerHTML='<p class="empty">Explore couldn\'t load its data.</p>'})}
+    return}
   if(!$x("exwrap")){
     if(EXV.map){try{EXV.map.remove()}catch(e){} EXV.map=null; EXV.lay=null}
     list.innerHTML=`<div id="exwrap"><div id="exban"></div><div class="exgrid"><div id="exlist"></div><div id="exmapbox"><div id="exmap"></div></div></div></div>`}

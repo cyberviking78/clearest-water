@@ -1,5 +1,6 @@
-"""Final job of the GitHub refresh: with every shard's Redfin downloads already in place, run the refresh steps in their usual
-order (each reuses the downloads and only searches what's missing), then rebuild the site page.
+"""Final job of the GitHub refresh: with every shard's Redfin downloads already in place, build the page from its source
+(pipeline/site/template.py), run the refresh steps in their usual order (each reuses the downloads and only searches what's
+missing, and refreshes its data in the page), save the data back to pipeline/site/data, then rebuild the web copy.
 Writes ci/last_run.json, which the Claude report task reads. Exits non-zero only if the main water step fails, in which case
 nothing should be committed. Usage (from the repository root): python3 ci/assemble.py"""
 import json, os, shutil, subprocess, sys, time, datetime
@@ -13,6 +14,10 @@ STEPS = [("waters", "run.py"), ("springheads", "heads/run_heads.py"), ("trails",
          ("explore", "explore/explore.py")]   # then Explore, which scores every listing (and adds map-check badges to details.json)
 out = dict(date=datetime.date.today().isoformat(), run=os.environ.get("GITHUB_RUN_ID"), steps={})
 def save(): json.dump(out, open(os.path.join(REPO, "ci", "last_run.json"), "w"), indent=1)
+# the page is built from its source files (pipeline/site/src, explore/, and the data in site/data); see site/template.py
+TPL = os.path.join(PL, "site", "template.py")
+if os.path.exists(os.path.join(PL, "site", "src", "page.html")):
+    subprocess.run([sys.executable, TPL, "build"], cwd=PL, check=True)
 for name, script in STEPS:
     if not os.path.exists(os.path.join(PL, script)): continue
     shutil.copy(PAGE, PAGE + ".bak"); t = time.time()
@@ -28,6 +33,10 @@ for name, script in STEPS:
         if name == "waters": save(); sys.exit(1)
     save()
 os.remove(PAGE + ".bak")
+if os.path.exists(os.path.join(PL, "site", "src", "page.html")):
+    r = subprocess.run([sys.executable, TPL, "save"], cwd=PL, capture_output=True, text=True); sys.stdout.write(r.stdout[-3000:])
+    out["template"] = {"ok": r.returncode == 0, "last": (r.stdout.strip().splitlines() or [r.stderr.strip()[-300:]])[-1][:400]}
+    save()
 h = open(PAGE).read()
 if "#mapwrap.max{" not in h:
     subprocess.run([sys.executable, os.path.join(PL, "fixes", "restore_css.py"), PAGE], check=True); h = open(PAGE).read()

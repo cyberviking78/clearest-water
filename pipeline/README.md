@@ -534,3 +534,17 @@ https://cyberviking78.github.io/clearest-water/export/. pipeline/fixes/my_locati
 - Stars, hidden listings and notes are per browser (localStorage `cw-mine`); "Share shortlist" makes a link (`#short=...`) with the
   starred listings and notes. "Hide flood zones" works on every tab (house point in a 1% zone or floodway).
 - Listing rows with a photo show as photo cards on every tab.
+
+## The page's source (Dec 2, 2026): template, code and data files
+`pipeline/page.html` is now built, not edited. Its source:
+- `site/src/page.html`: the markup, with `<!--@include path@-->` lines; `site/src/css/*.css` the styles; `site/src/js/*.js` the code,
+  one file per section in page order; `site/src/vendor/*.js` Leaflet, MarkerCluster and TopoJSON; `explore/explore.*` the Explore tab.
+- `site/data/<NAME>.json`: the data tables (`/*@data NAME@*/` in the code becomes `const NAME=...;`).
+- `site/template.py build` writes page.html from these; `save` writes each table in page.html back to `site/data/` and checks the
+  source still builds the page exactly; `check` only compares.
+The refresh (`ci/assemble.py`) builds the page first, runs the steps (which refresh data in page.html as before), then saves.
+If a step changes code rather than data, `save` reports it (ci/last_run.json "template", and a note in the health check):
+**code changes go in the source files**, then `template.py build`. The old patch scripts' first-run branches no longer run,
+because the code they would add is already in the source.
+The Explore rows live in `explore/ex.json` (7+ MB); the page holds a stub that points at it, the web copy turns it into the
+Explore tab's data file, and the one-file page fetches it when Explore opens (so the claude.ai copy stays under 16 MB).

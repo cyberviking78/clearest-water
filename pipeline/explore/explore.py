@@ -270,7 +270,10 @@ for i, p in enumerate(pids):
          pb[4] if len(pb) > 4 else "", wh, fm if fm is not None and fm < 3219 else None]
     if g[0] or g[2] or g[4] or (wh and wh >= 3) or g[10] is not None: G[p] = g
 EX = dict(date=TODAY, n=len(L), T=list(TN), sky=SKYN, L=L)
-data = "const EX=" + json.dumps(EX, separators=(",", ":"), ensure_ascii=False) + ";\n"
+# the rows go in their own file (7+ MB): the web copy turns it into the Explore tab's data file, and the one-file page (the
+# claude.ai copy) fetches it when Explore opens, so the page stays under 16 MB
+json.dump(EX, open(os.path.join(HERE, "ex.json"), "w"), separators=(",", ":"), ensure_ascii=False)
+data = "const EX=" + json.dumps(dict(date=TODAY, n=len(L), T=[], sky=SKYN, L=[], src="pipeline/explore/ex.json"), separators=(",", ":")) + ";\n"
 # ---------------------------------------------------------------- details.json gains G
 DX["G"] = G; json.dump(DX, open(DJ, "w"), separators=(",", ":"), ensure_ascii=False)
 # ---------------------------------------------------------------- the page: data, then the tab (from the files beside this script)
@@ -333,4 +336,4 @@ from collections import Counter
 print(f"EXPLORE {TODAY}: {len(L):,} listings; flood zone at the house {sum(1 for x in L if x[30] >= 4):,}, on part of the lot {sum(1 for x in L if x[31] >= 4 and x[30] < 4):,}; "
       f"borders public land {sum(1 for x in L if x[32] == 2):,}; wildfire high or very high {sum(1 for x in L if x[33] in (4, 5)):,}; "
       f"freeway within 1 mile {sum(1 for x in L if x[35] is not None and x[35] < 1609):,}; strong on 3+ lenses {sum(1 for x in L if sum(v >= 60 for v in (x[17], x[19], x[22], x[24])) >= 3):,}; "
-      f"{round(len(data) / 1e6, 1)} MB; {round(time.time() - t0)} s", flush=True)
+      f"{round(os.path.getsize(os.path.join(HERE, 'ex.json')) / 1e6, 1)} MB; {round(time.time() - t0)} s", flush=True)
