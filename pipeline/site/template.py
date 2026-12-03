@@ -6,6 +6,7 @@ scripts edited in place. Now the source lives in files, and page.html is built f
   site/src/vendor/*.js      Leaflet, MarkerCluster and TopoJSON (inlined so the page loads nothing from other sites)
   explore/explore.*         the Explore tab (its own folder, included from there)
   site/data/<NAME>.json     the data tables (const NAME=... in the page), refreshed by the pipeline's steps
+  site/data/<name>.txt      bits of page text a step writes (<!--@text name@-->: the run date)
 Directives: <!--@include path@--> in markup, /*@include path@*/ in styles and code (paths from pipeline/), and /*@data NAME@*/
 for a data table (becomes const NAME=<site/data/NAME.json>;).
 The refresh (ci/assemble.py) builds page.html from these first, lets each step refresh its data in page.html as before, then saves
@@ -21,6 +22,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); PL = os.path.dirname(HERE)
 SRC = os.path.join(HERE, "src"); DATA = os.path.join(HERE, "data"); PAGE = os.path.join(PL, "page.html")
 INC = re.compile(r"<!--@include ([\w./-]+)@-->|/\*@include ([\w./-]+)@\*/")
 DAT = re.compile(r"/\*@data ([A-Z][A-Z0-9_]*)@\*/")
+TXT = re.compile(r"<!--@text ([a-z]+)@-->")
+TEXTS = {"rundate": r'<span class="rundate">([^<]*)</span>'}     # bits of page text a step writes (patch_page.py: the run date)
 def read(p): return open(p, encoding="utf-8", newline="").read()
 def write(p, s):
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -28,6 +31,7 @@ def write(p, s):
 def expand(s, depth=0):
     assert depth < 8, "includes nested too deep"
     s = INC.sub(lambda m: expand(read(os.path.join(PL, m.group(1) or m.group(2))), depth + 1), s)
+    s = TXT.sub(lambda m: read(os.path.join(DATA, m.group(1) + ".txt")), s)
     return DAT.sub(lambda m: "const " + m.group(1) + "=" + read(os.path.join(DATA, m.group(1) + ".json")) + ";", s)
 def build(): return expand(read(os.path.join(SRC, "page.html")))
 def names():
@@ -43,6 +47,10 @@ def save():
         s = ms[0].end(); _, e = json.JSONDecoder().raw_decode(h[s:]); assert h[s + e] == ";"
         new = h[s:s + e]; p = os.path.join(DATA, name + ".json")
         if not os.path.exists(p) or read(p) != new: write(p, new); n += 1
+    for name, rx in TEXTS.items():
+        m = re.search(rx, h)
+        if m and os.path.exists(os.path.join(DATA, name + ".txt")) and read(os.path.join(DATA, name + ".txt")) != m.group(1):
+            write(os.path.join(DATA, name + ".txt"), m.group(1)); n += 1
     print(f"data saved: {n} of {len(names())} tables changed", flush=True)
     return check()
 def check():

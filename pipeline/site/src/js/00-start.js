@@ -1,6 +1,6 @@
 
 /*@data LS@*/
-const RUN={"date":"2026-12-02","prev":"2026-11-25","n":2262,"new":95,"gone":17};
+/*@data RUN@*/
 /*@data FSD@*/
 /*@data PR@*/
 /*@data NL@*/
@@ -43,7 +43,7 @@ const MISSING={
 /*@data CY@*/
 /*@data SAT@*/
 /*@data SATC@*/
-const EX={"date":"2026-12-02","n":24796,"T":[],"sky":["0","1a","1b","2a","2b","3a","3b","4a","4b","5a","5b","6a","6b","7a","7b"],"L":[],"src":"pipeline/explore/ex.json"};
+/*@data EX@*/
 /*@data SRC@*/
 
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

@@ -69,7 +69,7 @@ def state_of(g, e): return e.get("st") or ("FL" if g == "FS" else g)
 W = {"lake": [], "river": [], "spring": []}
 for g, v in P.items():
     for i, e in enumerate(v):
-        if e.get("skip") or e.get("dot") is None: continue
+        if e.get("skip") or e.get("dot") is None or e.get("sat"): continue      # satellite-clear lakes: thousands, not measured
         la, lo = e["dot"]; st = state_of(g, e)
         rank = f"#{e['rk']} clearest {e['t']} in {st}" if e.get("rk") else ("Great Lakes shoreline" if e.get("gl") else "known for clear water")
         W[e["t"]].append(pm(e["n"], la, lo, e["t"], [f"{rank} · {e['v']}", f"{e.get('c', '')} Co., {st}" if e.get("c") else st], []))
@@ -81,13 +81,14 @@ for hd in SH["heads"]:
     H[mag].append(pm(nm, la, lo, "head", [f"Springhead, magnitude {mag}" + (f" · about {cfs:g} cfs ({yr})" if cfs else ""), f"{cty} Co., {st}" if cty else st], []))
 # ---- listings on the water (to $750k) and springhead listings
 LI = []
+LIS = []     # listings on lakes that look clear by satellite (MI, MN, WI, VT, NH, ME, NY, NC): their own My Maps layer
 for g, rows in LS.items():
     for x in rows:
         if x[1] == 1 or x[16] is None: continue
         e = P[g][x[0]]; st = state_of(g, e); house = x[3] == "h"
         facts = " · ".join(t for t in ["House" if house else "Land", f"{x[4]:g} bd" if house and x[4] else "", f"{x[5]:g} ba" if house and x[5] else "",
                                          f"{x[6]:,} sq ft" if house and x[6] else "", f"{x[7]:g} acres" if x[7] else ""] if t)
-        LI.append(pm(f"{money(x[2])} · {e['n']}", x[16], x[17], "listing" if house else "land",
+        (LIS if e.get("sat") else LI).append(pm(f"{money(x[2])} · {e['n']}", x[16], x[17], "listing" if house else "land",
                      [facts, f"{x[8]}, {x[9]}, {st}", f"On {e['n']} ({e['v']})" + (f", {x[11]} m from the shore" if x[11] is not None else ""), "New this week" if is_new(x[12]) else ""],
                      [a("https://www.redfin.com" + x[12], "Redfin")]))
 SHL = []
@@ -133,7 +134,7 @@ earth = doc("Clearest Water by State (for Google Earth, not My Maps)", ABOUT, ""
     folder("Clear lakes", W["lake"]), folder("Clear rivers", W["river"]), folder("Clear springs", W["spring"]),
     folder("Springheads", [folder(f"Magnitude {m}", H[m]) for m in (1, 2, 3, 4)]),
     folder("Spring looks (Florida and Missouri)", [folder("Clear blue", SL["blue"]), folder("Clear", SL["clear"])]),
-    folder("Listings on the water (to $750k)", LI), folder("Springhead listings", SHL), folder("Upscale houses ($750k-1.25M)", UL),
+    folder("Listings on the water (to $750k)", LI), folder("Listings on lakes clear by satellite (not measured)", LIS), folder("Springhead listings", SHL), folder("Upscale houses ($750k-1.25M)", UL),
     folder("Landscape homes (streams, waterfalls, springs, rock, steep ground)", [folder("Score 9 and up", [p for sc, p in LH if sc >= 9]),
                                                                                  folder("Score 7-8", [p for sc, p in LH if 7 <= sc < 9]),
                                                                                  folder("Score 5-6", [p for sc, p in LH if sc < 7])])]))
@@ -143,8 +144,9 @@ layers = [("1-waters", "Clear lakes, rivers and springs", W["lake"] + W["river"]
           ("3-listings", "Listings on the water to $750k and springhead listings", LI + SHL),
           ("4-upscale", "Upscale houses $750k-1.25M on the water", UL),
           ("5-spring-looks", "Clear blue and clear springs (FL, MO)", SL["blue"] + SL["clear"]),
-          ("6-landscape", "Landscape homes, score 7 and up", [p for sc, p in sorted(LH, key=lambda t: -t[0]) if sc >= 7][:2000])]
+          ("6-landscape", "Landscape homes, score 7 and up", [p for sc, p in sorted(LH, key=lambda t: -t[0]) if sc >= 7][:2000]),
+          ("7-satellite-lakes", "Listings on lakes that look clear by satellite (not measured)", LIS[:2000])]
 for fn, name, items in layers:
     assert len(items) <= 2000, (fn, len(items))
-    open(f"{out}/mymaps/{fn}.kml", "w").write(doc(f"My Maps layer {fn[0]} of 6: {name}", ABOUT, "".join(items)))
+    open(f"{out}/mymaps/{fn}.kml", "w").write(doc(f"My Maps layer {fn[0]} of {len(layers)}: {name}", ABOUT, "".join(items)))
 print("maps export:", ", ".join(f"{fn} {len(items)}" for fn, _, items in layers), "| Earth file:", round(os.path.getsize(out + "/clearest-water.kmz") / 1e6, 1), "MB")

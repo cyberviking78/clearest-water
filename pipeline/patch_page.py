@@ -1,5 +1,5 @@
 """Write listing data, run info and the listing UI into the Clearest Water page. Safe to run repeatedly."""
-import json, re, sys
+import json, os, re, sys
 
 RENDER = r'''const TIER=[["on","On the water"],["near","Near · MLS waterfront"],["un","MLS waterfront · shore not mapped"]];
 const money=n=>"$"+n.toLocaleString("en-US");
@@ -81,6 +81,11 @@ def patch(page, LS, meta):
 
     data = "const LS=" + json.dumps(LS, separators=(",", ":"), ensure_ascii=False) + ";\nconst RUN=" + json.dumps(meta, separators=(",", ":")) + ";\n"
     h = re.sub(r"const LS=\{.*?\};\n(const RUN=\{.*?\};\n)?", lambda m: data, h, count=1, flags=re.S)
+    if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)), "site", "src", "page.html")):
+        # the page is built from pipeline/site/src (site/template.py): its code lives there, so only the data and date change here
+        h = re.sub(r"collected on (?:October 28, 2026|<span class=\"rundate\">[^<]*</span>)",
+                   lambda m: f'collected on <span class="rundate">{meta["date"]}</span>', h, count=1)
+        open(page, "w").write(h); return len(h)
     if 'id="newonly"' not in h:
         rep('<label class="toggle" data-mode="property" hidden><input id="haslist" type="checkbox"> Only waters with listings</label>',
             '<label class="toggle" data-mode="property" hidden><input id="haslist" type="checkbox"> Only waters with listings</label>\n  <label class="toggle" data-mode="property" hidden><input id="newonly" type="checkbox"> Only new listings</label>')
