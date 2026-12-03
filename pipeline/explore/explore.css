@@ -14,7 +14,8 @@
 .exgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;align-items:start}
 #exmapbox{position:sticky;top:12px;height:calc(100vh - 140px);min-height:420px;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
 #exmap{width:100%;height:100%}
-.exlg{width:100%;grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}
+#exlist .lgrid.exlg{width:100%;max-width:100%;grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}
+#exlist{min-width:0}
 .exfit{position:absolute;left:8px;top:8px;background:var(--lake);color:#fff;font:700 14px/1 var(--mono);padding:6px 8px;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .exbars{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
 .exbar{display:grid;grid-template-columns:64px 1fr;align-items:center;gap:6px;font-size:11px;color:var(--muted);cursor:help}
@@ -43,9 +44,12 @@ html:not(.showhid) ul.lsts>li.mine-h{display:none} html.showhid ul.lsts>li.mine-
 .lcard.mine-h{opacity:.55} .lcard.mine-s{box-shadow:0 0 0 2px #e8590c}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mnote{background:#3a3220;color:var(--ink)} :root:not([data-theme="light"]) .dxc.fire{background:#4a2216;color:#ffb193} :root:not([data-theme="light"]) .mine .mst.on{background:#3b2416}}
 :root[data-theme="dark"] .mnote{background:#3a3220;color:var(--ink)} :root[data-theme="dark"] .dxc.fire{background:#4a2216;color:#ffb193} :root[data-theme="dark"] .mine .mst.on{background:#3b2416}
-@media (max-width:760px){
+@media (max-width:1100px){
   .exgrid{grid-template-columns:1fr}
-  #exmapbox{position:relative;top:0;height:42vh;min-height:260px;order:-1}
+  #exmapbox{position:relative;top:0;height:46vh;min-height:300px;max-height:560px;order:-1}
+}
+@media (max-width:760px){
+  #exmapbox{height:42vh;min-height:260px}
   .exws input[type=range]{width:70px}
   #exwrap{width:calc(100vw - 24px)}
 }

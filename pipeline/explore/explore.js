@@ -115,7 +115,8 @@ function exMapInit(){
   let b="Streets"; try{b=localStorage.getItem("cw-exbase")||b}catch(e){}
   (b==="Satellite"?sat:streets).addTo(m); L.control.layers({Streets:streets,Satellite:sat},null,{collapsed:false}).addTo(m);
   m.on("baselayerchange",e=>{try{localStorage.setItem("cw-exbase",e.name)}catch(_){}});
-  EXV.lay=L.layerGroup().addTo(m); EXV.fit=true}
+  EXV.lay=L.layerGroup().addTo(m); EXV.fit=true
+  if(window.ResizeObserver){const box=$x("exmapbox"); new ResizeObserver(()=>{try{m.invalidateSize()}catch(e){}}).observe(box)}}
 function exColor(f){return f>=70?"#0d6b78":f>=55?"#2f8f6f":f>=40?"#c99700":"#9aa3a5"}
 function exMarkers(){if(mode!=="explore"||!EXV.F)return; exMapInit(); if(!EXV.map)return;
   const m=EXV.map; EXV.lay.clearLayers();
@@ -124,8 +125,8 @@ function exMarkers(){if(mode!=="explore"||!EXV.F)return; exMapInit(); if(!EXV.ma
     L.circleMarker([x[2],x[3]],{radius:st?8:6,weight:st?3:1.5,color:st?"#e8590c":"#ffffff",fillColor:exColor(fit),fillOpacity:.92})
       .bindPopup(()=>`<div class="pp-price">${x[4]?money(x[4]):""} <span class="tt">Fit ${fit}</span></div><div class="pp-sub">${exFacts1(x)}</div><div>${esc(x[11])}, ${esc(x[12])}, ${esc(x[13]||"")}</div><div class="pp-water">${exWhy(x).slice(0,3).map(([k,t])=>`<b>${EXN[k]}</b> ${esc(t)}`).join("<br>")}</div><div class="pp-links"><a href="https://www.redfin.com${esc(x[1])}" target="_blank" rel="noopener">View listing on Redfin</a><a class="alt" href="#" onclick="exGoCard('${x[0]}');return false">Show in the list</a></div>`,{maxWidth:300})
       .addTo(EXV.lay)});
-  setTimeout(()=>{try{m.invalidateSize()}catch(e){}},50);
-  if(EXV.fit&&top.length){EXV.fit=false; const b=L.latLngBounds(top.slice(0,200).map(([x])=>[x[2],x[3]])); try{m.fitBounds(b.pad(0.08),{maxZoom:11})}catch(e){}}}
+  const fit=EXV.fit&&top.length; EXV.fit=false;
+  setTimeout(()=>{try{m.invalidateSize(); if(fit){const b=L.latLngBounds(top.slice(0,200).map(([x])=>[x[2],x[3]])); m.fitBounds(b.pad(0.08),{maxZoom:11})}}catch(e){}},60)}
 function exGoCard(p){let el=document.querySelector(`.excard[data-pid="${p}"]`);
   if(!el){const i=(EXV.F||[]).findIndex(([x])=>x[0]===p); if(i>=LIMIT){LIMIT=Math.ceil((i+1)/100)*100; render(); el=document.querySelector(`.excard[data-pid="${p}"]`)}}
   if(el){el.scrollIntoView({behavior:"smooth",block:"center"}); el.classList.add("exhl"); setTimeout(()=>el.classList.remove("exhl"),1800)}}
