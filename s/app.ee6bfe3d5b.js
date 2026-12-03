@@ -1,6 +1,6 @@
 
 var LS;
-const RUN={"date":"2026-12-02","prev":"2026-11-25","n":2262,"new":95,"gone":17};
+const RUN={"date":"2026-12-03","prev":"2026-11-26","n":3025,"new":496,"gone":7};
 var FSD;
 var PR;
 var NL;
@@ -221,7 +221,6 @@ function renderProperty(){
   keys.forEach(k=>{if(s&&s!==k)return; const rows=(PR[k]||[]).filter(r=>!r[7]);
     const stateHit=!q||NAMES[k].toLowerCase().includes(q)||k.toLowerCase()===q;
     let shown=(stateHit?rows:rows.filter(r=>(r[1]+" "+r[5].map(c=>c[0]).join(" ")).toLowerCase().includes(q))).map(r=>[r,PR[k].indexOf(r)]);
-    shown=shown.filter(([r,wi])=>!/satellite/.test(r[3]||"")||listingsFor(k,wi,pt,nw).length);
     if(only||nw||WTD())shown=shown.filter(([r,wi])=>listingsFor(k,wi,pt,nw).length);
     if(!shown.length&&!(stateHit&&!rows.length&&!only&&!nw))return;
     const all=(LS[k]||[]).filter(x=>(!pt||x[3]===pt)&&(!nw||x[15])&&wtOK(x[12])&&(NEAR()||x[1]!==1)), nOn=all.filter(x=>x[1]===0).length, nNew=all.filter(x=>x[15]).length;
@@ -230,7 +229,7 @@ function renderProperty(){
       const lw=r[5].map(c=>`<a class="alt" href="${LW+esc(c[1])}" target="_blank" rel="noopener">LandWatch: ${esc(c[0])}</a>`).join("");
       const L=listingsFor(k,wi,pt,nw); const c=[0,1,2].map(t=>L.filter(x=>x[1]===t).length), cn=L.filter(x=>x[15]).length;
       const chips=(cn?`<span class="cnt new">${cn} new</span>`:"")+[[0,"on"],[1,"near"],[2,"un"]].filter(([t])=>c[t]).map(([t,cl])=>`<span class="cnt ${cl}">${c[t]} ${["on the water","near","unmapped"][t]}</span>`).join("");
-      html+=`<li class="row"><span class="rk type">${r[0]==="l"?"Lake":r[0]==="g"?"Great Lake":"River"}</span><div class="nm">${esc(r[1])}<small>${r[0]==="g"?`Great Lakes shoreline · ${esc(r[3])} · only listings on the lake`:/satellite/.test(r[3]||"")?`Clear by satellite · ${esc(r[3].replace(" by satellite",""))} · not measured`:r[2]?`#${r[2]} ${r[0]==="l"?"clearest lake":"clearest river"} · ${esc(r[3])}${wAge(k,r[0],r[1])}${r[0]==="l"&&!/satellite/.test(r[3]||"")?cyChip(k,r[1]):""}`:"Known for clear water · not measured"}${cty?` · ${r[0]==="g"&&r[5].length>3?r[5].length+" counties":esc(cty)+" "+(k==="LA"?"Parish":"Co.")}`:""}</small></div><span></span>
+      html+=`<li class="row"><span class="rk type">${r[0]==="l"?"Lake":r[0]==="g"?"Great Lake":"River"}</span><div class="nm">${esc(r[1])}<small>${r[0]==="g"?`Great Lakes shoreline · ${esc(r[3])} · only listings on the lake`:r[2]?`#${r[2]} ${r[0]==="l"?"clearest lake":"clearest river"} · ${esc(r[3])}`:"Known for clear water · not measured"}${cty?` · ${r[0]==="g"&&r[5].length>3?r[5].length+" counties":esc(cty)+" "+(k==="LA"?"Parish":"Co.")}`:""}</small></div><span></span>
         ${L.length?`<details class="lst"${nw?" open":""}><summary>${L.length} listing${L.length===1?"":"s"} ${chips}</summary><ul class="lsts">${L.map(lItem).join("")}</ul></details>`:`<div class="none-l">No ${pt==="h"?"houses":pt==="l"?"land":"listings"} on Redfin on the water right now.</div>`}
         ${r[0]==="g"?(r[5].length>3?"":`<div class="links">${lw}</div>`):`<div class="links"><a href="${zUrl(r[4],"waterfront")}" target="_blank" rel="noopener">Zillow waterfront</a><a class="alt" href="${zUrl(r[4],null)}" target="_blank" rel="noopener">Zillow all</a>${lw}</div>`}</li>`});
     html+="</ol>";
@@ -1431,14 +1430,14 @@ function geoZoomStyle(){const m=MAPV.map,z=m.getZoom(),w=geoTW(z);
 }
 function geoUpdate(){const m=MAPV.map; if(!m||!GEO.nat)return;
   const z=m.getZoom(), b=m.getBounds().pad(.15), det=z>=8, tr=geoOn("geotr"), wt=geoOn("geowt"), rd=geoOn("georoad");
-  const N=GEO.natG; geoShow(m,N.tr,tr&&!det); geoShow(m,N.rd,rd&&!det&&z>=5); geoShow(m,N.rv,wt&&!det); geoShow(m,N.lk,wt&&!det);
+  const N=GEO.natG; geoShow(m,N.tr,tr&&!det); geoShow(m,N.rd,rd&&!det&&z>=5); geoShow(m,N.rv,wt&&!det&&!GEO.tiles); geoShow(m,N.lk,wt&&!det&&!GEO.tiles);
   const vis=new Set(); if(det)Object.entries(GEO.sb).forEach(([s,bb])=>{if(b.intersects(L.latLngBounds([bb[1],bb[0]],[bb[3],bb[2]])))vis.add(s)});
   vis.forEach(s=>{geoLoad("st",s); if(z>=11&&wt)geoLoad("hy",s)});
   Object.entries(GEO.S).forEach(([s,G])=>{if(!G.tr)return; const v=vis.has(s);
     geoShow(m,G.tr,v&&tr); geoShow(m,G.band,v&&tr&&z>=12); geoShow(m,G.wt,v&&wt); geoShow(m,G.hd,v&&wt&&z>=8);
     geoShow(m,G.cl,v&&rd); geoShow(m,G.rdM,v&&rd); geoShow(m,G.rdm,v&&rd&&z>=10);
-    const hyOn=z>=11&&GEO.H[s]&&GEO.H[s].a; geoShow(m,G.rv,v&&wt&&!hyOn); geoShow(m,G.lk,v&&wt&&!hyOn)});
-  Object.entries(GEO.H).forEach(([s,G])=>{if(!G.a)return; const v=vis.has(s)&&z>=11&&wt; geoShow(m,G.a,v); geoShow(m,G.l,v)});
+    const hyOn=z>=11&&GEO.H[s]&&GEO.H[s].a; geoShow(m,G.rv,v&&wt&&!hyOn&&!GEO.tiles); geoShow(m,G.lk,v&&wt&&!hyOn&&!GEO.tiles)});
+  Object.entries(GEO.H).forEach(([s,G])=>{if(!G.a)return; const v=vis.has(s)&&z>=11&&wt&&!GEO.tiles; geoShow(m,G.a,v); geoShow(m,G.l,v)});
   if(GEO.dirty){GEO.dirty=false;geoOrder()}
   geoLabels(vis);
 }
@@ -1744,3 +1743,39 @@ setMode(mode);
 
 try{mapMaxInit()}catch(e){}
 {const pm=/^#pair=(-?[\d.]+),(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)/.exec(location.hash); if(pm)setTimeout(()=>pairShow(+pm[1],+pm[2],+pm[3],+pm[4]),300)}
+
+;
+
+/* ---------- private copy: basemaps from outside servers ---------- */
+(function(){
+  const BASES={
+    "Plain map":null,
+    "Streets":()=>L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}),
+    "Topo":()=>L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:16,maxZoom:19,attribution:"USGS The National Map"}),
+    "Satellite":()=>L.layerGroup([
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagery: Esri, Maxar, Earthstar Geographics"}),
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,opacity:.9})])};
+  function tiles(m){
+    if(MAPV.tilesOn)return; MAPV.tilesOn=true;
+    m.setMaxZoom(19); const p=m.createPane("tiles"); p.style.zIndex=250;
+    const layers={}; Object.entries(BASES).forEach(([k,f])=>{layers[k]=f?f():L.layerGroup()});
+    Object.values(layers).forEach(l=>{const each=t=>{if(t.options)t.options.pane="tiles"; if(t.on)t.on("tileerror",()=>{if(!MAPV.tileWarn){MAPV.tileWarn=true;
+      const e=document.getElementById("mapcount"); if(e)e.insertAdjacentHTML("afterend",'<span class="hint" style="color:var(--warn)">Some map tiles did not load; switch the basemap or reload.</span>')}})};
+      if(l.eachLayer)l.eachLayer(each); else each(l)});
+    let cur="Streets"; try{const v=localStorage.getItem("cw-base"); if(v&&layers[v])cur=v}catch(e){}
+    const apply=name=>{GEO.tiles=name!=="Plain map"; GEO.baseName=name;
+      if(MAPV.base)MAPV.base.setStyle({fillOpacity:GEO.tiles?0:1,opacity:GEO.tiles?.5:1});
+      if(MAPV.counties)MAPV.counties.setStyle({opacity:GEO.tiles?0:.8});
+      if(typeof styleStates==="function")styleStates();
+      const r=document.getElementById("georoad"); if(r)r.checked=!GEO.tiles;
+      try{localStorage.setItem("cw-base",name)}catch(e){}
+      geoUpdate()};
+    m.addLayer(layers[cur]);
+    L.control.layers(layers,null,{collapsed:false,position:"topright"}).addTo(m);
+    m.on("baselayerchange",e=>apply(e.name));
+    const _sb=styleBase; styleBase=function(){_sb(); apply(cur=Object.keys(layers).find(k=>m.hasLayer(layers[k]))||"Plain map")};
+    apply(cur);
+  }
+  const _gi=geoInit; geoInit=function(m){_gi(m); tiles(m)};
+  if(MAPV.map)tiles(MAPV.map);
+})();

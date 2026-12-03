@@ -1,7 +1,538 @@
 {
- "date": "2026-12-02",
- "first_run": true,
- "new_today": 0,
- "n": 0,
- "items": []
+ "date": "2026-12-03",
+ "first_run": false,
+ "new_today": 473,
+ "n": 23,
+ "items": [
+  {
+   "pid": "103360424",
+   "url": "https://www.redfin.com/TN/Vonore/146-Mulberry-Creek-Rd-37885/home/103360424",
+   "price": 250000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 1.0,
+   "sqft": 1080,
+   "acres": 0.31,
+   "addr": "146 Mulberry Creek Rd",
+   "city": "Vonore",
+   "st": "TN",
+   "lat": 35.5400592,
+   "lon": -84.0574417,
+   "why": [
+    "Landscape score 10: Mulberry Creek, year-round stream runs under the house (its building outline); the ground rises and falls 188 ft within 330 ft of the house; rock outcrop soil within about 330 ft: Ramsey-Rock outcrop complex (40% rock outcrop)"
+   ],
+   "landscape": 10,
+   "photo": "https://ssl.cdn-redfin.com/photo/177/mbphotov3/447/genMid.1355447_0.jpg",
+   "tabs": [
+    "LAND"
+   ]
+  },
+  {
+   "pid": "140358199",
+   "url": "https://www.redfin.com/NY/Grahamsville/155-Messenger-Rd-12740/home/140358199",
+   "price": 525000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.0,
+   "sqft": 1638,
+   "acres": 17.6,
+   "addr": "155 Messenger Rd",
+   "city": "Grahamsville",
+   "st": "NY",
+   "lat": 41.8161702,
+   "lon": -74.4902452,
+   "why": [
+    "Landscape score 8: rock outcrop soil at the house: Arnot-Oquaga-Rock outcrop complex (20% rock outcrop); the ground rises and falls 112 ft within 330 ft of the house; the description names a creek or stream"
+   ],
+   "landscape": 8,
+   "photo": "https://ssl.cdn-redfin.com/photo/269/mbphotov3/044/genMid.1030044_0.jpg",
+   "tabs": [
+    "LAND"
+   ]
+  },
+  {
+   "pid": "62839977",
+   "url": "https://www.redfin.com/TN/Vonore/970-Smokey-Branch-Rd-37885/home/62839977",
+   "price": 350000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 1.0,
+   "sqft": 1196,
+   "acres": 1.0,
+   "addr": "970 Smokey Branch Rd",
+   "city": "Vonore",
+   "st": "TN",
+   "lat": 35.5257099,
+   "lon": -84.1097912,
+   "why": [
+    "Landscape score 7: Smoky Branch, year-round stream on the lot, 15 m from the house; rock outcrop soil within about 330 ft: Ramsey-Rock outcrop complex (40% rock outcrop); the ground rises and falls 133 ft within 330 ft of the house"
+   ],
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/65/mbphotov3/959/genMid.24412959_0.jpg",
+   "tabs": [
+    "LAND"
+   ]
+  },
+  {
+   "pid": "130021757",
+   "url": "https://www.redfin.com/NC/Robbinsville/1221-Sam-Cv-28771/home/130021757",
+   "price": 575000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1800,
+   "acres": 4.9,
+   "addr": "1221 Sam Cv",
+   "city": "Robbinsville",
+   "st": "NC",
+   "lat": 35.4004936,
+   "lon": -83.7500655,
+   "why": [
+    "Landscape score 7: South Fork Tuskeegee Creek, year-round stream on the lot, 16 m from the house; the ground rises and falls 117 ft within 330 ft of the house; a 0.2-acre pond on the lot"
+   ],
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/103/mbphotov3/788/genMid.4426788_0.jpg",
+   "tabs": [
+    "LAND"
+   ]
+  },
+  {
+   "pid": "55836124",
+   "url": "https://www.redfin.com/MN/Orr/10255-Ash-River-Trl-55771/home/55836124",
+   "price": 445000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.0,
+   "sqft": 1152,
+   "acres": 0.51,
+   "addr": "10255 Ash River Trl",
+   "city": "Orr",
+   "st": "MN",
+   "lat": 48.4090339,
+   "lon": -92.8027081,
+   "why": [
+    "On Unnamed lake: about 21–32 ft by satellite"
+   ],
+   "landscape": 6,
+   "photo": "https://ssl.cdn-redfin.com/photo/114/mbphotov3/546/genMid.7145546_0.jpg",
+   "tabs": [
+    "LS",
+    "LAND"
+   ]
+  },
+  {
+   "pid": "95928771",
+   "url": "https://www.redfin.com/WI/Deerbrook/W11119-Snag-Rd-54424/home/95928771",
+   "price": 235000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.0,
+   "sqft": 1008,
+   "acres": 0.3,
+   "addr": "W11119 Snag Rd",
+   "city": "Deerbrook",
+   "st": "WI",
+   "lat": 45.324839,
+   "lon": -89.210044,
+   "why": [
+    "On Snag Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/132/mbphotov3/876/genMid.22605876_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "188331525",
+   "url": "https://www.redfin.com/WI/Hurley/7123-Island-Lake-Rd-54534/home/188331525",
+   "price": 249900,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.0,
+   "sqft": 720,
+   "acres": 0.67,
+   "addr": "7123 W Island Lake Rd",
+   "city": "Hurley",
+   "st": "WI",
+   "lat": 46.272412,
+   "lon": -90.2957051,
+   "why": [
+    "On Island Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/498/mbphotov3/331/genMid.219331_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "55809335",
+   "url": "https://www.redfin.com/MN/Makinen/2448-E-Cabin-Cir-55763/home/55809335",
+   "price": 274900,
+   "type": "house",
+   "beds": 1.0,
+   "baths": null,
+   "sqft": 240,
+   "acres": 1.2,
+   "addr": "2448 E Cabin Cir",
+   "city": "Makinen",
+   "st": "MN",
+   "lat": 47.2948499,
+   "lon": -92.177921,
+   "why": [
+    "On Whiteface Reservoir: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/528/mbphotov3/374/genMid.150374_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "92622698",
+   "url": "https://www.redfin.com/NY/Hadley/4-Lower-Heights-Rd-12835/home/92622698",
+   "price": 299000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 2.0,
+   "sqft": 988,
+   "acres": 0.1,
+   "addr": "4 Lower Heights Rd",
+   "city": "Hadley",
+   "st": "NY",
+   "lat": 43.2298128,
+   "lon": -74.0895682,
+   "why": [
+    "On Great Sacandaga Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/175/mbphotov3/606/genMid.202620606_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "95916546",
+   "url": "https://www.redfin.com/WI/Deerbrook/W11123-Snag-Rd-54424/home/95916546",
+   "price": 305000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 1.0,
+   "sqft": 1056,
+   "acres": 0.26,
+   "addr": "W11123 Snag Rd",
+   "city": "Deerbrook",
+   "st": "WI",
+   "lat": 45.3250407,
+   "lon": -89.2101138,
+   "why": [
+    "On Snag Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/132/mbphotov3/875/genMid.22605875_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "55739286",
+   "url": "https://www.redfin.com/MN/Makinen/2275-Loon-Point-Dr-55763/home/55739286",
+   "price": 319900,
+   "type": "house",
+   "beds": 2.0,
+   "baths": null,
+   "sqft": 605,
+   "acres": 0.48,
+   "addr": "2275 Loon Pt",
+   "city": "Makinen",
+   "st": "MN",
+   "lat": 47.2799744,
+   "lon": -92.1664682,
+   "why": [
+    "On Whiteface Reservoir: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/638/mbphotov3/059/genMid.6126059_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "89079255",
+   "url": "https://www.redfin.com/WI/Hurley/7700N-Gerry-Rd-54534/home/89079255",
+   "price": 329000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.0,
+   "sqft": 864,
+   "acres": 6.3,
+   "addr": "7700 N Gerry Rd",
+   "city": "Hurley",
+   "st": "WI",
+   "lat": 46.2544856,
+   "lon": -90.2980248,
+   "why": [
+    "On Island Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/498/mbphotov3/338/genMid.219338_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "57419668",
+   "url": "https://www.redfin.com/WI/Pembine/N16748-N-Lake-Ln-54156/home/57419668",
+   "price": 349000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.5,
+   "sqft": 922,
+   "acres": 0.6,
+   "addr": "N16748 N Lake Ln",
+   "city": "Pembine",
+   "st": "WI",
+   "lat": 45.5651912,
+   "lon": -88.0056104,
+   "why": [
+    "On Beecher Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/130/mbphotov3/174/genMid.50332174_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "202657605",
+   "url": "https://www.redfin.com/WI/Hurley/7261-Island-Lake-Rd-54534/home/202657605",
+   "price": 349900,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.0,
+   "sqft": 1352,
+   "acres": 1.15,
+   "addr": "7261 W Island Lake Rd",
+   "city": "Hurley",
+   "st": "WI",
+   "lat": 46.2763009,
+   "lon": -90.298374,
+   "why": [
+    "On Island Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/498/mbphotov3/316/genMid.218316_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "73308513",
+   "url": "https://www.redfin.com/NY/Middle-Grove/31-Main-St-12850/home/73308513",
+   "price": 395000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 1.0,
+   "sqft": 814,
+   "acres": 0.07,
+   "addr": "31 Main St",
+   "city": "Middle Grove",
+   "st": "NY",
+   "lat": 43.13394,
+   "lon": -73.9682703,
+   "why": [
+    "On Lake Desolation: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/175/mbphotov3/474/genMid.202629474_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "137434201",
+   "url": "https://www.redfin.com/NY/Tupper-Lake/9-Mt-Arab-Lk-12986/home/137434201",
+   "price": 427000,
+   "type": "house",
+   "beds": 4.0,
+   "baths": 1.0,
+   "sqft": 1776,
+   "acres": 2.9,
+   "addr": "9 Mt Arab Lk",
+   "city": "Tupper Lake",
+   "st": "NY",
+   "lat": 44.1862019,
+   "lon": -74.6036859,
+   "why": [
+    "On Mount Arab Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/449/mbphotov3/116/genMid.208116_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "89083675",
+   "url": "https://www.redfin.com/WI/Hurley/7824N-Landing-Rd-54534/home/89083675",
+   "price": 475000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.0,
+   "sqft": 1093,
+   "acres": 0.33,
+   "addr": "7824N Landing Rd",
+   "city": "Hurley",
+   "st": "WI",
+   "lat": 46.2618148,
+   "lon": -90.1439199,
+   "why": [
+    "On Pine Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/498/mbphotov3/500/genMid.217500_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "138960643",
+   "url": "https://www.redfin.com/NY/Glen-Spey/492-White-Rd-12737/home/138960643",
+   "price": 499000,
+   "type": "house",
+   "beds": 4.0,
+   "baths": 2.0,
+   "sqft": 2596,
+   "acres": 2.35,
+   "addr": "492 White Rd",
+   "city": "Glen Spey",
+   "st": "NY",
+   "lat": 41.452806,
+   "lon": -74.814282,
+   "why": [
+    "On Unnamed lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/269/mbphotov3/412/genMid.1032412_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "98092570",
+   "url": "https://www.redfin.com/MI/Watersmeet/3628-Channel-Rd-49969/home/98092570",
+   "price": 624900,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 3.0,
+   "sqft": 1946,
+   "acres": 3.08,
+   "addr": "3628 Channel Rd",
+   "city": "Watersmeet",
+   "st": "MI",
+   "lat": 46.23006,
+   "lon": -89.4280405,
+   "why": [
+    "On Michigan Bay: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/498/mbphotov3/592/genMid.217592_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "114548190",
+   "url": "https://www.redfin.com/AR/Garfield/21381-Black-Oak-Dr-72732/home/114548190",
+   "price": 639900,
+   "type": "house",
+   "beds": 6.0,
+   "baths": 3.0,
+   "sqft": 3240,
+   "acres": 0.33,
+   "addr": "21381 Black Oak Dr",
+   "city": "Garfield",
+   "st": "AR",
+   "lat": 36.3817588,
+   "lon": -93.9069525,
+   "why": [
+    "On Beaver Lake: 17.8 ft, #1 clearest lake in AR"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/295/mbphotov3/546/genMid.1369546_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "127736813",
+   "url": "https://www.redfin.com/NY/Newcomb/77-Stubing-Ln-12852/home/127736813",
+   "price": 699000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 2070,
+   "acres": 1.0,
+   "addr": "77 Stubing Ln",
+   "city": "Newcomb",
+   "st": "NY",
+   "lat": 43.972642,
+   "lon": -74.139216,
+   "why": [
+    "On Unnamed lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/449/mbphotov3/602/genMid.208602_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "200860393",
+   "url": "https://www.redfin.com/MN/Makinen/5000-Lakeshore-Dr-55763/home/200860393",
+   "price": 749000,
+   "type": "house",
+   "beds": 1.0,
+   "baths": 1.5,
+   "sqft": 775,
+   "acres": 2.5,
+   "addr": "5000 Lakeshore Dr",
+   "city": "Makinen",
+   "st": "MN",
+   "lat": 47.2918531,
+   "lon": -92.2031473,
+   "why": [
+    "On Whiteface Reservoir: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/528/mbphotov3/611/genMid.149611_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "73269233",
+   "url": "https://www.redfin.com/NY/Caroga-Lake/318-S-Shore-Rd-W-Caroga-Lk-12032/home/73269233",
+   "price": 749900,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.5,
+   "sqft": 1148,
+   "acres": 0.18,
+   "addr": "318 S Shore Rd W Caroga",
+   "city": "Caroga Lake",
+   "st": "NY",
+   "lat": 43.1381858,
+   "lon": -74.5064311,
+   "why": [
+    "On Unnamed lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/175/mbphotov3/286/genMid.202627286_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  }
+ ]
 }
