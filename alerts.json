@@ -1,9 +1,34 @@
 {
  "date": "2026-12-04",
  "first_run": false,
- "new_today": 384,
- "n": 7,
+ "new_today": 485,
+ "n": 10,
  "items": [
+  {
+   "pid": "65580093",
+   "url": "https://www.redfin.com/NY/Nyack/277-S-Boulevard-10960/home/65580093",
+   "price": 725000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1217,
+   "acres": 0.41,
+   "addr": "277 S Boulevard",
+   "city": "Nyack",
+   "st": "NY",
+   "lat": 41.073765,
+   "lon": -73.9272737,
+   "why": [
+    "Landscape score 10: rock outcrop soil at the house: Holyoke-Rock outcrop complex (20% rock outcrop); the ground rises and falls 215 ft within 330 ft of the house; Frank Lloyd Wright or organic architecture, by the description",
+    "Described as Frank Lloyd Wright or organic architecture: “The post and beam inspired period-correct details, organic architecture, minimalist aesthetic, skylights and cathedral ceiling, now offered at an incredible new value point for the architectural puris…”"
+   ],
+   "landscape": 10,
+   "photo": "https://ssl.cdn-redfin.com/photo/269/mbphotov3/547/genMid.933547_0.jpg",
+   "tabs": [
+    "TR",
+    "LAND"
+   ]
+  },
   {
    "pid": "81139487",
    "url": "https://www.redfin.com/AR/Saint-Joe/550-Parrot-Ln-72675/home/81139487",
@@ -24,6 +49,30 @@
    "landscape": 8,
    "photo": "https://ssl.cdn-redfin.com/photo/295/mbphotov3/402/genMid.1369402_0.jpg",
    "tabs": [
+    "LAND"
+   ]
+  },
+  {
+   "pid": "184401773",
+   "url": "https://www.redfin.com/ID/Hope/805-Eagen-Mountain-Dr-83836/home/184401773",
+   "price": 249000,
+   "type": "land",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": 1.25,
+   "addr": "805 Eagen Mountain Dr",
+   "city": "Hope",
+   "st": "ID",
+   "lat": 48.2762094,
+   "lon": -116.3433242,
+   "why": [
+    "Landscape score 7: rock outcrop soil at the lot's map point: Treble-Rock outcrop association (30% rock outcrop); the ground rises and falls 188 ft within 330 ft of the lot's map point; boulders, outcrops or ledges, by the description"
+   ],
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/534/mbphotov3/690/genMid.20262690_0.jpg",
+   "tabs": [
+    "ML",
     "LAND"
    ]
   },
@@ -163,6 +212,29 @@
    ],
    "landscape": null,
    "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/883/genMid.61050228883_0.jpg",
+   "tabs": [
+    "UP"
+   ]
+  },
+  {
+   "pid": "179401746",
+   "url": "https://www.redfin.com/ME/Winthrop/7-Fire-Rd-W24A-04364/home/179401746",
+   "price": 1200000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1597,
+   "acres": 0.46,
+   "addr": "7 & 11 Keyes Landing Ln",
+   "city": "Winthrop",
+   "st": "ME",
+   "lat": 44.3212974,
+   "lon": -69.8879579,
+   "why": [
+    "Upscale: on Cobbosseecontee Lake (5,204 acres, 138 ft up)"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/392/genMid.1672392_0.jpg",
    "tabs": [
     "UP"
    ]

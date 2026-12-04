@@ -5,22 +5,22 @@
  "notes": [],
  "metrics": {
   "date": "2026-12-04",
-  "homes": 254129,
+  "homes": 255029,
   "searches": 27382,
   "rows_without_details": 0,
   "photos": 0.998,
   "descriptions": 0.949,
   "prices": 1.0,
   "sizes": 0.987,
-  "landscape": 1471,
+  "landscape": 1480,
   "checks_pending": {
-   "n": 0,
+   "n": 4,
    "r": 0,
    "e": 0,
    "f": 0,
    "p": 0,
    "w": 0,
-   "b": 0
+   "b": 4
   },
   "waters": {
    "lakes": 745,
