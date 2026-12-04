@@ -1,4 +1,4 @@
-# Daily listings refresh for the Clearest Water by State site.
+# Daily listings refresh for the Clgearest Water by State site.
 # The Redfin searches are split across parallel jobs (each GitHub runner searches its own slice, four at a time), then one
 # final job gathers every download, runs the refresh steps in order, rebuilds index.html and commits it straight to main,
 # which GitHub Pages publishes. Nothing outside GitHub is needed to update the site.
