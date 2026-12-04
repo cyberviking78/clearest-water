@@ -1,27 +1,24 @@
 {
- "date": "2026-12-03",
+ "date": "2026-12-04",
  "ok": true,
  "problems": [],
- "notes": [
-  "The Google Earth / My Maps export failed.",
-  "A refresh step changed the page's code, not just its data; the change isn't in the source files (pipeline/site/src) and will be lost on the next refresh."
- ],
+ "notes": [],
  "metrics": {
-  "date": "2026-12-03",
-  "homes": 253455,
+  "date": "2026-12-04",
+  "homes": 254129,
   "searches": 27382,
   "rows_without_details": 0,
   "photos": 0.998,
-  "descriptions": 0.948,
+  "descriptions": 0.949,
   "prices": 1.0,
   "sizes": 0.987,
-  "landscape": 1474,
+  "landscape": 1471,
   "checks_pending": {
    "n": 0,
    "r": 0,
    "e": 0,
    "f": 0,
-   "p": 1,
+   "p": 0,
    "w": 0,
    "b": 0
   },
