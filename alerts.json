@@ -1,242 +1,216 @@
 {
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "first_run": false,
- "new_today": 485,
- "n": 10,
+ "new_today": 287,
+ "n": 9,
  "items": [
   {
-   "pid": "65580093",
-   "url": "https://www.redfin.com/NY/Nyack/277-S-Boulevard-10960/home/65580093",
-   "price": 725000,
+   "pid": "131730565",
+   "url": "https://www.redfin.com/NC/Tuckasegee/1165-Lakeview-Rd-28783/home/131730565",
+   "price": 350000,
    "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1217,
-   "acres": 0.41,
-   "addr": "277 S Boulevard",
-   "city": "Nyack",
-   "st": "NY",
-   "lat": 41.073765,
-   "lon": -73.9272737,
-   "why": [
-    "Landscape score 10: rock outcrop soil at the house: Holyoke-Rock outcrop complex (20% rock outcrop); the ground rises and falls 215 ft within 330 ft of the house; Frank Lloyd Wright or organic architecture, by the description",
-    "Described as Frank Lloyd Wright or organic architecture: “The post and beam inspired period-correct details, organic architecture, minimalist aesthetic, skylights and cathedral ceiling, now offered at an incredible new value point for the architectural puris…”"
-   ],
-   "landscape": 10,
-   "photo": "https://ssl.cdn-redfin.com/photo/269/mbphotov3/547/genMid.933547_0.jpg",
-   "tabs": [
-    "TR",
-    "LAND"
-   ]
-  },
-  {
-   "pid": "81139487",
-   "url": "https://www.redfin.com/AR/Saint-Joe/550-Parrot-Ln-72675/home/81139487",
-   "price": 489000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 3.0,
-   "sqft": 1672,
-   "acres": 34.89,
-   "addr": "550 Parrot Ln",
-   "city": "Saint Joe",
-   "st": "AR",
-   "lat": 36.0387107,
-   "lon": -92.7256016,
-   "why": [
-    "Landscape score 8: Tomahawk Creek, year-round stream on the lot, 92 m from the house; rock outcrop soil at the house: Moko-Rock outcrop complex (30% rock outcrop); the ground rises and falls 131 ft within 330 ft of the house"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/295/mbphotov3/402/genMid.1369402_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "184401773",
-   "url": "https://www.redfin.com/ID/Hope/805-Eagen-Mountain-Dr-83836/home/184401773",
-   "price": 249000,
-   "type": "land",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": 1.25,
-   "addr": "805 Eagen Mountain Dr",
-   "city": "Hope",
-   "st": "ID",
-   "lat": 48.2762094,
-   "lon": -116.3433242,
-   "why": [
-    "Landscape score 7: rock outcrop soil at the lot's map point: Treble-Rock outcrop association (30% rock outcrop); the ground rises and falls 188 ft within 330 ft of the lot's map point; boulders, outcrops or ledges, by the description"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/534/mbphotov3/690/genMid.20262690_0.jpg",
-   "tabs": [
-    "ML",
-    "LAND"
-   ]
-  },
-  {
-   "pid": "196609820",
-   "url": "https://www.redfin.com/TX/Burnet/123-County-Rd-78611/home/196609820",
-   "price": 749000,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 4.0,
-   "sqft": 2970,
-   "acres": 5.04,
-   "addr": "123 Log Country Cv",
-   "city": "Burnet",
-   "st": "TX",
-   "lat": 30.674271,
-   "lon": -98.395084,
-   "why": [
-    "Springhead Boil Springs (magnitude 4): vent at the lot's edge"
-   ],
-   "landscape": 6,
-   "photo": "https://ssl.cdn-redfin.com/photo/92/mbphotov3/510/genMid.8619510_0.jpg",
-   "tabs": [
-    "SH",
-    "LAND"
-   ]
-  },
-  {
-   "pid": "89333874",
-   "url": "https://www.redfin.com/WI/Kenosha/1019-Sheridan-Rd-53140/home/89333874",
-   "price": 299900,
-   "type": "house",
-   "beds": 3.0,
+   "beds": 2.0,
    "baths": 1.0,
-   "sqft": 975,
-   "acres": 0.7,
-   "addr": "1019 Sheridan Rd",
-   "city": "Kenosha",
-   "st": "WI",
-   "lat": 42.6431301,
-   "lon": -87.8164986,
+   "sqft": null,
+   "acres": 14.29,
+   "addr": "1165 Lakeview Rd",
+   "city": "Tuckasegee",
+   "st": "NC",
+   "lat": 35.2599296,
+   "lon": -83.0597406,
    "why": [
-    "On Lake Michigan shoreline: about 49 ft open lake"
+    "Landscape score 9: year-round stream on the lot, 126 m from the house; the ground rises and falls 260 ft within 330 ft of the house; rock outcrop soil within about 330 ft: Cleveland-Chestnut-Rock outcrop complex (20% rock outcrop)"
    ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/128/mbphotov3/893/genMid.1989893_0.jpg",
+   "landscape": 9,
+   "photo": "https://ssl.cdn-redfin.com/photo/103/mbphotov3/970/genMid.4447970_0.jpg",
    "tabs": [
-    "LS"
+    "LAND"
    ]
   },
   {
-   "pid": "90590841",
-   "url": "https://www.redfin.com/MI/Fountain/6387-N-Larson-Rd-49410/home/90590841",
-   "price": 310000,
+   "pid": "140964519",
+   "url": "https://www.redfin.com/NY/Brant-Lake/420-Hayesburg-Rd-12815/home/140964519",
+   "price": 619000,
    "type": "house",
-   "beds": 4.0,
+   "beds": 5.0,
    "baths": 2.5,
-   "sqft": 2252,
-   "acres": 0.45,
-   "addr": "6387 N Larson Rd",
-   "city": "Fountain",
-   "st": "MI",
-   "lat": 44.069729,
-   "lon": -86.138246,
+   "sqft": 2520,
+   "acres": 105.89,
+   "addr": "420 Hayesburg Rd",
+   "city": "Brant Lake",
+   "st": "NY",
+   "lat": 43.6544609,
+   "lon": -73.7227011,
    "why": [
-    "On Chancellor Lake: 25.0 ft, #70 clearest lake in MI"
+    "Landscape score 9: year-round stream on the lot, 168 m from the house; the description names a waterfall; boulders, outcrops or ledges, by the description"
    ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/824/genMid.20261078824_0.jpg",
+   "landscape": 9,
+   "photo": "https://ssl.cdn-redfin.com/photo/175/mbphotov3/014/genMid.202631014_0.jpg",
    "tabs": [
-    "LS"
+    "LAND"
    ]
   },
   {
-   "pid": "142208738",
-   "url": "https://www.redfin.com/FL/Marianna/2923-Hunter-Fish-Camp-Rd-32446/home/142208738",
-   "price": 465000,
+   "pid": "201459222",
+   "url": "https://www.redfin.com/ME/Rangeley/54-Secret-Bog-Rd-04970/home/201459222",
+   "price": 249000,
    "type": "house",
-   "beds": 4.0,
-   "baths": 3.0,
-   "sqft": 1659,
-   "acres": 8.13,
-   "addr": "2923 Hunter Fish Camp Rd",
-   "city": "Marianna",
-   "st": "FL",
-   "lat": 30.7793097,
-   "lon": -85.1701276,
-   "why": [
-    "On Shangri la Spring: 0.1 NTU, #2 clearest spring in FL"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/314/mbphotov3/534/genMid.798534_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "195341309",
-   "url": "https://www.redfin.com/ME/Lincoln/8-Prince-St-04457/home/195341309",
-   "price": 550000,
-   "type": "house",
-   "beds": 10.0,
-   "baths": 5.0,
-   "sqft": 6100,
-   "acres": 0.57,
-   "addr": "8 Prince St",
-   "city": "Lincoln",
+   "beds": 1.0,
+   "baths": null,
+   "sqft": 378,
+   "acres": 0.18,
+   "addr": "54 Secret Bog Rd",
+   "city": "Rangeley",
    "st": "ME",
-   "lat": 45.3630579,
-   "lon": -68.5002253,
+   "lat": 44.94328,
+   "lon": -70.65147,
    "why": [
-    "On Unnamed lake: about 21–32 ft by satellite"
+    "On Rangeley Lake: about 21–32 ft by satellite"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/504/genMid.1683504_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/399/genMid.1689399_0.jpg",
    "tabs": [
     "LS",
     "ML"
    ]
   },
   {
-   "pid": "97801106",
-   "url": "https://www.redfin.com/MI/East-Tawas/278-Huron-Hills-Dr-48730/home/97801106",
-   "price": 784900,
+   "pid": "99827085",
+   "url": "https://www.redfin.com/MI/Atlanta/10635-Skyline-Dr-49709/home/99827085",
+   "price": 385000,
    "type": "house",
-   "beds": 3.0,
-   "baths": 1.0,
-   "sqft": 1428,
-   "acres": 0.24,
-   "addr": "278 Huron Hills Dr",
-   "city": "East Tawas",
+   "beds": 2.0,
+   "baths": 2.0,
+   "sqft": 1632,
+   "acres": null,
+   "addr": "10635 Skyline Dr",
+   "city": "Atlanta",
    "st": "MI",
-   "lat": 44.287034,
-   "lon": -83.419807,
+   "lat": 44.941404,
+   "lon": -84.180848,
    "why": [
-    "Upscale: on Lake Huron shoreline (about 28 ft visibility (open lake))"
+    "On Avery Lake: 27.3 ft, #4 clearest lake in MI"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/883/genMid.61050228883_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/422/mbphotov3/471/genMid.201843471_0.jpg",
    "tabs": [
-    "UP"
+    "LS"
    ]
   },
   {
-   "pid": "179401746",
-   "url": "https://www.redfin.com/ME/Winthrop/7-Fire-Rd-W24A-04364/home/179401746",
-   "price": 1200000,
+   "pid": "100331733",
+   "url": "https://www.redfin.com/ME/Lincoln/621-Mohawk-Rd-04457/home/100331733",
+   "price": 399999,
    "type": "house",
    "beds": 3.0,
    "baths": 2.0,
-   "sqft": 1597,
-   "acres": 0.46,
-   "addr": "7 & 11 Keyes Landing Ln",
-   "city": "Winthrop",
+   "sqft": 2310,
+   "acres": 5.25,
+   "addr": "621 Mohawk Rd",
+   "city": "Lincoln",
    "st": "ME",
-   "lat": 44.3212974,
-   "lon": -69.8879579,
+   "lat": 45.3294036,
+   "lon": -68.5948044,
    "why": [
-    "Upscale: on Cobbosseecontee Lake (5,204 acres, 138 ft up)"
+    "On Penobscot River: 0.57 NTU, #1 clearest river in ME"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/392/genMid.1672392_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/381/genMid.1689381_0.jpg",
    "tabs": [
-    "UP"
+    "LS"
+   ]
+  },
+  {
+   "pid": "108263633",
+   "url": "https://www.redfin.com/ME/Sinclair/3137-Caribou-Rd-04779/home/108263633",
+   "price": 429000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 2.5,
+   "sqft": 2520,
+   "acres": 3.58,
+   "addr": "3137 Caribou Rd",
+   "city": "Sinclair",
+   "st": "ME",
+   "lat": 47.1475149,
+   "lon": -68.3559157,
+   "why": [
+    "On Square Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/384/genMid.1689384_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "73269962",
+   "url": "https://www.redfin.com/NY/Gloversville/118-Pedrick-Rd-12078/home/73269962",
+   "price": 450000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 2.0,
+   "sqft": 1520,
+   "acres": 0.92,
+   "addr": "118 Pedrick Rd",
+   "city": "Gloversville",
+   "st": "NY",
+   "lat": 43.0666159,
+   "lon": -74.2184339,
+   "why": [
+    "On Great Sacandaga Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/175/mbphotov3/996/genMid.202630996_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "189524829",
+   "url": "https://www.redfin.com/ME/Bremen/M4L93-Keene-s-IS-04551/home/189524829",
+   "price": 599000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": null,
+   "sqft": 846,
+   "acres": 9.0,
+   "addr": "M4L93 Keene's Is",
+   "city": "Bremen",
+   "st": "ME",
+   "lat": 43.99222,
+   "lon": -69.442533,
+   "why": [
+    "On Webber Pond: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/199/genMid.1611199_0.jpg",
+   "tabs": [
+    "LS",
+    "ML"
+   ]
+  },
+  {
+   "pid": "57762802",
+   "url": "https://www.redfin.com/WI/Green-Bay/4641-Point-Comfort-Ln-54311/home/57762802",
+   "price": 749900,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 1.0,
+   "sqft": 1092,
+   "acres": 0.58,
+   "addr": "4641 Point Comfort Ln",
+   "city": "Green Bay",
+   "st": "WI",
+   "lat": 44.6182106,
+   "lon": -87.8477237,
+   "why": [
+    "On Lake Michigan shoreline: about 49 ft open lake"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/130/mbphotov3/404/genMid.50336404_0.jpg",
+   "tabs": [
+    "LS"
    ]
   }
  ]
