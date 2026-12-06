@@ -1,18 +1,18 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "ok": true,
  "problems": [],
  "notes": [],
  "metrics": {
-  "date": "2026-12-05",
-  "homes": 254894,
+  "date": "2026-12-06",
+  "homes": 254343,
   "searches": 27382,
   "rows_without_details": 0,
-  "photos": 0.998,
+  "photos": 0.999,
   "descriptions": 0.949,
   "prices": 1.0,
   "sizes": 0.987,
-  "landscape": 1471,
+  "landscape": 1470,
   "checks_pending": {
    "n": 0,
    "r": 0,
