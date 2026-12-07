@@ -1,123 +1,77 @@
 {
- "date": "2026-12-06",
+ "date": "2026-12-07",
  "first_run": false,
- "new_today": 79,
- "n": 5,
+ "new_today": 72,
+ "n": 3,
  "items": [
   {
-   "pid": "207258357",
-   "url": "https://www.redfin.com/NJ/Newton/929-Old-Station-Rd-07860/home/207258357",
-   "price": 249111,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 1.0,
+   "pid": "111071453",
+   "url": "https://www.redfin.com/TN/Sevierville/2571-Happy-Hollow-Rd-37862/home/111071453",
+   "price": 585000,
+   "type": "land",
+   "beds": null,
+   "baths": null,
    "sqft": null,
-   "acres": null,
-   "addr": "929a Old Sta",
-   "city": "Newton",
-   "st": "NJ",
-   "lat": 41.0366726,
-   "lon": -74.8557208,
+   "acres": 34.5,
+   "addr": "2571 Happy Hollow Rd",
+   "city": "Sevierville",
+   "st": "TN",
+   "lat": 35.7211002,
+   "lon": -83.6936576,
    "why": [
-    "Landscape score 8: year-round stream at the house (5 m from its map point); rock outcrop soil at the house: Rock outcrop-Farmington-Galway complex (40% rock outcrop); the ground rises and falls 90 ft within 330 ft of the house"
+    "Landscape score 9: year-round stream on the lot, 36 m from the lot's map point; rock outcrop soil at the lot's map point: Unicoi-Rock outcrop complex (35% rock outcrop); the ground rises and falls 187 ft within 330 ft of the lot's map point"
    ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/121/mbphotov3/671/genMid.4067671_0.jpg",
+   "landscape": 9,
+   "photo": "https://ssl.cdn-redfin.com/photo/145/mbphotov3/986/genMid.3630986_0.jpg",
    "tabs": [
-    "TR",
+    "OG",
     "LAND"
    ]
   },
   {
-   "pid": "34657464",
-   "url": "https://www.redfin.com/CO/Littleton/14330-Elk-Mountain-Trl-80127/home/34657464",
-   "price": 993000,
+   "pid": "139154411",
+   "url": "https://www.redfin.com/FL/Salt-Springs/9400-NE-307th-Ct-32134/home/139154411",
+   "price": 174900,
    "type": "house",
    "beds": 3.0,
    "baths": 2.0,
-   "sqft": 2814,
-   "acres": 5.0,
-   "addr": "14330 Elk Mountain Trl",
-   "city": "Littleton",
-   "st": "CO",
-   "lat": 39.4941095,
-   "lon": -105.1608726,
+   "sqft": 1266,
+   "acres": 0.14,
+   "addr": "9400 NE 307th Ct",
+   "city": "Salt Springs",
+   "st": "FL",
+   "lat": 29.2892444,
+   "lon": -81.6494893,
    "why": [
-    "Landscape score 7: rock outcrop soil at the house: Grimstone-Hiwan-Rock outcrop complex (20% rock outcrop); the ground rises and falls 199 ft within 330 ft of the house; the description names a creek or stream"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/94/mbphotov3/075/genMid.4557075_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "59118891",
-   "url": "https://www.redfin.com/PA/Mount-Bethel/2311-Kovar-Ln-18343/home/59118891",
-   "price": 229900,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.0,
-   "sqft": 864,
-   "acres": 0.22,
-   "addr": "2311 Kovar Ln",
-   "city": "Mount Bethel",
-   "st": "PA",
-   "lat": 40.8656767,
-   "lon": -75.0537452,
-   "why": [
-    "On Delaware River: 1.6 NTU, #1 clearest river in PA"
+    "On Silver Glen Springs: 0.5 NTU, #101 clearest spring in FL"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/148/mbphotov3/934/genMid.788934_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/804/genMid.OM736804_0.jpg",
    "tabs": [
     "LS"
    ]
   },
   {
-   "pid": "69054641",
-   "url": "https://www.redfin.com/ME/Sebago/871-Anderson-Rd-04029/home/69054641",
-   "price": 989900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1708,
-   "acres": 0.17,
-   "addr": "871 Anderson Rd",
-   "city": "Sebago",
-   "st": "ME",
-   "lat": 43.91709,
-   "lon": -70.610381,
-   "why": [
-    "Upscale: on Sebago Lake (32.9 ft visibility)"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/434/genMid.1689434_0.jpg",
-   "tabs": [
-    "UP"
-   ]
-  },
-  {
-   "pid": "98201764",
-   "url": "https://www.redfin.com/MI/Traverse-City/9224-S-West-Bay-Shore-Dr-49684/home/98201764",
-   "price": 1195000,
+   "pid": "207055736",
+   "url": "https://www.redfin.com/FL/Riverview/10231-Turquoise-Tides-Ct-33578/home/207055736",
+   "price": 434990,
    "type": "house",
    "beds": 4.0,
    "baths": 3.0,
-   "sqft": 3353,
-   "acres": 1.0,
-   "addr": "9224 S West Bay Shr",
-   "city": "Traverse City",
-   "st": "MI",
-   "lat": 44.8447423,
-   "lon": -85.6524962,
+   "sqft": 2359,
+   "acres": null,
+   "addr": "10231 Turquoise Tides Ct",
+   "city": "Riverview",
+   "st": "FL",
+   "lat": 27.863367080688477,
+   "lon": -82.34275817871094,
    "why": [
-    "Upscale: on Lake Michigan shoreline (about 49 ft visibility (open lake))"
+    "On Buckhorn Spring: 0.15 NTU, #13 clearest spring in FL"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/143/mbphotov3/827/genMid.80075827_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/595/mbphotov3/95D/genMid.6DC98A89795D_0.jpg",
    "tabs": [
-    "UP"
+    "LS"
    ]
   }
  ]
