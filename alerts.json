@@ -1,77 +1,192 @@
 {
- "date": "2026-12-07",
+ "date": "2026-12-08",
  "first_run": false,
- "new_today": 72,
- "n": 3,
+ "new_today": 186,
+ "n": 8,
  "items": [
   {
-   "pid": "111071453",
-   "url": "https://www.redfin.com/TN/Sevierville/2571-Happy-Hollow-Rd-37862/home/111071453",
-   "price": 585000,
-   "type": "land",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": 34.5,
-   "addr": "2571 Happy Hollow Rd",
-   "city": "Sevierville",
-   "st": "TN",
-   "lat": 35.7211002,
-   "lon": -83.6936576,
+   "pid": "107641052",
+   "url": "https://www.redfin.com/CT/Sandy-Hook/81-High-Rock-Rd-06482/home/107641052",
+   "price": 620000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 2254,
+   "acres": 2.56,
+   "addr": "81 High Rock Rd",
+   "city": "Sandy Hook",
+   "st": "CT",
+   "lat": 41.3763488,
+   "lon": -73.2285017,
    "why": [
-    "Landscape score 9: year-round stream on the lot, 36 m from the lot's map point; rock outcrop soil at the lot's map point: Unicoi-Rock outcrop complex (35% rock outcrop); the ground rises and falls 187 ft within 330 ft of the lot's map point"
+    "Landscape score 8: year-round stream on the lot, 51 m from the house; rock outcrop soil within about 330 ft: Hollis-Chatfield-Rock outcrop complex (15% rock outcrop); the ground rises and falls 103 ft within 330 ft of the house"
    ],
-   "landscape": 9,
-   "photo": "https://ssl.cdn-redfin.com/photo/145/mbphotov3/986/genMid.3630986_0.jpg",
+   "landscape": 8,
+   "photo": "https://ssl.cdn-redfin.com/photo/234/mbphotov3/040/genMid.24219040_0.jpg",
    "tabs": [
-    "OG",
     "LAND"
    ]
   },
   {
-   "pid": "139154411",
-   "url": "https://www.redfin.com/FL/Salt-Springs/9400-NE-307th-Ct-32134/home/139154411",
-   "price": 174900,
+   "pid": "873851",
+   "url": "https://www.redfin.com/CA/Sunol/2929-Kilkare-Rd-94586/home/873851",
+   "price": 699999,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 2.0,
+   "sqft": 1429,
+   "acres": 0.23,
+   "addr": "2929 Kilkare Rd",
+   "city": "Sunol",
+   "st": "CA",
+   "lat": 37.6355191,
+   "lon": -121.9203698,
+   "why": [
+    "Landscape score 8: the ground rises and falls 255 ft within 330 ft of the house; Sinbad Creek, seasonal stream on the lot, 26 m from the house; rock outcrop soil within about 330 ft: Gaviota rocky sandy loam (25% rock outcrop)"
+   ],
+   "landscape": 8,
+   "photo": "https://ssl.cdn-redfin.com/photo/10/mbphotov3/436/genMid.41135436_0.jpg",
+   "tabs": [
+    "TR",
+    "LAND"
+   ]
+  },
+  {
+   "pid": "207267939",
+   "url": "https://www.redfin.com/TN/Sevierville/438-Hawken-DR-37862/home/207267939",
+   "price": 930000,
    "type": "house",
    "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1266,
-   "acres": 0.14,
-   "addr": "9400 NE 307th Ct",
-   "city": "Salt Springs",
-   "st": "FL",
-   "lat": 29.2892444,
-   "lon": -81.6494893,
+   "baths": 3.0,
+   "sqft": 2100,
+   "acres": 1.82,
+   "addr": "438 Hawken Dr",
+   "city": "Sevierville",
+   "st": "TN",
+   "lat": 35.748091,
+   "lon": -83.721279,
    "why": [
-    "On Silver Glen Springs: 0.5 NTU, #101 clearest spring in FL"
+    "Landscape score 8: rock outcrop soil at the house: Unicoi-Ditney-Rock outcrop complex (20% rock outcrop); the ground rises and falls 238 ft within 330 ft of the house; the description names a waterfall"
+   ],
+   "landscape": 8,
+   "photo": "https://ssl.cdn-redfin.com/photo/177/mbphotov3/830/genMid.1363830_0.jpg",
+   "tabs": [
+    "LAND"
+   ]
+  },
+  {
+   "pid": "124236216",
+   "url": "https://www.redfin.com/AZ/Black-Canyon-City/20900-E-Tara-Springs-Rd-85324/home/124236216",
+   "price": 299999,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.0,
+   "sqft": 1409,
+   "acres": 2.05,
+   "addr": "20900 E Tara Springs Rd",
+   "city": "Black Canyon City",
+   "st": "AZ",
+   "lat": 34.0808424,
+   "lon": -112.1164854,
+   "why": [
+    "On Agua Fria River: 1.75 NTU, #2 clearest river in AZ"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/804/genMid.OM736804_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/86/mbphotov3/176/genMid.7113176_0.jpg",
    "tabs": [
     "LS"
    ]
   },
   {
-   "pid": "207055736",
-   "url": "https://www.redfin.com/FL/Riverview/10231-Turquoise-Tides-Ct-33578/home/207055736",
-   "price": 434990,
+   "pid": "58516557",
+   "url": "https://www.redfin.com/WI/Sturgeon-Bay/6052-Lake-Shore-Rd-54235/home/58516557",
+   "price": 599000,
    "type": "house",
-   "beds": 4.0,
-   "baths": 3.0,
-   "sqft": 2359,
-   "acres": null,
-   "addr": "10231 Turquoise Tides Ct",
-   "city": "Riverview",
-   "st": "FL",
-   "lat": 27.863367080688477,
-   "lon": -82.34275817871094,
+   "beds": 2.0,
+   "baths": 1.0,
+   "sqft": 1340,
+   "acres": 0.36,
+   "addr": "6052 Lakeshore Rd",
+   "city": "Sturgeon Bay",
+   "st": "WI",
+   "lat": 44.9659152,
+   "lon": -87.1894084,
    "why": [
-    "On Buckhorn Spring: 0.15 NTU, #13 clearest spring in FL"
+    "On Lake Michigan shoreline: about 49 ft open lake"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/595/mbphotov3/95D/genMid.6DC98A89795D_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/615/mbphotov3/076/genMid.148076_0.jpg",
    "tabs": [
     "LS"
+   ]
+  },
+  {
+   "pid": "82253685",
+   "url": "https://www.redfin.com/IN/Indianapolis/3560-Clearwater-Cir-46240/home/82253685",
+   "price": 675000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 3.0,
+   "sqft": 3247,
+   "acres": 0.05,
+   "addr": "3560 Clearwater Cir",
+   "city": "Indianapolis",
+   "st": "IN",
+   "lat": 39.9037947,
+   "lon": -86.1060178,
+   "why": [
+    "On Clearwater Lake: 21.3 ft, #1 clearest lake in IN"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/147/mbphotov3/886/genMid.22138886_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "89208691",
+   "url": "https://www.redfin.com/WI/Luxemburg/N9599-Bay-Shore-Ln-54217/home/89208691",
+   "price": 1175000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 3.5,
+   "sqft": 2478,
+   "acres": 0.21,
+   "addr": "N9599 Bay Shore Ln",
+   "city": "Luxemburg",
+   "st": "WI",
+   "lat": 44.6730421,
+   "lon": -87.7410214,
+   "why": [
+    "Upscale: on Lake Michigan shoreline (about 49 ft visibility (open lake))"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/130/mbphotov3/489/genMid.50336489_0.jpg",
+   "tabs": [
+    "UP"
+   ]
+  },
+  {
+   "pid": "85758305",
+   "url": "https://www.redfin.com/ME/Belgrade/28-Abena-Shores-Rd-04917/home/85758305",
+   "price": 1200000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 1.5,
+   "sqft": 1738,
+   "acres": 1.9,
+   "addr": "28 Abena Shores Dr",
+   "city": "Belgrade",
+   "st": "ME",
+   "lat": 44.5205368,
+   "lon": -69.8702033,
+   "why": [
+    "Upscale: on Great Pond (8,489 acres, 233 ft up)"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/464/genMid.1689464_0.jpg",
+   "tabs": [
+    "UP"
    ]
   }
  ]

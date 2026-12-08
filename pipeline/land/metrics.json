@@ -1,13 +1,13 @@
 {
- "date": "2026-12-07",
- "homes": 253671,
+ "date": "2026-12-08",
+ "homes": 252732,
  "searches": 27382,
  "rows_without_details": 0,
- "photos": 0.999,
+ "photos": 0.998,
  "descriptions": 0.949,
  "prices": 1.0,
  "sizes": 0.987,
- "landscape": 1469,
+ "landscape": 1464,
  "checks_pending": {
   "n": 0,
   "r": 0,
