@@ -20,11 +20,11 @@ function ctItem(x){
   const [ci,ti,price,beds,baths,sqft,ac,addr,city,st,dom,dist,path,seg,first,isNew,lat,lon,yr,wat,wt]=x;
   const facts=[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null,yr?"built "+yr:null];
   const seen=first&&first!==CT.date?` · on our list since ${fmtD(first)}`:"";
-  return `<li class="${wat?"both":""}${isNew?" is-new":""}"><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}${seen}</small></span><span><span class="tier tr" title="Straight-line distance from the house's map point">${dist} m to ${esc(wtGood(seg)?seg:"the trail")}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${ctZ(addr,city,st)}" target="_blank" rel="noopener">Zillow</a></span>${wat?`<div class="xtra"><span><span class="tt wat">On the water</span>${esc(wat)} · ${ctWaterTier(wt)}</span><span><span class="tt">Bike trail</span>${ctTrailTxt(ti,seg,dist)}</span></div>`:""}</li>`}
+  return `<li class="${wat?"both":""}${isNew?" is-new":""}"><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}${seen}</small></span><span><span class="tier tr" title="Straight-line distance from the house's map point">${dist} m to ${esc(wtGood(seg)?seg:"the trail")}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${ctZ(addr,city,st)}" target="_blank" rel="noopener">Zillow</a></span>${wat?`<div class="xtra"><span><span class="tt wat">On the water</span>${esc(wat)} · ${ctWaterTier(wt)}</span><span><span class="tt">Bike trail</span>${ctTrailTxt(ti,seg,dist)}</span></div>`:""}</li>`}
 function ctWItem(w){
   const [ci,ti,dist,seg,path,wat,wt,price,ty,beds,baths,sqft,ac,addr,city,st,dom,isNew]=w;
   const facts=ty==="h"?[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null]:["Land",ac?ac+" ac":null];
-  return `<li class="both${isNew?" is-new":""}"><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small></span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${ctZ(addr,city,st)}" target="_blank" rel="noopener">Zillow</a></span><div class="xtra"><span><span class="tt wat">On the water</span>${esc(wat)} · ${ctWaterTier(wt)}</span><span><span class="tt">Bike trail</span>${ctTrailTxt(ti,seg,dist)}</span></div></li>`}
+  return `<li class="both${isNew?" is-new":""}"><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small></span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${ctZ(addr,city,st)}" target="_blank" rel="noopener">Zillow</a></span><div class="xtra"><span><span class="tt wat">On the water</span>${esc(wat)} · ${ctWaterTier(wt)}</span><span><span class="tt">Bike trail</span>${ctTrailTxt(ti,seg,dist)}</span></div></li>`}
 function renderCities(){
   const F=ctFilter(); let html="";
   const BH=F.Ls.filter(x=>x[19]), seenP=new Set(BH.map(x=>x[12])), BW=F.Ws.filter(w=>!seenP.has(w[4]));
@@ -54,7 +54,7 @@ function renderCities(){
 function ctPopup(x){
   const [ci,ti,price,beds,baths,sqft,ac,addr,city,st,dom,dist,path,seg,first,isNew,lat,lon,yr,wat,wt]=x;
   const size=[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null];
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub">${size.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water"><span class="tt ct">City</span>${esc(ctCity(ci))}</div>

@@ -15,7 +15,7 @@ function rfItem(x){
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
   const clim=[rain!=null?`${rain} in of rain a year`:null, elev!=null?`${elev.toLocaleString()} ft`:null].filter(Boolean).join(" · ");
   const og=ogi!=null&&RF.og[ogi]?`${ogd<=400?"Borders":(ogd/1609.34).toFixed(1)+" mi from"} ${esc(RF.og[ogi][0])} (old growth)`:"";
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad"><span class="${ac>=50?"ac50r":""}">${ogAc(ac)} acres</span> · ${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small><span class="rfsub"><span class="tt rf">${RFK[k]}</span>${clim}${og?" · "+og:""}</span>${wildBadges(creek,pond)}</span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad"><span class="${ac>=50?"ac50r":""}">${ogAc(ac)} acres</span> · ${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small><span class="rfsub"><span class="tt rf">${RFK[k]}</span>${clim}${og?" · "+og:""}</span>${wildBadges(creek,pond)}</span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
 function renderRF(){
   const F=rfFilter(), byS=new Map();
   F.Ls.forEach(x=>{if(!byS.has(x[9]))byS.set(x[9],[]);byS.get(x[9]).push(x)});
@@ -33,7 +33,7 @@ function renderRF(){
 function rfPopup(x){
   const [k,price,ty,beds,baths,sqft,ac,addr,city,st,dom,rain,elev,path,first,isNew,lat,lon,yr,ogi,ogd,creek,pond]=x;
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub"><b>${ogAc(ac)} acres</b> · ${[ty==="l"?"Land":"House",beds!=null&&ty!=="l"?beds+" bd":null,sqft?sqft.toLocaleString()+" sq ft":null].filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water"><b>${RFK[k]}</b>${rain!=null?` · ${rain} in of rain`:""}${elev!=null?` · ${elev.toLocaleString()} ft`:""}</div>

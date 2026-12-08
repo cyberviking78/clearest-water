@@ -82,7 +82,7 @@ function exCard(it){const [x,fit]=it, p=x[0], d=dxRec(p), m=mineGet(p), sh=EXV.s
   const tabs=(x[16]||"").split(",").filter(Boolean).map(t=>TABW[t]).filter(Boolean);
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${x[11]}, ${x[12]}, ${x[13]}`).replace(/%20/g,"-")+"_rb/";
   return `<article class="lcard excard${x[15]?" is-new":""}${m.h?" mine-h":""}${m.s?" mine-s":""}" data-pid="${p}"><div class="lph">${ph}<span class="exfit" title="Overall fit with your weights">${fit}</span></div><div class="lb">
-    <div class="lpr">${x[4]?money(x[4]):""}${x[15]?' <span class="newb">New</span>':""}</div>
+    <div class="lpr">${x[4]?money(x[4]):""}${newB(x[15])}</div>
     <div class="lad">${esc(x[11])}, ${esc(x[12])}, ${esc(x[13]||"")}<small>${exFacts1(x)}${x[14]?` · first seen ${fmtD(x[14])}`:""}</small></div>
     ${sh&&sh.n?`<p class="exshn"><b>${esc(EXV.sharedBy||"Shared")} note:</b> ${esc(sh.n)}</p>`:""}
     <div class="exbars">${bars}</div><ul class="exwhy">${why}</ul>${dxChips(p,false)}${geoChipsWrap(p)}

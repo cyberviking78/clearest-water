@@ -10,7 +10,7 @@ function upItem(x){
   const [kind,water,st,wv,price,beds,baths,sqft,ac,addr,city,dom,dist,path,first,isNew,lat,lon,tier,yr]=x;
   const facts=["House",beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" acres":null,yr?"built "+yr:null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small><span class="upsub"><span class="tt up">${tier===1?"Near":"On the water"}</span> ${upWhere(x)}</span></span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon,18)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small><span class="upsub"><span class="tt up">${tier===1?"Near":"On the water"}</span> ${upWhere(x)}</span></span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon,18)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
 function renderUP(){
   const q=document.getElementById("q").value.trim().toLowerCase(), s=sel.value, nw=document.getElementById("newonly").checked;
   const Ls=UP.L.filter(x=>upOK(x,{s,nw,q})), byS=new Map();
@@ -30,7 +30,7 @@ function renderUP(){
 function upPopup(x){
   const [kind,water,st,wv,price,beds,baths,sqft,ac,addr,city,dom,dist,path,first,isNew,lat,lon,tier,yr]=x;
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub">${["House",beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" acres":null,yr?"built "+yr:null].filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water"><b>${esc(water)}</b> · ${UPK[kind].toLowerCase()} · ${esc(wv)}${kind==="l"||kind==="r"?wAge(st,kind,water):""}${kind==="l"||kind==="m"?cyChip(st,water):""}<br>${upWhere(x)}</div>

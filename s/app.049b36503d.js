@@ -183,7 +183,7 @@ function lItem(x,g){
   const facts=ty==="h"?[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null]:["Land",ac?ac+" ac":null];
   const d=dist!=null?(t===0&&dist<15?"at the shore":`${dist} m from shore`):"";
   const seen=first&&first!==RUN.date?` · on our list since ${fmtD(first)}`:"";
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}${d?` · ${d}`:""}${seen}</small></span><span><span class="tier ${TIER[t][0]}">${t===0&&!flag?"On the water · not marked waterfront":TIER[t][1]}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a></span>${wtLine(path)}${g?springPair(g,x):""}</li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}${d?` · ${d}`:""}${seen}</small></span><span><span class="tier ${TIER[t][0]}">${t===0&&!flag?"On the water · not marked waterfront":TIER[t][1]}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a></span>${wtLine(path)}${g?springPair(g,x):""}</li>`}
 function renderSprings(){
   const q=document.getElementById("q").value.trim().toLowerCase(), s=sel.value, pt=document.getElementById("ptype").value,
     only=document.getElementById("haslist").checked, nw=document.getElementById("newonly").checked;
@@ -296,7 +296,7 @@ function shItem(x){
   else if(st==="FL"||st==="TX")xs.push("No permits or water rights on file within "+(st==="TX"?"800":"400")+" m of the vent.");
   if(WT.w[path])xs.push(wtSpan(path));
   if(gcd)xs.push(`Groundwater district: ${gcd[1]?`<a href="${esc(gcd[1])}" target="_blank" rel="noopener">${esc(gcd[0])}</a>`:esc(gcd[0])}.`);
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}${seen}</small></span><span><span class="tier ${SHT[t][0]}">${SHT[t][1]}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a></span>${xs.length?`<div class="xtra">${xs.map(s=>`<span>${s}</span>`).join("")}</div>`:""}</li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}${seen}</small></span><span><span class="tier ${SHT[t][0]}">${SHT[t][1]}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a></span>${xs.length?`<div class="xtra">${xs.map(s=>`<span>${s}</span>`).join("")}</div>`:""}</li>`}
 function lawHtml(st){const l=SH.law[st];if(!l)return"";return `<div class="law"><b>${esc(NAMES[st])} water law.</b> ${esc(l[0])}${l[1]?` <a href="${esc(l[1])}" target="_blank" rel="noopener">State water rights</a>`:""}</div>`}
 function headRow(hi,body,lw=true){const hd=SH.heads[hi],[n,st,cty,mag,q,last,lastq,src,lat,lon,usgs,pub]=hd;
   const zb=[lat-.012,lat+.012,lon-.015,lon+.015];
@@ -371,58 +371,58 @@ function setMode(m){mode=m;
     render();return;}
   if(m==="cities"){
     const nn=CT.L.filter(x=>x[15]).length, nc=new Set(CT.L.map(x=>x[0])).size, nb=CT.L.filter(x=>x[19]).length+CT.W.length;
-    document.getElementById("facts").innerHTML=`<span class="chip"><b>${CT.L.length.toLocaleString()}</b> houses within 400 m of a major bike trail in ${nc} of the ${CT.cities.length} cities over 200,000</span><span class="chip trc"><b>${nb}</b> with both water and trail access</span>`+(CT.prev?`<span class="chip"><b>${nn}</b> new since ${fmtD(CT.prev)}</span>`:`<span class="chip">First check · new houses are flagged from next month</span>`)+`<span class="chip">Redfin, ${fmtD(CT.date)}</span>`;
+    document.getElementById("facts").innerHTML=`<span class="chip"><b>${CT.L.length.toLocaleString()}</b> houses within 400 m of a major bike trail in ${nc} of the ${CT.cities.length} cities over 200,000</span><span class="chip trc"><b>${nb}</b> with both water and trail access</span>`+(CT.prev?`<span class="chip"><b>${nn}</b> ${nwSince(CT.prev)}</span>`:`<span class="chip">First check · new houses are flagged from next month</span>`)+`<span class="chip">Redfin, ${fmtD(CT.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
   if(m==="explore"){exFacts(); try{localStorage.setItem("secchi-mode",m)}catch(e){} render(); return;}
   if(m==="land"){
     const A=LAND.L, nh=A.filter(x=>x[5]==="h").length, nn=A.filter(x=>x[21]).length, c=f=>A.filter(x=>landHas(x,f)).length;
-    document.getElementById("facts").innerHTML=`<span class="chip"><b>${A.length.toLocaleString()}</b> listings with a landscape score of 5+</span><span class="chip"><b>${nh.toLocaleString()}</b> houses · <b>${(A.length-nh).toLocaleString()}</b> land</span><span class="chip"><b>${c("creek")}</b> with a stream on the lot · <b>${c("falls")}</b> near a waterfall · <b>${c("rock")}</b> rocky</span><span class="chip"><b>${nn}</b> new since ${fmtD(LAND.prev)}</span><span class="chip">Checked ${fmtD(LAND.date)}</span>`;
+    document.getElementById("facts").innerHTML=`<span class="chip"><b>${A.length.toLocaleString()}</b> listings with a landscape score of 5+</span><span class="chip"><b>${nh.toLocaleString()}</b> houses · <b>${(A.length-nh).toLocaleString()}</b> land</span><span class="chip"><b>${c("creek")}</b> with a stream on the lot · <b>${c("falls")}</b> near a waterfall · <b>${c("rock")}</b> rocky</span><span class="chip"><b>${nn}</b> ${nwSince(LAND.prev)}</span><span class="chip">Checked ${fmtD(LAND.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
   if(m==="up"){
     const on=UP.L.filter(x=>x[18]!==1), nn=on.filter(x=>x[15]).length, c=k=>on.filter(x=>x[0]===k).length;
-    document.getElementById("facts").innerHTML=`<span class="chip"><b>${on.length}</b> houses at $750k–$1.25M on the clearest water</span><span class="chip"><b>${c("l")}</b> lakes · <b>${c("g")}</b> Great Lakes · <b>${c("r")}</b> rivers · <b>${c("m")}</b> wild lakes</span><span class="chip"><b>${UP.L.length-on.length}</b> more near the water</span>`+(UP.first?`<span class="chip">First check · new listings are flagged from the next refresh</span>`:`<span class="chip"><b>${nn}</b> new since ${fmtD(UP.prev)}</span>`)+`<span class="chip">Redfin, ${fmtD(UP.date)}</span>`;
+    document.getElementById("facts").innerHTML=`<span class="chip"><b>${on.length}</b> houses at $750k–$1.25M on the clearest water</span><span class="chip"><b>${c("l")}</b> lakes · <b>${c("g")}</b> Great Lakes · <b>${c("r")}</b> rivers · <b>${c("m")}</b> wild lakes</span><span class="chip"><b>${UP.L.length-on.length}</b> more near the water</span>`+(UP.first?`<span class="chip">First check · new listings are flagged from the next refresh</span>`:`<span class="chip"><b>${nn}</b> ${nwSince(UP.prev)}</span>`)+`<span class="chip">Redfin, ${fmtD(UP.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
   if(m==="oc"){
     const nn=OC.L.filter(x=>x[14]).length, km=OC.P.length, kmall=Object.values(OC.kmall).reduce((a,b)=>a+b,0);
-    document.getElementById("facts").innerHTML=`<span class="chip"><b>${OC.L.length}</b> oceanfront listings on clear open coast</span><span class="chip"><b>${OC.L.filter(x=>x[2]==="h").length}</b> house${OC.L.filter(x=>x[2]==="h").length===1?"":"s"} · <b>${OC.L.filter(x=>x[2]==="l").length}</b> land</span><span class="chip"><b>${km.toLocaleString()}</b> of ${kmall.toLocaleString()} km of open coast clear enough</span>`+(OC.first?`<span class="chip">First check · new listings are flagged from the next refresh</span>`:`<span class="chip"><b>${nn}</b> new since ${fmtD(OC.prev)}</span>`)+`<span class="chip">Redfin, ${fmtD(OC.date)}</span>`;
+    document.getElementById("facts").innerHTML=`<span class="chip"><b>${OC.L.length}</b> oceanfront listings on clear open coast</span><span class="chip"><b>${OC.L.filter(x=>x[2]==="h").length}</b> house${OC.L.filter(x=>x[2]==="h").length===1?"":"s"} · <b>${OC.L.filter(x=>x[2]==="l").length}</b> land</span><span class="chip"><b>${km.toLocaleString()}</b> of ${kmall.toLocaleString()} km of open coast clear enough</span>`+(OC.first?`<span class="chip">First check · new listings are flagged from the next refresh</span>`:`<span class="chip"><b>${nn}</b> ${nwSince(OC.prev)}</span>`)+`<span class="chip">Redfin, ${fmtD(OC.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
   if(m==="ml"){
     const L0=ML.L.filter(x=>x[18]===0), nn=ML.L.filter(x=>x[14]).length, nu=new Set(L0.filter(x=>!ML.K[x[0]][0]).map(x=>x[0])).size;
-    document.getElementById("facts").innerHTML=`<span class="chip"><b>${L0.length}</b> listings on the shore of ${new Set(L0.map(x=>x[0])).size} wild lakes (${nu} unnamed)</span><span class="chip"><b>${ML.L.length-L0.length}</b> more near a lake</span><span class="chip"><b>${L0.filter(x=>x[2]==="h").length}</b> houses · <b>${L0.filter(x=>x[2]==="l").length}</b> land on the shore</span><span class="chip">${ML.nlakes.toLocaleString()} lakes searched</span>${(()=>{const H=(ML.H||[]).filter(x=>x[18]===0);if(!H.length)return "";const c={};H.forEach(x=>c[x[9]]=(c[x[9]]||0)+1);return `<span class="chip"><b>${H.length}</b> more on the shore above $750k: ${Object.keys(c).sort((a,b)=>c[b]-c[a]).map(s=>`${s} ${c[s]}`).join(" · ")}</span>`})()}`+(ML.first?`<span class="chip">First check · new listings are flagged from the next refresh</span>`:`<span class="chip"><b>${nn}</b> new since ${fmtD(ML.prev)}</span>`)+`<span class="chip">Redfin, ${fmtD(ML.date)}</span>`;
+    document.getElementById("facts").innerHTML=`<span class="chip"><b>${L0.length}</b> listings on the shore of ${new Set(L0.map(x=>x[0])).size} wild lakes (${nu} unnamed)</span><span class="chip"><b>${ML.L.length-L0.length}</b> more near a lake</span><span class="chip"><b>${L0.filter(x=>x[2]==="h").length}</b> houses · <b>${L0.filter(x=>x[2]==="l").length}</b> land on the shore</span><span class="chip">${ML.nlakes.toLocaleString()} lakes searched</span>${(()=>{const H=(ML.H||[]).filter(x=>x[18]===0);if(!H.length)return "";const c={};H.forEach(x=>c[x[9]]=(c[x[9]]||0)+1);return `<span class="chip"><b>${H.length}</b> more on the shore above $750k: ${Object.keys(c).sort((a,b)=>c[b]-c[a]).map(s=>`${s} ${c[s]}`).join(" · ")}</span>`})()}`+(ML.first?`<span class="chip">First check · new listings are flagged from the next refresh</span>`:`<span class="chip"><b>${nn}</b> ${nwSince(ML.prev)}</span>`)+`<span class="chip">Redfin, ${fmtD(ML.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
   if(m==="rf"){
     const nn=RF.L.filter(x=>x[15]).length, n50=RF.L.filter(x=>x[6]>=50).length, nc=RF.L.filter(x=>x[21]!=null).length, np=RF.L.filter(x=>x[22]).length;
-    document.getElementById("facts").innerHTML=`<span class="chip"><b>${RF.L.length}</b> listings of 25+ acres in rainforest country</span><span class="chip"><b>${n50}</b> of 50+ acres</span><span class="chip"><b>${nc}</b> with a creek</span><span class="chip"><b>${np}</b> with a pond</span>`+(RF.first?`<span class="chip">First check · new listings are flagged from the next refresh</span>`:`<span class="chip"><b>${nn}</b> new since ${fmtD(RF.prev)}</span>`)+`<span class="chip">Redfin, ${fmtD(RF.date)}</span>`;
+    document.getElementById("facts").innerHTML=`<span class="chip"><b>${RF.L.length}</b> listings of 25+ acres in rainforest country</span><span class="chip"><b>${n50}</b> of 50+ acres</span><span class="chip"><b>${nc}</b> with a creek</span><span class="chip"><b>${np}</b> with a pond</span>`+(RF.first?`<span class="chip">First check · new listings are flagged from the next refresh</span>`:`<span class="chip"><b>${nn}</b> ${nwSince(RF.prev)}</span>`)+`<span class="chip">Redfin, ${fmtD(RF.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
   if(m==="og"){
     const nn=OG.L.filter(x=>x[14]).length, n50=OG.L.filter(x=>x[6]>=50).length, nb=OG.L.filter(x=>x[11]<=400).length, nf=new Set(OG.L.map(x=>x[0])).size;
-    document.getElementById("facts").innerHTML=`<span class="chip"><b>${OG.S.length}</b> old-growth forests</span><span class="chip"><b>${OG.L.length}</b> listings of 25+ acres near ${nf} of them</span><span class="chip"><b>${n50}</b> of 50+ acres</span><span class="chip"><b>${nb}</b> bordering or inside</span>`+(OG.first?`<span class="chip">First check · new listings are flagged from the next refresh</span>`:`<span class="chip"><b>${nn}</b> new since ${fmtD(OG.prev)}</span>`)+`<span class="chip">Redfin, ${fmtD(OG.date)}</span>`;
+    document.getElementById("facts").innerHTML=`<span class="chip"><b>${OG.S.length}</b> old-growth forests</span><span class="chip"><b>${OG.L.length}</b> listings of 25+ acres near ${nf} of them</span><span class="chip"><b>${n50}</b> of 50+ acres</span><span class="chip"><b>${nb}</b> bordering or inside</span>`+(OG.first?`<span class="chip">First check · new listings are flagged from the next refresh</span>`:`<span class="chip"><b>${nn}</b> ${nwSince(OG.prev)}</span>`)+`<span class="chip">Redfin, ${fmtD(OG.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
   if(m==="trails"){
     const nn=TR.L.filter(x=>x[14]).length, nt=new Set(TR.L.map(x=>x[0])).size;
-    document.getElementById("facts").innerHTML=`<span class="chip"><b>${TR.trails.length.toLocaleString()}</b> bike trails of 20+ miles</span><span class="chip"><b>${TR.L.length.toLocaleString()}</b> houses within 400 m of ${nt.toLocaleString()} of them</span>`+(TR.prev?`<span class="chip"><b>${nn}</b> new since ${fmtD(TR.prev)}</span>`:`<span class="chip">First check · new houses are flagged from next month</span>`)+`<span class="chip">Redfin, ${fmtD(TR.date)}</span>`;
+    document.getElementById("facts").innerHTML=`<span class="chip"><b>${TR.trails.length.toLocaleString()}</b> bike trails of 20+ miles</span><span class="chip"><b>${TR.L.length.toLocaleString()}</b> houses within 400 m of ${nt.toLocaleString()} of them</span>`+(TR.prev?`<span class="chip"><b>${nn}</b> ${nwSince(TR.prev)}</span>`:`<span class="chip">First check · new houses are flagged from next month</span>`)+`<span class="chip">Redfin, ${fmtD(TR.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
   if(m==="heads"){
     const on=SH.L.filter(x=>x[1]<=1).length, ver=SH.L.length-on, nn=SH.L.filter(x=>x[15]).length;
-    document.getElementById("facts").innerHTML=`<span class="chip"><b>${SH.heads.length.toLocaleString()}</b> springheads, magnitude 1–4, in ${SH.n_states} states</span><span class="chip"><b>${on}</b> listing${on===1?"":"s"} with the vent on or at the lot</span>`+(ver?`<span class="chip"><b>${ver}</b> more to verify</span>`:"")+(SH.prev&&nn?`<span class="chip"><b>${nn}</b> new since ${fmtD(SH.prev)}</span>`:"")+`<span class="chip">Redfin, ${fmtD(SH.date)}</span>`;
+    document.getElementById("facts").innerHTML=`<span class="chip"><b>${SH.heads.length.toLocaleString()}</b> springheads, magnitude 1–4, in ${SH.n_states} states</span><span class="chip"><b>${on}</b> listing${on===1?"":"s"} with the vent on or at the lot</span>`+(ver?`<span class="chip"><b>${ver}</b> more to verify</span>`:"")+(SH.prev&&nn?`<span class="chip"><b>${nn}</b> ${nwSince(SH.prev)}</span>`:"")+`<span class="chip">Redfin, ${fmtD(SH.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
   if(m==="springs"){
     const L=[...new Map([...(LS.FS||[]),...(LS.SP||[])].map(x=>[x[12],x])).values()], nn=L.filter(x=>x[15]).length;
-    document.getElementById("facts").innerHTML=`<span class="chip"><b>${FSD.springs.length}</b> springs in 21 states</span><span class="chip"><b>${FSD.rivers.length}</b> spring-fed rivers</span><span class="chip"><b>${FSB.length}</b> more clear-blue Florida springs</span><span class="chip"><b>${L.length}</b> listings on or near the water</span>`+(RUN.prev&&nn?`<span class="chip"><b>${nn}</b> new since ${fmtD(RUN.prev)}</span>`:"");
+    document.getElementById("facts").innerHTML=`<span class="chip"><b>${FSD.springs.length}</b> springs in 21 states</span><span class="chip"><b>${FSD.rivers.length}</b> spring-fed rivers</span><span class="chip"><b>${FSB.length}</b> more clear-blue Florida springs</span><span class="chip"><b>${L.length}</b> listings on or near the water</span>`+(RUN.prev&&nn?`<span class="chip"><b>${nn}</b> ${nwSince(RUN.prev)}</span>`:"");
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
   if(m==="property"){
     const PL=Object.entries(LS).filter(([k])=>k!=="FS"&&k!=="SP").flatMap(([k,v])=>v), tot=PL.length, nn=PL.filter(x=>x[15]).length;
-    document.getElementById("facts").innerHTML=`<span class="chip"><b>${tot.toLocaleString()}</b> listings on or near the water</span>`+(RUN.prev?`<span class="chip"><b>${nn}</b> new since ${fmtD(RUN.prev)}</span><span class="chip">${RUN.gone} sold or removed</span>`:`<span class="chip">First check · new listings are flagged from next month</span>`)+`<span class="chip">Redfin, ${fmtD(RUN.date)}</span>`;
+    document.getElementById("facts").innerHTML=`<span class="chip"><b>${tot.toLocaleString()}</b> listings on or near the water</span>`+(RUN.prev?`<span class="chip"><b>${nn}</b> ${nwSince(RUN.prev)}</span><span class="chip">${RUN.gone} sold or removed</span>`:`<span class="chip">First check · new listings are flagged from next month</span>`)+`<span class="chip">Redfin, ${fmtD(RUN.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
   if(m==="national"){
@@ -480,7 +480,7 @@ function trItem(x){
   const facts=[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null,yr?"built "+yr:null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
   const seen=first&&first!==TR.date?` · on our list since ${fmtD(first)}`:"";
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}${seen}</small></span><span><span class="tier tr" title="Straight-line distance from the house's map point">${dist} m to ${esc(seg)}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a></span>${WT.t[path]?`<div class="xtra"><span><span class="tt wat">Also on the water</span>${esc(WT.t[path][0])}</span></div>`:""}</li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}${seen}</small></span><span><span class="tier tr" title="Straight-line distance from the house's map point">${dist} m to ${esc(seg)}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a></span>${WT.t[path]?`<div class="xtra"><span><span class="tt wat">Also on the water</span>${esc(WT.t[path][0])}</span></div>`:""}</li>`}
 function trailRow(ti,L,open){const t=TR.trails[ti], [n,also,mi,rmi,typ,tg,sh,sts,bb]=t;
   const tags=trTags(t).map(k=>`<span class="tt">${TTN[k]}</span>`).join("");
   const len=`${miTxt(mi)} mi of trail`+(rmi?` · ${miTxt(rmi)} mi end to end (${miTxt(rmi*2)} out and back)`:"");
@@ -509,7 +509,7 @@ function trPopup(x){
   const [ti,price,beds,baths,sqft,ac,addr,city,st,dom,dist,path,seg,first,isNew]=x, t=TR.trails[ti];
   const size=[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub">${size.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water">${dist} m to <b>${esc(seg)}</b> <span class="pp-sub">(${esc(t[0])} network, ${miTxt(t[2])} mi · ${trTags(t).map(k=>TTN[k].toLowerCase()).join(", ")})</span></div>
@@ -539,11 +539,11 @@ function ctItem(x){
   const [ci,ti,price,beds,baths,sqft,ac,addr,city,st,dom,dist,path,seg,first,isNew,lat,lon,yr,wat,wt]=x;
   const facts=[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null,yr?"built "+yr:null];
   const seen=first&&first!==CT.date?` · on our list since ${fmtD(first)}`:"";
-  return `<li class="${wat?"both":""}${isNew?" is-new":""}"><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}${seen}</small></span><span><span class="tier tr" title="Straight-line distance from the house's map point">${dist} m to ${esc(wtGood(seg)?seg:"the trail")}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${ctZ(addr,city,st)}" target="_blank" rel="noopener">Zillow</a></span>${wat?`<div class="xtra"><span><span class="tt wat">On the water</span>${esc(wat)} · ${ctWaterTier(wt)}</span><span><span class="tt">Bike trail</span>${ctTrailTxt(ti,seg,dist)}</span></div>`:""}</li>`}
+  return `<li class="${wat?"both":""}${isNew?" is-new":""}"><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}${seen}</small></span><span><span class="tier tr" title="Straight-line distance from the house's map point">${dist} m to ${esc(wtGood(seg)?seg:"the trail")}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${ctZ(addr,city,st)}" target="_blank" rel="noopener">Zillow</a></span>${wat?`<div class="xtra"><span><span class="tt wat">On the water</span>${esc(wat)} · ${ctWaterTier(wt)}</span><span><span class="tt">Bike trail</span>${ctTrailTxt(ti,seg,dist)}</span></div>`:""}</li>`}
 function ctWItem(w){
   const [ci,ti,dist,seg,path,wat,wt,price,ty,beds,baths,sqft,ac,addr,city,st,dom,isNew]=w;
   const facts=ty==="h"?[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null]:["Land",ac?ac+" ac":null];
-  return `<li class="both${isNew?" is-new":""}"><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small></span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${ctZ(addr,city,st)}" target="_blank" rel="noopener">Zillow</a></span><div class="xtra"><span><span class="tt wat">On the water</span>${esc(wat)} · ${ctWaterTier(wt)}</span><span><span class="tt">Bike trail</span>${ctTrailTxt(ti,seg,dist)}</span></div></li>`}
+  return `<li class="both${isNew?" is-new":""}"><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small></span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${ctZ(addr,city,st)}" target="_blank" rel="noopener">Zillow</a></span><div class="xtra"><span><span class="tt wat">On the water</span>${esc(wat)} · ${ctWaterTier(wt)}</span><span><span class="tt">Bike trail</span>${ctTrailTxt(ti,seg,dist)}</span></div></li>`}
 function renderCities(){
   const F=ctFilter(); let html="";
   const BH=F.Ls.filter(x=>x[19]), seenP=new Set(BH.map(x=>x[12])), BW=F.Ws.filter(w=>!seenP.has(w[4]));
@@ -573,7 +573,7 @@ function renderCities(){
 function ctPopup(x){
   const [ci,ti,price,beds,baths,sqft,ac,addr,city,st,dom,dist,path,seg,first,isNew,lat,lon,yr,wat,wt]=x;
   const size=[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null];
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub">${size.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water"><span class="tt ct">City</span>${esc(ctCity(ci))}</div>
@@ -597,7 +597,7 @@ function ogItem(x){
   const [fi,price,ty,beds,baths,sqft,ac,addr,city,st,dom,dist,path,first,isNew,lat,lon,yr]=x;
   const facts=[ty==="l"?"Land":"House",beds!=null&&ty!=="l"?beds+" bd":null,baths!=null&&ty!=="l"?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,yr?"built "+yr:null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad"><span class="${ac>=50?"ac50":""}">${ogAc(ac)} acres</span> · ${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small>${wildBadges(x[18],x[19])}</span><span><span class="tier og${dist<=400?" b":""}" title="Straight-line distance from the listing's map point to the forest's edge">${ogMi(dist)}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad"><span class="${ac>=50?"ac50":""}">${ogAc(ac)} acres</span> · ${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small>${wildBadges(x[18],x[19])}</span><span><span class="tier og${dist<=400?" b":""}" title="Straight-line distance from the listing's map point to the forest's edge">${ogMi(dist)}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
 function ogRow(fi,L,open){const f=OG.S[fi], [n,st,cty,ac,fut,src,pg,web,lat,lon,kind,bname]=f;
   const tags=(src==="ogfn"?'<span class="tt og">Network forest</span>':'<span class="tt og">Old-growth landscape</span>')+(fut?'<span class="tt fut">Future old growth</span>':"");
   const where=[cty?`${esc(cty)} Co.`:null, ac?`about ${ogAc(ac)} acres`:null, kind==="boundary"?`area: ${esc(bname)} boundary`:"area approximate"].filter(Boolean).join(" · ");
@@ -628,7 +628,7 @@ function ogPopup(x){
   const [fi,price,ty,beds,baths,sqft,ac,addr,city,st,dom,dist,path,first,isNew]=x, f=OG.S[fi];
   const size=[ty==="l"?"Land":"House",beds!=null&&ty!=="l"?beds+" bd":null,sqft?sqft.toLocaleString()+" sq ft":null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub"><b>${ogAc(ac)} acres</b> · ${size.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water">${ogMi(dist)}: <b>${esc(f[0])}</b>${f[4]?' <span class="pp-sub">(future old growth)</span>':""}</div>
@@ -654,7 +654,7 @@ function rfItem(x){
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
   const clim=[rain!=null?`${rain} in of rain a year`:null, elev!=null?`${elev.toLocaleString()} ft`:null].filter(Boolean).join(" · ");
   const og=ogi!=null&&RF.og[ogi]?`${ogd<=400?"Borders":(ogd/1609.34).toFixed(1)+" mi from"} ${esc(RF.og[ogi][0])} (old growth)`:"";
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad"><span class="${ac>=50?"ac50r":""}">${ogAc(ac)} acres</span> · ${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small><span class="rfsub"><span class="tt rf">${RFK[k]}</span>${clim}${og?" · "+og:""}</span>${wildBadges(creek,pond)}</span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad"><span class="${ac>=50?"ac50r":""}">${ogAc(ac)} acres</span> · ${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small><span class="rfsub"><span class="tt rf">${RFK[k]}</span>${clim}${og?" · "+og:""}</span>${wildBadges(creek,pond)}</span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
 function renderRF(){
   const F=rfFilter(), byS=new Map();
   F.Ls.forEach(x=>{if(!byS.has(x[9]))byS.set(x[9],[]);byS.get(x[9]).push(x)});
@@ -672,7 +672,7 @@ function renderRF(){
 function rfPopup(x){
   const [k,price,ty,beds,baths,sqft,ac,addr,city,st,dom,rain,elev,path,first,isNew,lat,lon,yr,ogi,ogd,creek,pond]=x;
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub"><b>${ogAc(ac)} acres</b> · ${[ty==="l"?"Land":"House",beds!=null&&ty!=="l"?beds+" bd":null,sqft?sqft.toLocaleString()+" sq ft":null].filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water"><b>${RFK[k]}</b>${rain!=null?` · ${rain} in of rain`:""}${elev!=null?` · ${elev.toLocaleString()} ft`:""}</div>
@@ -693,7 +693,7 @@ function mlItem(x){
   const [ki,price,ty,beds,baths,sqft,ac,addr,city,st,dom,dist,path,first,isNew,lat,lon,yr]=x;
   const facts=[ty==="l"?"Land":"House",beds!=null&&ty!=="l"?beds+" bd":null,baths!=null&&ty!=="l"?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" acres":null,yr?"built "+yr:null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small></span><span>${x[18]===0?`<span class="tier on" title="The listing's map point is ${dist} m from the shore; the lot reaches it">On the lake</span>`:`<span class="tier near" title="The listing's map point is ${dist} m from the shore">Near the lake · ${dist} m</span>`} <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a></span></li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small></span><span>${x[18]===0?`<span class="tier on" title="The listing's map point is ${dist} m from the shore; the lot reaches it">On the lake</span>`:`<span class="tier near" title="The listing's map point is ${dist} m from the shore">Near the lake · ${dist} m</span>`} <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a></span></li>`}
 function renderML(){
   const F=mlFilter(), byS=new Map();
   F.Ls.forEach(x=>{const k=ML.K[x[0]][1];if(!byS.has(k))byS.set(k,new Map());const m=byS.get(k);if(!m.has(x[0]))m.set(x[0],[]);m.get(x[0]).push(x)});
@@ -711,7 +711,7 @@ function renderML(){
 function mlPopup(x){
   const [ki,price,ty,beds,baths,sqft,ac,addr,city,st,dom,dist,path,first,isNew,lat,lon]=x, k=ML.K[ki];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub">${[ty==="l"?"Land":"House",beds!=null&&ty!=="l"?beds+" bd":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" acres":null].filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water">On <b>${esc(mlName(k))}</b> · ${k[3].toLocaleString()} ft · ${k[2]>=10?Math.round(k[2]):k[2]} acres${k[7]?` · ${k[7]} ft clear (measured)`:""}${k[8]?` · blue water from satellite`:k[9]!=null?` · wild shore (${k[9]}%)`:""}</div>
@@ -731,7 +731,7 @@ function ocItem(x){
   const [pi,price,ty,beds,baths,sqft,ac,addr,city,st,dom,dist,path,first,isNew,lat,lon,yr]=x, kd=OC.P[pi][1];
   const facts=[ty==="l"?"Land":"House",beds!=null&&ty!=="l"?beds+" bd":null,baths!=null&&ty!=="l"?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" acres":null,yr?"built "+yr:null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small><span class="ocsub"><span class="tt oc">Oceanfront</span>${dist} m from the coastline · water about ${ocFt(kd)} ft clear (satellite)</span></span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon,18)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small><span class="ocsub"><span class="tt oc">Oceanfront</span>${dist} m from the coastline · water about ${ocFt(kd)} ft clear (satellite)</span></span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon,18)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
 function renderOC(){
   const F=ocFilter(), byS=new Map();
   F.Ls.forEach(x=>{if(!byS.has(x[9]))byS.set(x[9],[]);byS.get(x[9]).push(x)});
@@ -750,7 +750,7 @@ function renderOC(){
 function ocPopup(x){
   const [pi,price,ty,beds,baths,sqft,ac,addr,city,st,dom,dist,path,first,isNew,lat,lon,yr]=x, kd=OC.P[pi][1];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub">${[ty==="l"?"Land":"House",beds!=null&&ty!=="l"?beds+" bd":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" acres":null].filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water"><b>Oceanfront</b> · ${dist} m from the coastline · water about ${ocFt(kd)} ft clear (satellite)</div>
@@ -877,7 +877,7 @@ function upItem(x){
   const [kind,water,st,wv,price,beds,baths,sqft,ac,addr,city,dom,dist,path,first,isNew,lat,lon,tier,yr]=x;
   const facts=["House",beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" acres":null,yr?"built "+yr:null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small><span class="upsub"><span class="tt up">${tier===1?"Near":"On the water"}</span> ${upWhere(x)}</span></span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon,18)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small><span class="upsub"><span class="tt up">${tier===1?"Near":"On the water"}</span> ${upWhere(x)}</span></span><span><a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon,18)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
 function renderUP(){
   const q=document.getElementById("q").value.trim().toLowerCase(), s=sel.value, nw=document.getElementById("newonly").checked;
   const Ls=UP.L.filter(x=>upOK(x,{s,nw,q})), byS=new Map();
@@ -897,7 +897,7 @@ function renderUP(){
 function upPopup(x){
   const [kind,water,st,wv,price,beds,baths,sqft,ac,addr,city,dom,dist,path,first,isNew,lat,lon,tier,yr]=x;
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub">${["House",beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" acres":null,yr?"built "+yr:null].filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water"><b>${esc(water)}</b> · ${UPK[kind].toLowerCase()} · ${esc(wv)}${kind==="l"||kind==="r"?wAge(st,kind,water):""}${kind==="l"||kind==="m"?cyChip(st,water):""}<br>${upWhere(x)}</div>
@@ -1017,7 +1017,7 @@ function landCard(x){
   const feats=F.slice().sort((a,b)=>b[1]-a[1]).map(f=>`<li><b>+${f[1]}</b> ${esc(f[2][0].toUpperCase()+f[2].slice(1))}</li>`).join("");
   const qs=["ov","wf","cr","sp","rk","bl","hs","fl","ct"].filter(c=>S[c]).slice(0,2).map(c=>`<p class="lq">“${esc(S[c])}”</p>`).join("");
   return `<article class="lcard${isNew?" is-new":""}"><div class="lph">${ph}<span class="lsc" title="Landscape score: water ${w}, rock and terrain ${k}, design ${g}">${sc}</span></div><div class="lb">
-    <div class="lpr">${price?money(price):""}${isNew?' <span class="newb">New</span>':""}</div>
+    <div class="lpr">${price?money(price):""}${newB(isNew)}</div>
     <div class="lad">${esc(addr)}, ${esc(city)}, ${esc(st||"")}<small>${landFacts(x)}${first?` · first seen ${fmtD(first)}`:""}</small></div>
     ${dxChips(pid,false)}<ul>${feats}</ul>${qs}
     ${tabs.length?`<div class="ltabs">Also on the ${tabs.map(t=>TABN[t]).join(", ")} tab${tabs.length>1?"s":""}</div>`:""}
@@ -1031,7 +1031,7 @@ function renderLand(){
   if(L.length>LIMIT)html+=`<div class="more"><button id="more" type="button">Show ${Math.min(100,L.length-LIMIT)} more of ${L.length.toLocaleString()}</button></div>`;
   document.getElementById("list").innerHTML=L.length?`<p class="count" style="margin:0">${L.length.toLocaleString()} listing${L.length===1?"":"s"}</p>`+html:`<p class="empty">${nw?"No new landscape listings match.":"No landscape listings match those filters."}</p>`}
 function landPopup(x){const [pid,,,,price,,,,,,,addr,city,st,sc,,,,F]=x;
-  return `<div class="pp-price">${price?money(price):""}${x[21]?' <span class="newb">New</span>':""} <span class="tt land">Landscape ${sc}</span></div>
+  return `<div class="pp-price">${price?money(price):""}${newB(x[21])} <span class="tt land">Landscape ${sc}</span></div>
     <div class="pp-sub">${landFacts(x)}</div><div>${esc(addr)}, ${esc(city)}, ${esc(st||"")}</div>
     <div class="pp-water">${F.slice().sort((a,b)=>b[1]-a[1]).slice(0,4).map(f=>esc(f[2][0].toUpperCase()+f[2].slice(1))).join("<br>")}</div>
     <div class="pp-links"><a href="https://www.redfin.com${esc(x[1])}" target="_blank" rel="noopener">View listing on Redfin</a><a class="alt" href="${satUrl(x[2],x[3],18)}" target="_blank" rel="noopener">Satellite</a><a class="alt" href="https://www.google.com/maps/search/?api=1&query=${x[2]},${x[3]}" target="_blank" rel="noopener">Google Maps</a></div>`}
@@ -1146,7 +1146,7 @@ function exCard(it){const [x,fit]=it, p=x[0], d=dxRec(p), m=mineGet(p), sh=EXV.s
   const tabs=(x[16]||"").split(",").filter(Boolean).map(t=>TABW[t]).filter(Boolean);
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${x[11]}, ${x[12]}, ${x[13]}`).replace(/%20/g,"-")+"_rb/";
   return `<article class="lcard excard${x[15]?" is-new":""}${m.h?" mine-h":""}${m.s?" mine-s":""}" data-pid="${p}"><div class="lph">${ph}<span class="exfit" title="Overall fit with your weights">${fit}</span></div><div class="lb">
-    <div class="lpr">${x[4]?money(x[4]):""}${x[15]?' <span class="newb">New</span>':""}</div>
+    <div class="lpr">${x[4]?money(x[4]):""}${newB(x[15])}</div>
     <div class="lad">${esc(x[11])}, ${esc(x[12])}, ${esc(x[13]||"")}<small>${exFacts1(x)}${x[14]?` · first seen ${fmtD(x[14])}`:""}</small></div>
     ${sh&&sh.n?`<p class="exshn"><b>${esc(EXV.sharedBy||"Shared")} note:</b> ${esc(sh.n)}</p>`:""}
     <div class="exbars">${bars}</div><ul class="exwhy">${why}</ul>${dxChips(p,false)}${geoChipsWrap(p)}
@@ -1274,7 +1274,7 @@ function popupHtml(o){
   const size=ty==="h"?[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null]:["Land",ac?ac+" ac":null];
   const ws=o.waters.map(w=>`${w.tier===0?"On":"Near"} <b>${esc(w.n)}</b> <span class="pp-sub">(${w.t==="gl"?"Great Lakes shoreline in "+esc(NAMES[w.st]):`${w.rank?`#${w.rank} `:w.fsb?"clear blue ":/satellite/.test(w.v||"")?`clear by satellite (${esc(w.v.replace(" by satellite",""))}) `:"clear, unmeasured "}${w.t}${w.t==="lake"||w.t==="river"?" in "+esc(NAMES[w.st]):""}`}${w.dist!=null?`, ${w.dist} m from shore`:""}${w.fr?fsiWord(fsiRow(w.fr)):""}${w.t==="lake"||w.t==="river"?wAge(w.st,w.t,w.n):""})</span>${w.t==="lake"&&!/satellite/.test(w.v||"")?cyChip(w.st,w.n):""}`).join("<br>");
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${o.st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub">${size.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${o.st}</div>
     <div class="pp-water">${ws}${t===0&&!flag?'<br><span class="pp-sub">Not marked waterfront by the agent; confirm frontage.</span>':""}</div>
@@ -1285,7 +1285,7 @@ function shPopup(x){
   const hd=SH.heads[x[0]], [hi,t,price,ty,beds,baths,sqft,ac,addr,city,dom,gap,path]=x;
   const size=ty==="h"?[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null]:["Land",ac?ac+" ac":null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${hd[1]}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${x[15]?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(x[15])}</div>
     <div class="pp-sub">${size.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${hd[1]}</div>
     <div class="pp-water">${SHT[t][1]}: <b>${esc(hd[0])}</b> <span class="pp-sub">(magnitude ${hd[3]}${hd[4]!=null?`, ${cfs(hd[4])} cfs`:""}${hd[5]?`, measured ${hd[5]}`:""})</span>${x[19]&&x[19].length?`<br><span class="pp-sub">${x[19].length} permit${x[19].length>1?"s":""} or water right${x[19].length>1?"s":""} near the vent</span>`:""}</div>${fsiPop(fsiHead(hd))}${hd[8]!=null?`<div class="pp-gm">${gmLink(hd[8],hd[9],"Vent:")}<br>${pairLink(hd[8],hd[9],x[16],x[17],hd[0],addr)}</div>`:""}
@@ -1688,6 +1688,60 @@ function renderMap(){
   geoUpdate();
 }
 
+/* ---- New listings: which ones count as new (Dec 8, 2026). The refresh runs daily, so "New" can mean the latest refresh alone,
+   the last 3 days or the last week (the pipeline's own flag, details.py NEW_DAYS). Each table row keeps the pipeline's flag
+   (x.n0) and its first-seen date; the flag the tabs read is rewritten here: 2 = first seen in the latest refresh, 1 = new in the
+   chosen window, 0 = not new. Every tab's "Only new" filter, its "N new" counts and the New badges then follow the choice. */
+/* [table, first-seen index, new-flag index, Redfin path index] */
+const NWT=[["LS",14,15,12],["SH",14,15,12],["TR",13,14,11],["CT",14,15,12],["OG",13,14,12],["RF",14,15,13],["ML",13,14,12],["OC",13,14,12],["UP",14,15,13],["LAND",20,21,1],["EX",14,15,1]];
+function nwTable(n){try{switch(n){case"LS":return typeof LS!=="undefined"?LS:null;case"SH":return typeof SH!=="undefined"?SH:null;case"TR":return typeof TR!=="undefined"?TR:null;
+  case"CT":return typeof CT!=="undefined"?CT:null;case"OG":return typeof OG!=="undefined"?OG:null;case"RF":return typeof RF!=="undefined"?RF:null;case"ML":return typeof ML!=="undefined"?ML:null;
+  case"OC":return typeof OC!=="undefined"?OC:null;case"UP":return typeof UP!=="undefined"?UP:null;case"LAND":return typeof LAND!=="undefined"?LAND:null;case"EX":return typeof EX!=="undefined"?EX:null}}catch(e){}return null}
+/* every row array of a table, the manufactured/flood filter's full copies included */
+function nwArrays(n){const o=nwTable(n), out=[]; if(!o)return out;
+  if(n==="LS"){Object.values(o).forEach(a=>Array.isArray(a)&&out.push(a)); try{if(DXO&&DXO.LS)Object.values(DXO.LS.G).forEach(a=>Array.isArray(a)&&out.push(a))}catch(e){}}
+  else{if(Array.isArray(o.L))out.push(o.L); try{if(DXO&&DXO[n]&&Array.isArray(DXO[n].L))out.push(DXO[n].L)}catch(e){}}
+  return out}
+const NWS={win:"",D:""};
+function nwLatest(){let D=""; try{if(typeof RUN!=="undefined"&&RUN&&RUN.date)D=RUN.date}catch(e){}
+  NWT.forEach(([n,fi])=>nwArrays(n).forEach(a=>a.forEach(x=>{const f=x[fi]; if(typeof f==="string"&&f>D&&/^\d{4}-\d\d-\d\d$/.test(f))D=f})));
+  return D}
+function nwShift(d,k){const t=new Date(d+"T12:00:00Z"); t.setUTCDate(t.getUTCDate()-k); return t.toISOString().slice(0,10)}
+function newApply(){
+  const win=(document.getElementById("newwin")||{}).value||"", D=nwLatest(); NWS.win=win; NWS.D=D;
+  const start=win==="1"?D:win==="3"?nwShift(D,2):"", PF={};
+  NWT.forEach(([n,fi,ni,pi])=>nwArrays(n).forEach(a=>a.forEach(x=>{
+    if(x.n0===undefined)x.n0=x[ni]?1:0;
+    const f=x[fi]; x[ni]=x.n0&&(!start||(f&&f>=start))?(f===D?2:1):0;
+    if(typeof x[pi]==="string"&&f)PF[x[pi]]=f})));
+  /* the Cities tab's water listings (CT.W) carry no date of their own: take it from the same listing on another tab */
+  const ct=nwTable("CT"); if(ct&&Array.isArray(ct.W))ct.W.forEach(w=>{if(w.n0===undefined)w.n0=w[17]?1:0; const f=PF[w[4]]; w[17]=w.n0&&(!start||(f&&f>=start))?(f===D?2:1):0});
+  try{ALLL=null}catch(e){}
+  const nb=document.getElementById("newonly"); if(nb)nb.checked=!!win;
+  nwButtons()}
+function nwDay(D){if(!D)return"Latest refresh"; const t=new Date(), loc=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+  const md=new Date(D+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
+  return D===loc?`Today (${md})`:`Latest refresh (${md})`}
+function nwButtons(){document.querySelectorAll(".newseg button").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.nw===NWS.win)); if(b.dataset.nw==="1")b.textContent=nwDay(NWS.D)})}
+/* the stats line under the tabs: what the "N new" count covers */
+function nwSince(prev){if(NWS.win==="1"){const d=nwDay(NWS.D); return /^Today/.test(d)?"new today":"new in the "+d.replace(/^Latest refresh \((.*)\)$/,"$1")+" refresh"}
+  if(NWS.win==="3")return "new in the last 3 days"; return "new since "+fmtD(prev)}
+/* the New badge: "New today" for the latest refresh, "New" for the rest of the window */
+function newB(v){if(v===2){const D=NWS.D, t=new Date(), loc=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");
+    return ` <span class="newb td" title="First seen in the latest daily refresh${D?" ("+D+")":""}">${D===loc?"New today":"Newest"}</span>`}
+  return v?' <span class="newb" title="First seen by the searches in the last few days">New</span>':""}
+function nwSet(v){const s=document.getElementById("newwin"); if(!s)return; s.value=v; try{localStorage.setItem("secchi-newwin",v)}catch(e){}
+  newApply(); try{if(window.__urlWrite)__urlWrite()}catch(e){} LIMIT=100;
+  if(mode!=="map"&&mode!=="lakes"&&mode!=="rivers"&&mode!=="national")setMode(mode); else render()}   /* setMode redraws the tab's stats line too */
+document.querySelectorAll(".newseg button").forEach(b=>b.addEventListener("click",()=>nwSet(b.dataset.nw)));
+document.getElementById("newwin").addEventListener("input",()=>nwSet(document.getElementById("newwin").value));
+/* the starting choice: the address (newwin=, or the old newonly=1 meaning this week), else the last one used */
+function nwStart(){const s=document.getElementById("newwin"), Q=new URLSearchParams(location.search);
+  if(!Q.has("newwin")){if(Q.get("newonly")==="1")s.value="7"; else{try{const v=localStorage.getItem("secchi-newwin"); if(v!==null&&[...s.options].some(o=>o.value===v))s.value=v}catch(e){}}}
+  newApply()}
+if(window.__install){const i0=window.__install; window.__install=function(){i0(); nwStart();
+  const a0=window.__afterLoad; window.__afterLoad=function(n){try{newApply()}catch(e){console.error(e)} if(a0)a0(n)}}}
+else nwStart();
 /* ---------- water + trails ---------- */
 const WTD=()=>{const e=document.getElementById("wtd"), b=document.getElementById("wtboth");return (e&&+e.value)||(b&&b.checked?1609:0)};
 const wtGet=path=>WT.w[path]||(mode==="map"&&document.getElementById("showct").checked?CTW[path]:null)||null;

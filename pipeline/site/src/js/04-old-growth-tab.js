@@ -12,7 +12,7 @@ function ogItem(x){
   const [fi,price,ty,beds,baths,sqft,ac,addr,city,st,dom,dist,path,first,isNew,lat,lon,yr]=x;
   const facts=[ty==="l"?"Land":"House",beds!=null&&ty!=="l"?beds+" bd":null,baths!=null&&ty!=="l"?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,yr?"built "+yr:null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad"><span class="${ac>=50?"ac50":""}">${ogAc(ac)} acres</span> · ${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small>${wildBadges(x[18],x[19])}</span><span><span class="tier og${dist<=400?" b":""}" title="Straight-line distance from the listing's map point to the forest's edge">${ogMi(dist)}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad"><span class="${ac>=50?"ac50":""}">${ogAc(ac)} acres</span> · ${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small>${wildBadges(x[18],x[19])}</span><span><span class="tier og${dist<=400?" b":""}" title="Straight-line distance from the listing's map point to the forest's edge">${ogMi(dist)}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(lat,lon)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
 function ogRow(fi,L,open){const f=OG.S[fi], [n,st,cty,ac,fut,src,pg,web,lat,lon,kind,bname]=f;
   const tags=(src==="ogfn"?'<span class="tt og">Network forest</span>':'<span class="tt og">Old-growth landscape</span>')+(fut?'<span class="tt fut">Future old growth</span>':"");
   const where=[cty?`${esc(cty)} Co.`:null, ac?`about ${ogAc(ac)} acres`:null, kind==="boundary"?`area: ${esc(bname)} boundary`:"area approximate"].filter(Boolean).join(" · ");
@@ -43,7 +43,7 @@ function ogPopup(x){
   const [fi,price,ty,beds,baths,sqft,ac,addr,city,st,dom,dist,path,first,isNew]=x, f=OG.S[fi];
   const size=[ty==="l"?"Land":"House",beds!=null&&ty!=="l"?beds+" bd":null,sqft?sqft.toLocaleString()+" sq ft":null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub"><b>${ogAc(ac)} acres</b> · ${size.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water">${ogMi(dist)}: <b>${esc(f[0])}</b>${f[4]?' <span class="pp-sub">(future old growth)</span>':""}</div>

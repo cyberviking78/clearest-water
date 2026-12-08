@@ -91,7 +91,7 @@ function landCard(x){
   const feats=F.slice().sort((a,b)=>b[1]-a[1]).map(f=>`<li><b>+${f[1]}</b> ${esc(f[2][0].toUpperCase()+f[2].slice(1))}</li>`).join("");
   const qs=["ov","wf","cr","sp","rk","bl","hs","fl","ct"].filter(c=>S[c]).slice(0,2).map(c=>`<p class="lq">“${esc(S[c])}”</p>`).join("");
   return `<article class="lcard${isNew?" is-new":""}"><div class="lph">${ph}<span class="lsc" title="Landscape score: water ${w}, rock and terrain ${k}, design ${g}">${sc}</span></div><div class="lb">
-    <div class="lpr">${price?money(price):""}${isNew?' <span class="newb">New</span>':""}</div>
+    <div class="lpr">${price?money(price):""}${newB(isNew)}</div>
     <div class="lad">${esc(addr)}, ${esc(city)}, ${esc(st||"")}<small>${landFacts(x)}${first?` · first seen ${fmtD(first)}`:""}</small></div>
     ${dxChips(pid,false)}<ul>${feats}</ul>${qs}
     ${tabs.length?`<div class="ltabs">Also on the ${tabs.map(t=>TABN[t]).join(", ")} tab${tabs.length>1?"s":""}</div>`:""}
@@ -105,7 +105,7 @@ function renderLand(){
   if(L.length>LIMIT)html+=`<div class="more"><button id="more" type="button">Show ${Math.min(100,L.length-LIMIT)} more of ${L.length.toLocaleString()}</button></div>`;
   document.getElementById("list").innerHTML=L.length?`<p class="count" style="margin:0">${L.length.toLocaleString()} listing${L.length===1?"":"s"}</p>`+html:`<p class="empty">${nw?"No new landscape listings match.":"No landscape listings match those filters."}</p>`}
 function landPopup(x){const [pid,,,,price,,,,,,,addr,city,st,sc,,,,F]=x;
-  return `<div class="pp-price">${price?money(price):""}${x[21]?' <span class="newb">New</span>':""} <span class="tt land">Landscape ${sc}</span></div>
+  return `<div class="pp-price">${price?money(price):""}${newB(x[21])} <span class="tt land">Landscape ${sc}</span></div>
     <div class="pp-sub">${landFacts(x)}</div><div>${esc(addr)}, ${esc(city)}, ${esc(st||"")}</div>
     <div class="pp-water">${F.slice().sort((a,b)=>b[1]-a[1]).slice(0,4).map(f=>esc(f[2][0].toUpperCase()+f[2].slice(1))).join("<br>")}</div>
     <div class="pp-links"><a href="https://www.redfin.com${esc(x[1])}" target="_blank" rel="noopener">View listing on Redfin</a><a class="alt" href="${satUrl(x[2],x[3],18)}" target="_blank" rel="noopener">Satellite</a><a class="alt" href="https://www.google.com/maps/search/?api=1&query=${x[2]},${x[3]}" target="_blank" rel="noopener">Google Maps</a></div>`}

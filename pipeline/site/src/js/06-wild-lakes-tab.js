@@ -10,7 +10,7 @@ function mlItem(x){
   const [ki,price,ty,beds,baths,sqft,ac,addr,city,st,dom,dist,path,first,isNew,lat,lon,yr]=x;
   const facts=[ty==="l"?"Land":"House",beds!=null&&ty!=="l"?beds+" bd":null,baths!=null&&ty!=="l"?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" acres":null,yr?"built "+yr:null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small></span><span>${x[18]===0?`<span class="tier on" title="The listing's map point is ${dist} m from the shore; the lot reaches it">On the lake</span>`:`<span class="tier near" title="The listing's map point is ${dist} m from the shore">Near the lake · ${dist} m</span>`} <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a></span></li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</small></span><span>${x[18]===0?`<span class="tier on" title="The listing's map point is ${dist} m from the shore; the lot reaches it">On the lake</span>`:`<span class="tier near" title="The listing's map point is ${dist} m from the shore">Near the lake · ${dist} m</span>`} <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a></span></li>`}
 function renderML(){
   const F=mlFilter(), byS=new Map();
   F.Ls.forEach(x=>{const k=ML.K[x[0]][1];if(!byS.has(k))byS.set(k,new Map());const m=byS.get(k);if(!m.has(x[0]))m.set(x[0],[]);m.get(x[0]).push(x)});
@@ -28,7 +28,7 @@ function renderML(){
 function mlPopup(x){
   const [ki,price,ty,beds,baths,sqft,ac,addr,city,st,dom,dist,path,first,isNew,lat,lon]=x, k=ML.K[ki];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub">${[ty==="l"?"Land":"House",beds!=null&&ty!=="l"?beds+" bd":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" acres":null].filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water">On <b>${esc(mlName(k))}</b> · ${k[3].toLocaleString()} ft · ${k[2]>=10?Math.round(k[2]):k[2]} acres${k[7]?` · ${k[7]} ft clear (measured)`:""}${k[8]?` · blue water from satellite`:k[9]!=null?` · wild shore (${k[9]}%)`:""}</div>

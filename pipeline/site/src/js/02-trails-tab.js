@@ -19,7 +19,7 @@ function trItem(x){
   const facts=[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null,yr?"built "+yr:null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
   const seen=first&&first!==TR.date?` · on our list since ${fmtD(first)}`:"";
-  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${isNew?' <span class="newb">New</span>':""}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}${seen}</small></span><span><span class="tier tr" title="Straight-line distance from the house's map point">${dist} m to ${esc(seg)}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a></span>${WT.t[path]?`<div class="xtra"><span><span class="tt wat">Also on the water</span>${esc(WT.t[path][0])}</span></div>`:""}</li>`}
+  return `<li${isNew?' class="is-new"':""}><span class="pr">${money(price)}${newB(isNew)}</span><span class="ad">${esc(addr)}, ${esc(city)}<small>${facts.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}${seen}</small></span><span><span class="tier tr" title="Straight-line distance from the house's map point">${dist} m to ${esc(seg)}</span> <a href="https://www.redfin.com${esc(path)}" target="_blank" rel="noopener">Redfin</a> <a href="${z}" target="_blank" rel="noopener">Zillow</a></span>${WT.t[path]?`<div class="xtra"><span><span class="tt wat">Also on the water</span>${esc(WT.t[path][0])}</span></div>`:""}</li>`}
 function trailRow(ti,L,open){const t=TR.trails[ti], [n,also,mi,rmi,typ,tg,sh,sts,bb]=t;
   const tags=trTags(t).map(k=>`<span class="tt">${TTN[k]}</span>`).join("");
   const len=`${miTxt(mi)} mi of trail`+(rmi?` · ${miTxt(rmi)} mi end to end (${miTxt(rmi*2)} out and back)`:"");
@@ -48,7 +48,7 @@ function trPopup(x){
   const [ti,price,beds,baths,sqft,ac,addr,city,st,dom,dist,path,seg,first,isNew]=x, t=TR.trails[ti];
   const size=[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub">${size.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${st}</div>
     <div class="pp-water">${dist} m to <b>${esc(seg)}</b> <span class="pp-sub">(${esc(t[0])} network, ${miTxt(t[2])} mi · ${trTags(t).map(k=>TTN[k].toLowerCase()).join(", ")})</span></div>

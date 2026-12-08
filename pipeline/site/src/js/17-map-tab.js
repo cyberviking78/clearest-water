@@ -30,7 +30,7 @@ function popupHtml(o){
   const size=ty==="h"?[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null]:["Land",ac?ac+" ac":null];
   const ws=o.waters.map(w=>`${w.tier===0?"On":"Near"} <b>${esc(w.n)}</b> <span class="pp-sub">(${w.t==="gl"?"Great Lakes shoreline in "+esc(NAMES[w.st]):`${w.rank?`#${w.rank} `:w.fsb?"clear blue ":/satellite/.test(w.v||"")?`clear by satellite (${esc(w.v.replace(" by satellite",""))}) `:"clear, unmeasured "}${w.t}${w.t==="lake"||w.t==="river"?" in "+esc(NAMES[w.st]):""}`}${w.dist!=null?`, ${w.dist} m from shore`:""}${w.fr?fsiWord(fsiRow(w.fr)):""}${w.t==="lake"||w.t==="river"?wAge(w.st,w.t,w.n):""})</span>${w.t==="lake"&&!/satellite/.test(w.v||"")?cyChip(w.st,w.n):""}`).join("<br>");
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${o.st}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${isNew?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(isNew)}</div>
     <div class="pp-sub">${size.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${o.st}</div>
     <div class="pp-water">${ws}${t===0&&!flag?'<br><span class="pp-sub">Not marked waterfront by the agent; confirm frontage.</span>':""}</div>
@@ -41,7 +41,7 @@ function shPopup(x){
   const hd=SH.heads[x[0]], [hi,t,price,ty,beds,baths,sqft,ac,addr,city,dom,gap,path]=x;
   const size=ty==="h"?[beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" ac":null]:["Land",ac?ac+" ac":null];
   const z="https://www.zillow.com/homes/"+encodeURIComponent(`${addr}, ${city}, ${hd[1]}`).replace(/%20/g,"-")+"_rb/";
-  return `<div class="pp-price">${money(price)}${x[15]?' <span class="newb">New</span>':""}</div>
+  return `<div class="pp-price">${money(price)}${newB(x[15])}</div>
     <div class="pp-sub">${size.filter(Boolean).join(" · ")}${dom!=null?` · ${dom} days listed`:""}</div>
     <div>${esc(addr)}, ${esc(city)}, ${hd[1]}</div>
     <div class="pp-water">${SHT[t][1]}: <b>${esc(hd[0])}</b> <span class="pp-sub">(magnitude ${hd[3]}${hd[4]!=null?`, ${cfs(hd[4])} cfs`:""}${hd[5]?`, measured ${hd[5]}`:""})</span>${x[19]&&x[19].length?`<br><span class="pp-sub">${x[19].length} permit${x[19].length>1?"s":""} or water right${x[19].length>1?"s":""} near the vent</span>`:""}</div>${fsiPop(fsiHead(hd))}${hd[8]!=null?`<div class="pp-gm">${gmLink(hd[8],hd[9],"Vent:")}<br>${pairLink(hd[8],hd[9],x[16],x[17],hd[0],addr)}</div>`:""}

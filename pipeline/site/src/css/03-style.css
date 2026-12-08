@@ -122,6 +122,16 @@ ul.lsts a{font-size:12.5px;font-weight:600;color:var(--lake);white-space:nowrap}
 @media (max-width:480px){ul.lsts li{grid-template-columns:1fr auto}ul.lsts .ad{grid-column:1/-1;order:3}}
 .newb{font-family:var(--body);font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--surface);background:var(--lake);border-radius:4px;padding:1px 5px;vertical-align:2px;margin-left:4px}
 ul.lsts li.is-new{border-color:var(--lake)}
+.newb.td{background:#b8420e}
+.newwin select,.newwin input{display:none!important}
+.toggle.newwin{flex-wrap:wrap;gap:6px 10px;color:var(--ink)}
+.newwin .nwl{font-weight:600}
+.newseg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:7px;overflow:hidden;background:var(--surface)}
+.newseg button{font:inherit;font-size:13px;line-height:1.2;padding:6px 11px;border:0;background:transparent;color:var(--ink);cursor:pointer;min-height:32px}
+.newseg button+button{border-left:1px solid var(--rule)}
+.newseg button:hover{background:var(--bg)}
+.newseg button[aria-pressed=true]{background:var(--lake);color:#fff}
+.newseg button[data-nw="1"][aria-pressed=true]{background:#b8420e}
 .cnt.new{background:var(--lake);color:var(--surface)}
 .st-tag{font-family:var(--mono);font-size:11.5px;font-weight:500;color:var(--lake);background:var(--lake-soft);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
 
