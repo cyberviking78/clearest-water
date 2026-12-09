@@ -1,190 +1,404 @@
 {
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "first_run": false,
- "new_today": 186,
- "n": 8,
+ "new_today": 297,
+ "n": 17,
  "items": [
   {
-   "pid": "107641052",
-   "url": "https://www.redfin.com/CT/Sandy-Hook/81-High-Rock-Rd-06482/home/107641052",
-   "price": 620000,
+   "pid": "46351951",
+   "url": "https://www.redfin.com/FL/Longwood/248-Markham-Woods-Rd-32779/home/46351951",
+   "price": 675000,
    "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 2254,
-   "acres": 2.56,
-   "addr": "81 High Rock Rd",
-   "city": "Sandy Hook",
-   "st": "CT",
-   "lat": 41.3763488,
-   "lon": -73.2285017,
-   "why": [
-    "Landscape score 8: year-round stream on the lot, 51 m from the house; rock outcrop soil within about 330 ft: Hollis-Chatfield-Rock outcrop complex (15% rock outcrop); the ground rises and falls 103 ft within 330 ft of the house"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/234/mbphotov3/040/genMid.24219040_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "873851",
-   "url": "https://www.redfin.com/CA/Sunol/2929-Kilkare-Rd-94586/home/873851",
-   "price": 699999,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 1429,
-   "acres": 0.23,
-   "addr": "2929 Kilkare Rd",
-   "city": "Sunol",
-   "st": "CA",
-   "lat": 37.6355191,
-   "lon": -121.9203698,
-   "why": [
-    "Landscape score 8: the ground rises and falls 255 ft within 330 ft of the house; Sinbad Creek, seasonal stream on the lot, 26 m from the house; rock outcrop soil within about 330 ft: Gaviota rocky sandy loam (25% rock outcrop)"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/10/mbphotov3/436/genMid.41135436_0.jpg",
-   "tabs": [
-    "TR",
-    "LAND"
-   ]
-  },
-  {
-   "pid": "207267939",
-   "url": "https://www.redfin.com/TN/Sevierville/438-Hawken-DR-37862/home/207267939",
-   "price": 930000,
-   "type": "house",
-   "beds": 3.0,
+   "beds": 4.0,
    "baths": 3.0,
-   "sqft": 2100,
-   "acres": 1.82,
-   "addr": "438 Hawken Dr",
-   "city": "Sevierville",
-   "st": "TN",
-   "lat": 35.748091,
-   "lon": -83.721279,
+   "sqft": 3166,
+   "acres": 1.29,
+   "addr": "248 Markham Woods Rd",
+   "city": "Longwood",
+   "st": "FL",
+   "lat": 28.696471,
+   "lon": -81.3891999,
    "why": [
-    "Landscape score 8: rock outcrop soil at the house: Unicoi-Ditney-Rock outcrop complex (20% rock outcrop); the ground rises and falls 238 ft within 330 ft of the house; the description names a waterfall"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/177/mbphotov3/830/genMid.1363830_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "124236216",
-   "url": "https://www.redfin.com/AZ/Black-Canyon-City/20900-E-Tara-Springs-Rd-85324/home/124236216",
-   "price": 299999,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.0,
-   "sqft": 1409,
-   "acres": 2.05,
-   "addr": "20900 E Tara Springs Rd",
-   "city": "Black Canyon City",
-   "st": "AZ",
-   "lat": 34.0808424,
-   "lon": -112.1164854,
-   "why": [
-    "On Agua Fria River: 1.75 NTU, #2 clearest river in AZ"
+    "On Grassy Hole Spring: 0.17 NTU, #28 clearest spring in FL",
+    "On Sanlando Springs: 0.5 NTU, #100 clearest spring in FL",
+    "Springhead Pegasus Spring (magnitude 2): vent at the lot's edge"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/86/mbphotov3/176/genMid.7113176_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/219/genMid.FC323219_0.jpg",
+   "tabs": [
+    "LS",
+    "SH",
+    "TR"
+   ]
+  },
+  {
+   "pid": "34846646",
+   "url": "https://www.redfin.com/CO/Estes-Park/640-Macgregor-Ave-80517/unit-14/home/34846646",
+   "price": 300000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 2.5,
+   "sqft": 1154,
+   "acres": 0.18,
+   "addr": "640 Macgregor Ave #14",
+   "city": "Estes Park",
+   "st": "CO",
+   "lat": 40.3841321,
+   "lon": -105.5239283,
+   "why": [
+    "Landscape score 11: Black Canyon Creek, year-round stream beside the house, 5 m from its walls; rock outcrop soil within about 330 ft: Rock outcrop-Cathedral complex (45% rock outcrop); boulders, outcrops or ledges, by the description"
+   ],
+   "landscape": 11,
+   "photo": "https://ssl.cdn-redfin.com/photo/91/mbphotov3/460/genMid.1072460_0.jpg",
+   "tabs": [
+    "LAND"
+   ]
+  },
+  {
+   "pid": "197724231",
+   "url": "https://www.redfin.com/TN/Sevierville/Henry-Town-Rd-37876/home/197724231",
+   "price": 399900,
+   "type": "land",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": 38.6,
+   "addr": "Henry Town Rd",
+   "city": "Sevierville",
+   "st": "TN",
+   "lat": 35.811967,
+   "lon": -83.332121,
+   "why": [
+    "Landscape score 8: rock outcrop soil at the lot's map point: Unicoi-Ditney-Rock outcrop complex (20% rock outcrop); seasonal stream on the lot, 82 m from the lot's map point; the ground rises and falls 107 ft within 330 ft of the lot's map point"
+   ],
+   "landscape": 8,
+   "photo": "https://ssl.cdn-redfin.com/photo/177/mbphotov3/312/genMid.1362312_0.jpg",
+   "tabs": [
+    "OG",
+    "LAND"
+   ]
+  },
+  {
+   "pid": "58407760",
+   "url": "https://www.redfin.com/CA/Bass-Lake/39399-Beaver-93604/home/58407760",
+   "price": 780000,
+   "type": "house",
+   "beds": 4.0,
+   "baths": 2.0,
+   "sqft": 1352,
+   "acres": 0.13,
+   "addr": "39399 Beaver",
+   "city": "Bass Lake",
+   "st": "CA",
+   "lat": 37.3213479,
+   "lon": -119.5600631,
+   "why": [
+    "Landscape score 8: seasonal stream on the lot, 10 m from the house; a waterfall 1.0 mi away; rock outcrop soil within about 330 ft: Holland-Chawanakee familes-Rock outcrop complex (15% rock outcrop)"
+   ],
+   "landscape": 8,
+   "photo": "https://ssl.cdn-redfin.com/photo/123/mbphotov3/919/genMid.658919_0.jpg",
+   "tabs": [
+    "UP",
+    "LAND"
+   ]
+  },
+  {
+   "pid": "115846323",
+   "url": "https://www.redfin.com/CA/Garberville/1001-Mahan-Rd-95542/home/115846323",
+   "price": 149000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 2.0,
+   "sqft": 1400,
+   "acres": 60.0,
+   "addr": "1001 Mahan Rd",
+   "city": "Garberville",
+   "st": "CA",
+   "lat": 40.1202006,
+   "lon": -123.7304084,
+   "why": [
+    "Landscape score 7: the ground rises and falls 182 ft within 330 ft of the house; seasonal stream on the lot, 94 m from the house; a spring on the lot (111 m)"
+   ],
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/331/mbphotov3/826/genMid.273826_0.jpg",
+   "tabs": [
+    "RF",
+    "LAND"
+   ]
+  },
+  {
+   "pid": "207289014",
+   "url": "https://www.redfin.com/OR/Lincoln-City/Usfs-RD-97367/home/207289014",
+   "price": 719000,
+   "type": "land",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": 160.0,
+   "addr": "0 Usfs Rd",
+   "city": "Lincoln City",
+   "st": "OR",
+   "lat": 44.94093,
+   "lon": -123.876639,
+   "why": [
+    "Landscape score 7: South Fork Schooner Creek, year-round stream at the lot's map point (8 m); the ground rises and falls 261 ft within 330 ft of the lot's map point"
+   ],
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/84/mbphotov3/444/genMid.273452444_0.jpg",
+   "tabs": [
+    "RF",
+    "LAND"
+   ]
+  },
+  {
+   "pid": "91335244",
+   "url": "https://www.redfin.com/VT/St-Johnsbury/86-Payette-Dr-05819/home/91335244",
+   "price": 175000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.5,
+   "sqft": 934,
+   "acres": 0.83,
+   "addr": "86 Payette Dr",
+   "city": "St Johnsbury",
+   "st": "VT",
+   "lat": 44.484745,
+   "lon": -72.0110802,
+   "why": [
+    "On Passumpsic River: 0.80 NTU, #9 clearest river in VT"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/154/mbphotov3/410/genMid.5101410_0.jpg",
    "tabs": [
     "LS"
    ]
   },
   {
-   "pid": "58516557",
-   "url": "https://www.redfin.com/WI/Sturgeon-Bay/6052-Lake-Shore-Rd-54235/home/58516557",
-   "price": 599000,
+   "pid": "91247452",
+   "url": "https://www.redfin.com/VT/Northfield/195-King-St-05663/home/91247452",
+   "price": 199000,
    "type": "house",
-   "beds": 2.0,
+   "beds": 1.0,
    "baths": 1.0,
-   "sqft": 1340,
-   "acres": 0.36,
-   "addr": "6052 Lakeshore Rd",
-   "city": "Sturgeon Bay",
-   "st": "WI",
-   "lat": 44.9659152,
-   "lon": -87.1894084,
+   "sqft": 1050,
+   "acres": 0.5,
+   "addr": "195 King St",
+   "city": "Northfield",
+   "st": "VT",
+   "lat": 44.1511001,
+   "lon": -72.6530134,
+   "why": [
+    "On Dog River: 0.60 NTU, #6 clearest river in VT"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/154/mbphotov3/088/genMid.5109088_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "114320749",
+   "url": "https://www.redfin.com/FL/Gainesville/NW-31st-Ave-32605/home/114320749",
+   "price": 434329,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1270,
+   "acres": 0.28,
+   "addr": "NW 31st Ave",
+   "city": "Gainesville",
+   "st": "FL",
+   "lat": 29.681518,
+   "lon": -82.341643,
+   "why": [
+    "On Glen Springs: 0.27 NTU, #50 clearest spring in FL"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/595/mbphotov3/A8F/genMid.8D0242DCFA8F_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "47218587",
+   "url": "https://www.redfin.com/FL/Brandon/3914-Alafia-Blvd-33511/home/47218587",
+   "price": 649000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 2231,
+   "acres": 0.74,
+   "addr": "3914 Alafia Blvd",
+   "city": "Brandon",
+   "st": "FL",
+   "lat": 27.8835559,
+   "lon": -82.2992467,
+   "why": [
+    "On Buckhorn Spring: 0.15 NTU, #13 clearest spring in FL"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/482/genMid.TB8570482_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "207281363",
+   "url": "https://www.redfin.com/MI/Manistique/484-S-Stoney-DR-49854/home/207281363",
+   "price": 719900,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1945,
+   "acres": 2.52,
+   "addr": "484 S Stoney Dr",
+   "city": "Manistique",
+   "st": "MI",
+   "lat": 45.935973,
+   "lon": -86.282685,
    "why": [
     "On Lake Michigan shoreline: about 49 ft open lake"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/615/mbphotov3/076/genMid.148076_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/453/mbphotov3/129/genMid.50229129_0.jpg",
    "tabs": [
     "LS"
    ]
   },
   {
-   "pid": "82253685",
-   "url": "https://www.redfin.com/IN/Indianapolis/3560-Clearwater-Cir-46240/home/82253685",
-   "price": 675000,
+   "pid": "47310534",
+   "url": "https://www.redfin.com/FL/Tampa/3006-River-Grove-Dr-33610/home/47310534",
+   "price": 749900,
    "type": "house",
-   "beds": 3.0,
+   "beds": 4.0,
    "baths": 3.0,
-   "sqft": 3247,
-   "acres": 0.05,
-   "addr": "3560 Clearwater Cir",
-   "city": "Indianapolis",
-   "st": "IN",
-   "lat": 39.9037947,
-   "lon": -86.1060178,
+   "sqft": 3824,
+   "acres": 0.27,
+   "addr": "3006 River Grove Dr",
+   "city": "Tampa",
+   "st": "FL",
+   "lat": 28.0118964,
+   "lon": -82.4234889,
    "why": [
-    "On Clearwater Lake: 21.3 ft, #1 clearest lake in IN"
+    "On Purity Spring: 0.15 NTU, #11 clearest spring in FL"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/147/mbphotov3/886/genMid.22138886_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/549/genMid.TB8552549_0.jpg",
    "tabs": [
     "LS"
    ]
   },
   {
-   "pid": "89208691",
-   "url": "https://www.redfin.com/WI/Luxemburg/N9599-Bay-Shore-Ln-54217/home/89208691",
-   "price": 1175000,
+   "pid": "53044374",
+   "url": "https://www.redfin.com/OR/Gleneden-Beach/375-Lorraine-St-97388/home/53044374",
+   "price": 750000,
    "type": "house",
-   "beds": 3.0,
-   "baths": 3.5,
-   "sqft": 2478,
-   "acres": 0.21,
-   "addr": "N9599 Bay Shore Ln",
-   "city": "Luxemburg",
-   "st": "WI",
-   "lat": 44.6730421,
-   "lon": -87.7410214,
+   "beds": 1.0,
+   "baths": 1.0,
+   "sqft": 640,
+   "acres": 0.13,
+   "addr": "375 Lorraine St",
+   "city": "Gleneden Beach",
+   "st": "OR",
+   "lat": 44.875058,
+   "lon": -124.039106,
+   "why": [
+    "Oceanfront house on the clear open ocean"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/84/mbphotov3/302/genMid.297223302_0.jpg",
+   "tabs": [
+    "OC"
+   ]
+  },
+  {
+   "pid": "137745125",
+   "url": "https://www.redfin.com/IN/Portage/40-Shore-Dr-46368/home/137745125",
+   "price": 795000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 2.0,
+   "sqft": 1808,
+   "acres": 0.17,
+   "addr": "40 Shore Dr",
+   "city": "Portage",
+   "st": "IN",
+   "lat": 41.6292769,
+   "lon": -87.1876942,
    "why": [
     "Upscale: on Lake Michigan shoreline (about 49 ft visibility (open lake))"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/130/mbphotov3/489/genMid.50336489_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/276/mbphotov3/211/genMid.849211_0.jpg",
    "tabs": [
     "UP"
    ]
   },
   {
-   "pid": "85758305",
-   "url": "https://www.redfin.com/ME/Belgrade/28-Abena-Shores-Rd-04917/home/85758305",
+   "pid": "88103645",
+   "url": "https://www.redfin.com/NH/Sanbornville/60-N-Roberts-Cove-Rd-03872/home/88103645",
+   "price": 829900,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1296,
+   "acres": 0.33,
+   "addr": "60 N Roberts Cove Rd",
+   "city": "Sanbornville",
+   "st": "NH",
+   "lat": 43.5430606,
+   "lon": -70.9988628,
+   "why": [
+    "Upscale: on Lovell Lake (473 acres, 528 ft up)"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/154/mbphotov3/902/genMid.5108902_0.jpg",
+   "tabs": [
+    "UP"
+   ]
+  },
+  {
+   "pid": "137999752",
+   "url": "https://www.redfin.com/NY/Hammondsport/11263-W-Lake-Rd-14840/home/137999752",
+   "price": 849999,
+   "type": "house",
+   "beds": 4.0,
+   "baths": 3.0,
+   "sqft": 2304,
+   "acres": 0.95,
+   "addr": "11263 W Lake Rd",
+   "city": "Hammondsport",
+   "st": "NY",
+   "lat": 42.4623236,
+   "lon": -77.180233,
+   "why": [
+    "Upscale: on Keuka Lake (22.5 ft visibility)"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/190/mbphotov3/028/genMid.R1730028_0.jpg",
+   "tabs": [
+    "UP"
+   ]
+  },
+  {
+   "pid": "47152871",
+   "url": "https://www.redfin.com/FL/Temple-Terrace/12011-Brightwater-Blvd-33617/home/47152871",
    "price": 1200000,
    "type": "house",
    "beds": 3.0,
-   "baths": 1.5,
-   "sqft": 1738,
-   "acres": 1.9,
-   "addr": "28 Abena Shores Dr",
-   "city": "Belgrade",
-   "st": "ME",
-   "lat": 44.5205368,
-   "lon": -69.8702033,
+   "baths": 2.5,
+   "sqft": 3000,
+   "acres": 0.69,
+   "addr": "12011 Brightwater Blvd",
+   "city": "Temple Terrace",
+   "st": "FL",
+   "lat": 28.0618842,
+   "lon": -82.381888,
    "why": [
-    "Upscale: on Great Pond (8,489 acres, 233 ft up)"
+    "Upscale: on Hillsborough River (1.3 NTU turbidity)"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/464/genMid.1689464_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/304/genMid.TB8569304_0.jpg",
    "tabs": [
     "UP"
    ]
