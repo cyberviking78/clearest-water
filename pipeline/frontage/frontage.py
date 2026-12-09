@@ -4,7 +4,8 @@ For every listing on the Property, Springs and Upscale tabs that is on or near t
 shore, look up the lot (the parcel polygon at the listing's map point) in the state's public parcel map and measure the gap
 between the lot and the water's mapped outline (the same shorelines the on-the-water test uses):
 
-  3  frontage confirmed   the lot reaches the water (gap 15 m or less)
+  3  frontage confirmed   the lot reaches the water (gap 25 m or less: parcel maps, shorelines and reedy margins don't line up
+                          exactly); 25-40 m counts as likely
   1  no frontage          the lot stops short of the water (the gap is kept, e.g. a road, a neighbour's lot or a common
                           strip between it and the shore)
   2  likely frontage      no parcel map here, but the agent marks it waterfront, the house is close to the shore and the
@@ -24,7 +25,8 @@ from shapely.ops import transform, unary_union
 from shapely.validation import make_valid
 HERE = os.path.dirname(os.path.abspath(__file__)); PL = os.path.dirname(HERE); REPO = os.path.dirname(PL)
 TODAY = time.strftime("%Y-%m-%d", time.gmtime()); t0 = time.time()
-TOUCH = 15.0            # metres: a lot this close to the mapped shore reaches the water (maps and shorelines don't line up exactly)
+TOUCH = 25.0            # metres: a lot this close to the mapped shore reaches the water (parcel maps, shorelines and reedy margins don't line up exactly)
+NEAR = 40.0             # 25-40 m: likely frontage; beyond, the lot stops short
 RECHECK = 60            # days before a listing is looked up again
 MAXAC = 5000            # ignore parcels larger than this (whole townships, public forest blocks)
 
@@ -220,14 +222,15 @@ def measure(g, wkey, lat, lon):
     kx, ky = 111320 * math.cos(math.radians(lat)), 110540
     proj = lambda x, y, z=None: ((x - lon) * kx, (y - lat) * ky)
     gp = transform(proj, g); wp = transform(proj, w); gc = gp.distance(wp)
-    out = dict(gc=round(gc, 1), v=2)
+    out = dict(gc=round(gc, 1), v=2, hr=None)
     if gc > 400: out["gap"] = round(gc, 1); return out
     polys, lines, ok = hires(g, lat, wkind(wkey))
     out["hrok"] = ok
+    if not ok: out["v"] = 1          # the high-resolution service didn't answer: measured again next run
     cand = []
     for pg in polys:
         pp = transform(proj, pg)
-        if pp.distance(wp) <= 250: cand.append(gp.distance(pp))
+        if pp.area >= 4000 and pp.distance(wp) <= 250: cand.append(gp.distance(pp))     # an acre or more: not a pool or a garden pond
     for ln in lines:
         lp = transform(proj, ln)
         if lp.distance(wp) <= 150: cand.append(max(0.0, gp.distance(lp) - 10))
@@ -336,7 +339,7 @@ for pid, c in cands.items():
     if e and "gap" in e:
         if e.get("addr") is False: code = 0
         elif e.get("v") != 2 and e["gap"] > TOUCH: code = 0      # not yet measured against the high-resolution shore: no verdict
-        else: code = 3 if e["gap"] <= TOUCH else 1
+        else: code = 3 if e["gap"] <= TOUCH else 2 if e["gap"] <= NEAR else 1
         W[pid] = [code, round(e["gap"]), e.get("acres"), st]
         if e.get("poly"): LOTS[pid] = e["poly"]
     else:
