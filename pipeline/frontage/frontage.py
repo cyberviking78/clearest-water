@@ -298,7 +298,7 @@ lim = int(os.environ.get("FR_LIMIT", "0") or 0)
 if lim: todo = todo[:lim]
 print(f"frontage: {len(cands):,} water listings, {sum(1 for c in cands.values() if c[4] in SRC):,} in states with parcel maps; looking up {len(todo):,}", flush=True)
 done = [0]
-BUDGET = float(os.environ.get("FR_BUDGET", "1500"))
+BUDGET = float(os.environ.get("FR_BUDGET", "900"))    # seconds a day; what is left waits for the next run
 def over(): return time.time() - t0 > BUDGET
 def work(c):
     if over(): return
