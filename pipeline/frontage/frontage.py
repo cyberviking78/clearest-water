@@ -175,25 +175,63 @@ def water0(wkey):
     return None
 
 NHD = "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer"
-def hires(g, w, lat):
-    """the high-resolution NHD outline (waterbodies, layer 12; river areas, layer 9) of the same water near the lot: the shorelines
-    the on-the-water test uses are medium resolution and can sit tens of metres off the real bank"""
-    x0, y0, x1, y1 = g.bounds; d = 150 / 111000; dx = d / math.cos(math.radians(lat))
-    if HOSTFAIL.get("nhd", 0) >= 6: return None
-    near = w.buffer(0.0015)
-    out = []
-    for lyr in (12, 9):
+def hires(g, lat):
+    """the high-resolution NHD water near the lot: waterbodies (layer 12) and river areas (layer 9) as polygons, and streams and
+    rivers (layer 6) as lines. The shorelines the on-the-water test uses are medium resolution and can sit tens of metres off the
+    real bank. Geometry comes back generalized to about a metre, so a big lake's outline doesn't overwhelm the query."""
+    x0, y0, x1, y1 = g.bounds; d = 200 / 111000; dx = d / math.cos(math.radians(lat))
+    polys, lines, ok = [], [], 0
+    for lyr in (12, 9, 6):
         q = dict(f="json", geometry=f"{x0 - dx},{y0 - d},{x1 + dx},{y1 + d}", geometryType="esriGeometryEnvelope", inSR=4326, outSR=4326,
-                 spatialRel="esriSpatialRelIntersects", outFields="ftype", returnGeometry="true", geometryPrecision=6)
+                 spatialRel="esriSpatialRelIntersects", outFields="fcode", returnGeometry="true", geometryPrecision=6, maxAllowableOffset=0.00001)
+        if lyr == 6: q["where"] = "fcode IN (46000,46003,46006,46007,33600,33601,33603)"
         try:
-            r = get(f"{NHD}/{lyr}/query?" + urllib.parse.urlencode(q), tries=2)
+            r = post(f"{NHD}/{lyr}/query", q)
         except Exception:
-            with LOCK: HOSTFAIL["nhd"] = HOSTFAIL.get("nhd", 0) + 1
             continue
+        if "error" in r: continue
+        ok += 1
         for f in r.get("features", []):
-            pg = rings_poly(f.get("geometry") or {})
-            if pg is not None and pg.intersects(near): out.append(pg)
-    return unary_union(out) if out else None
+            gm = f.get("geometry") or {}
+            if "rings" in gm:
+                pg = rings_poly(gm)
+                if pg is not None: polys.append(pg)
+            elif "paths" in gm:
+                from shapely.geometry import LineString
+                lines += [LineString(pth) for pth in gm["paths"] if len(pth) > 1]
+    return polys, lines, ok
+def post(url, q):
+    err = None
+    for a in range(2):
+        try:
+            req = urllib.request.Request(url, urllib.parse.urlencode(q).encode(), {"User-Agent": "clearest-water/1.0", "Content-Type": "application/x-www-form-urlencoded"})
+            return json.load(urllib.request.urlopen(req, timeout=40))
+        except Exception as e:
+            err = e; time.sleep(3)
+    raise err
+def measure(g, wkey, lat, lon):
+    """gap in metres between the lot and its water: against the high-resolution NHD water of the same lake or river when the
+    service answers (polygons within 250 m of the medium-resolution shore count as the same water; a river line counts as a
+    bank 10 m out from it), else against the medium-resolution shore"""
+    w = water_near(wkey, lon, lat)
+    if w is None: return None
+    kx, ky = 111320 * math.cos(math.radians(lat)), 110540
+    proj = lambda x, y, z=None: ((x - lon) * kx, (y - lat) * ky)
+    gp = transform(proj, g); wp = transform(proj, w); gc = gp.distance(wp)
+    out = dict(gc=round(gc, 1), v=2)
+    if gc > 400: out["gap"] = round(gc, 1); return out
+    polys, lines, ok = hires(g, lat)
+    out["hrok"] = ok
+    cand = []
+    for pg in polys:
+        pp = transform(proj, pg)
+        if pp.distance(wp) <= 250: cand.append(gp.distance(pp))
+    for ln in lines:
+        lp = transform(proj, ln)
+        if lp.distance(wp) <= 150: cand.append(max(0.0, gp.distance(lp) - 10))
+    if cand: out["hr"] = round(min(cand), 1); out["gap"] = out["hr"]
+    else: out["gap"] = round(gc, 1)
+    return out
 
 def addr_ok(addr, attrs):
     """True: an address in the parcel's attributes matches the listing's; False: it has addresses and none match; None: no address"""
@@ -232,12 +270,8 @@ def check(c):
     cand.sort(key=lambda x: (x[0], x[1]))
     dpt, ac, g, a = cand[0]
     if dpt > 25: return dict(none=1)
-    w = water_near(wkey, lon, lat)
-    if w is None: return dict(nowater=1)
-    gp = transform(proj, g); gap = gp.distance(transform(proj, w)); hr = None
-    if gap > TOUCH and gap <= 150:          # close but not touching: measure against the high-resolution outline too
-        hw = hires(g, w, lat)
-        if hw is not None: hr = round(gp.distance(transform(proj, hw)), 1); gap = min(gap, hr)
+    m = measure(g, wkey, lat, lon)
+    if m is None: return dict(nowater=1)
     adr = None
     try:
         adr = addr_ok(path.split("/")[3].replace("-", " "), a)
@@ -245,7 +279,7 @@ def check(c):
         pass
     gs = g.simplify(0.00001)
     poly = [[[round(x, 6), round(y, 6)] for x, y in ring.exterior.coords] for ring in (gs.geoms if hasattr(gs, "geoms") else [gs]) if hasattr(ring, "exterior")]
-    return dict(gap=round(gap, 1), hr=hr, acres=ac, addr=adr, near=near or dpt > 0, poly=poly)
+    m.update(acres=ac, addr=adr, near=near or dpt > 0, poly=poly); return m
 
 # ---- cache
 CF = os.path.join(HERE, "fr.json")
@@ -266,6 +300,20 @@ def work(c):
         if r is not None: r["d"] = TODAY; C[c[0]] = r
         if done[0] % 200 == 0: print(f"  {done[0]:,}/{len(todo):,} {round(time.time() - t0)} s", flush=True)
 with ThreadPoolExecutor(int(os.environ.get("FR_THREADS", "10"))) as ex: list(ex.map(work, todo))
+def remeasure(pid):
+    e = C[pid]; c = cands[pid]
+    try:
+        g = unary_union([Polygon(r) for r in e["poly"] if len(r) >= 4])
+        m = measure(g, c[5], c[2], c[3])
+    except Exception:
+        return
+    if m:
+        with LOCK: e.update(m)
+redo = [p for p in cands if p in C and C[p].get("poly") and C[p].get("v") != 2]
+if lim: redo = redo[:lim]
+if redo:
+    print(f"  measuring {len(redo):,} earlier lots against the high-resolution shore", flush=True)
+    with ThreadPoolExecutor(int(os.environ.get("FR_THREADS", "10"))) as ex: list(ex.map(remeasure, redo))
 json.dump(C, open(CF, "w"), separators=(",", ":"))
 
 # ---- description evidence (details.json tags: "fw" frontage named, "ac" shared or deeded access only)
