@@ -1,16 +1,21 @@
-name: Service probe
+name: Frontage test
 on:
   push:
     branches: [ci-probe]
 permissions:
   contents: read
 jobs:
-  probe:
+  frontage:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
-      - run: curl -sSfL -o listings.json https://raw.githubusercontent.com/cyberviking78/clearest-water/main/pipeline/listings.json
-      - run: python3 probe/probe.py listings.json
+        with: {ref: frontage}
+      - run: pip install -q shapely
+      - run: python3 pipeline/frontage/frontage.py
+        env: {FR_THREADS: "12"}
       - uses: actions/upload-artifact@v7
-        with: {name: probe, path: "probe_out.json", retention-days: 3}
+        with: {name: frontage, path: "pipeline/frontage/*.json", retention-days: 5}
+      - run: python3 -c "import json; d=json.load(open('details.json')); json.dump(dict(W=d['W'], Wsrc=d['Wsrc']), open('w.json','w'))"
+      - uses: actions/upload-artifact@v7
+        with: {name: w, path: "w.json", retention-days: 5}
