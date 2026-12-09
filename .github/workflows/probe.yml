@@ -13,14 +13,22 @@ jobs:
         with: {ref: frontage}
       - run: pip install -q shapely
       - run: pip install -q numpy
+      - uses: actions/checkout@v5
+        with: {ref: ci-probe, path: probe-src, sparse-checkout: probe}
       - run: python3 pipeline/frontage/frontage.py
         env: {FR_THREADS: "12"}
         timeout-minutes: 40
       - run: python3 pipeline/frontage/bywater.py
-        timeout-minutes: 30
+        timeout-minutes: 25
+        continue-on-error: true
       - if: always()
         uses: actions/upload-artifact@v7
         with: {name: frontage, path: "pipeline/frontage/*.json", retention-days: 5}
+      - run: cd pipeline && python3 ../probe-src/probe/diag.py > ../diag.txt 2>&1 || true
+        if: always()
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: diag, path: "diag.txt", retention-days: 5}
       - run: python3 -c "import json; d=json.load(open('details.json')); json.dump(dict(W=d['W'], Wsrc=d['Wsrc'], B=d.get('B')), open('w.json','w'))"
       - uses: actions/upload-artifact@v7
         with: {name: w, path: "w.json", retention-days: 5}
