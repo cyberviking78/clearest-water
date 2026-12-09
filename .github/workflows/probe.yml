@@ -16,8 +16,8 @@ jobs:
       - uses: actions/checkout@v5
         with: {ref: ci-probe, path: probe-src, sparse-checkout: probe}
       - run: python3 pipeline/frontage/frontage.py
-        env: {FR_THREADS: "12"}
-        timeout-minutes: 40
+        env: {FR_THREADS: "12", FR_BUDGET: "1800"}
+        timeout-minutes: 45
       - run: python3 pipeline/frontage/bywater.py
         timeout-minutes: 25
         continue-on-error: true
