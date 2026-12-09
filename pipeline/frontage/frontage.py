@@ -318,7 +318,7 @@ def remeasure(pid):
         return
     if m:
         with LOCK: e.update(m)
-redo = [p for p in cands if p in C and C[p].get("poly") and C[p].get("v") != 2]
+redo = [p for p in cands if p in C and C[p].get("poly") and (C[p].get("v") != 2 or (C[p].get("hrok") == 0 and C[p].get("gc", 0) <= 400))]
 if lim: redo = redo[:lim]
 if redo:
     print(f"  measuring {len(redo):,} earlier lots against the high-resolution shore", flush=True)
