@@ -50,12 +50,12 @@ document.addEventListener("keydown",e=>{if(document.getElementById("dxbox").hidd
   bx.addEventListener("touchend",e=>{if(x0==null)return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40)dxStep(dx<0?1:-1)},{passive:true})}
 /* manufactured homes: drop them from every tab's list (and the map) while the box is ticked */
 const DXA=()=>({SH,TR,CT,OG,RF,ML,OC,UP});
-function mfApply(){if(!DX)return; const on=document.getElementById("hidemf").checked, off=!!(document.getElementById("hideflood")||{}).checked, A=DXA(); DXO=DXO||{};
+function mfApply(){if(!DX)return; const on=document.getElementById("hidemf").checked, off=!!(document.getElementById("hideflood")||{}).checked, wa=!!(document.getElementById("wacc")||{}).value, A=DXA(); DXO=DXO||{};
   /* each table's full list is kept the first time it's filtered, and again if the table is replaced (the web copy loads tables later) */
-  const keep=pi=>x=>{const p=pidOf(x[pi]), d=dxRec(p), g=DX.G&&DX.G[p]; return !(on&&d&&d[5]===1)&&!(off&&g&&g[0]>=4)};
+  const keep=(pi,n)=>x=>{const p=pidOf(x[pi]), d=dxRec(p), g=DX.G&&DX.G[p]; return !(on&&d&&d[5]===1)&&!(off&&g&&g[0]>=4)&&wfKeep(n,p)};
   let r=DXO.LS; if(!r||r.obj!==LS){r=DXO.LS={obj:LS,G:{},F:{}}}
-  Object.keys(LS).forEach(k=>{if(LS[k]!==r.F[k])r.G[k]=LS[k]; r.F[k]=LS[k]=(on||off)?r.G[k].filter(keep(12)):r.G[k]});
-  Object.keys(A).forEach(n=>{const o=A[n]; if(!o||!Array.isArray(o.L))return; let q=DXO[n]; if(!q||q.obj!==o||o.L!==q.F){q=DXO[n]={obj:o,L:o.L}} q.F=o.L=(on||off)?q.L.filter(keep(DXT[n])):q.L});
+  Object.keys(LS).forEach(k=>{if(LS[k]!==r.F[k])r.G[k]=LS[k]; r.F[k]=LS[k]=(on||off||wa)?r.G[k].filter(keep(12,"LS")):r.G[k]});
+  Object.keys(A).forEach(n=>{const o=A[n]; if(!o||!Array.isArray(o.L))return; let q=DXO[n]; if(!q||q.obj!==o||o.L!==q.F){q=DXO[n]={obj:o,L:o.L}} q.F=o.L=(on||off||wa)?q.L.filter(keep(DXT[n],n)):q.L});
   ALLL=null}
 document.getElementById("hidemf").addEventListener("input",()=>{try{localStorage.setItem("secchi-hidemf",document.getElementById("hidemf").checked?"1":"")}catch(e){} mfApply(); LIMIT=100; render()});
 try{document.getElementById("hidemf").checked=!!localStorage.getItem("secchi-hidemf")}catch(e){}
@@ -63,7 +63,7 @@ document.addEventListener("toggle",e=>{if(DX&&e.target.open&&e.target.tagName===
 let dxPend=false;
 new MutationObserver(()=>{if(DX&&!dxPend){dxPend=true;requestAnimationFrame(()=>{dxPend=false;dxDecorate(document.getElementById("list"))})}}).observe(document.getElementById("list"),{childList:true,subtree:true});
 function dxLoad(){if(typeof fetch!=="function")return;
-  fetch("details.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DX=d; if(document.getElementById("hidemf").checked||document.getElementById("hideflood").checked){mfApply(); render()}
+  fetch("details.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DX=d; if(document.getElementById("hidemf").checked||document.getElementById("hideflood").checked||(document.getElementById("wacc")||{}).value){mfApply(); render()}
     else{dxDecorate(document.getElementById("list")); if(mode==="land"||mode==="explore")render()}}).catch(()=>{})}
 setTimeout(dxLoad,300);
 /* Landscape tab */

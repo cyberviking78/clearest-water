@@ -1,0 +1,156 @@
+"""Springs by water: from a water listing's shore, how far is it by water to the clear springs nearby, and is it upstream or down?
+
+For every listing on the Property, Springs, Upscale or Wild Lakes tabs whose lot reaches the water or likely does (frontage.py,
+details.json "W" codes 3 and 2), and every listing on a spring's own shore, within 15 km in a straight line of one of the
+site's clear springs (props.json, the Florida springs and the other clear-blue springs): take the USGS high-resolution NHD
+flowlines around them (hydro.nationalmap.gov, nhd MapServer layer 6: streams, rivers, spring runs and the artificial paths that
+run through lakes), join them into a network, and find the shortest way along the water from the listing to each spring.
+The flowlines are drawn in the direction the water flows, so the route says how much of it is against the current.
+
+Kept when the route is 25 km or less and the listing is within 800 m of a mapped flowline (a lake's path runs through its
+middle). Writes details.json "B" {property id: [[spring name, metres by water, metres against the current, straight-line
+metres], ...]} (nearest first, up to three) and frontage/routes.json {property id: {spring name: [[lon, lat], ...]}} for the
+map. Results are cached in frontage/bywater.json and only new listings are routed each day.
+NHD answers only from GitHub's runners. Usage: python3 frontage/bywater.py [page.html]   (the page argument is ignored)"""
+import heapq, json, math, os, re, sys, time, threading, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+HERE = os.path.dirname(os.path.abspath(__file__)); PL = os.path.dirname(HERE); REPO = os.path.dirname(PL)
+TODAY = time.strftime("%Y-%m-%d", time.gmtime()); t0 = time.time()
+NHD = "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer"
+NEAR = 15000; MAXR = 25000; SNAP = 800; RECHECK = 120
+SKIP = {56600, 56700, 42800, 42801, 42802, 42803, 42804, 42805, 42806, 42807, 42808, 42809, 42810, 42811, 42812, 42813, 42814, 42815, 42816}   # coastline, shoreline, pipelines
+
+def get(url, data):
+    err = None
+    for a in range(3):
+        try:
+            req = urllib.request.Request(url, data, {"User-Agent": "clearest-water/1.0", "Content-Type": "application/x-www-form-urlencoded"})
+            return json.load(urllib.request.urlopen(req, timeout=120))
+        except Exception as e:
+            err = e; time.sleep(4 * (a + 1))
+    raise err
+def flowlines(box):
+    feats, off = [], 0
+    while True:
+        d = get(f"{NHD}/6/query", urllib.parse.urlencode({"where": "1=1", "geometry": ",".join(f"{v:.6f}" for v in box), "geometryType": "esriGeometryEnvelope",
+                "inSR": 4326, "spatialRel": "esriSpatialRelIntersects", "outFields": "gnis_name,fcode", "returnGeometry": "true", "outSR": 4326,
+                "geometryPrecision": 6, "resultOffset": off, "resultRecordCount": 2000, "f": "json"}).encode())
+        if "error" in d: raise RuntimeError(str(d["error"])[:200])
+        feats += d.get("features", []); off += 2000
+        if not d.get("exceededTransferLimit") or off > 60000: return feats
+def tiles(box, step=0.08):
+    """a big box in pieces, so no one query gets too large"""
+    w, s, e, n = box; out = []; y = s
+    while y < n:
+        x = w
+        while x < e: out.append((x, y, min(e, x + step), min(n, y + step))); x += step
+        y += step
+    return out
+
+# ---- the springs and the listings
+P = json.load(open(os.path.join(PL, "props.json")))
+SPR = []
+for g, es in P.items():
+    for i, e in enumerate(es):
+        if e.get("t") == "spring" and e.get("lat") is not None: SPR.append((e["n"], e["lat"], e["lon"], g, i))
+def pidOf(p): m = re.search(r"/home/(\d+)", p or ""); return m.group(1) if m else None
+DJ = os.path.join(REPO, "details.json"); DX = json.load(open(DJ))
+W = DX.get("W") or {}
+L = {}
+LS = json.load(open(os.path.join(PL, "listings.json")))
+for g, rows in LS.items():
+    for r in rows:
+        p = pidOf(r[12])
+        if p and r[16] is not None and (W.get(p, [0])[0] in (2, 3) or (g in ("FS", "SP") and r[1] == 0)): L[p] = (r[16], r[17])
+for f, li, la, lo, ok in (("up/up.json", 13, 16, 17, lambda r: r[18] in (0, 2)), ("wild/ml.json", 12, 15, 16, lambda r: r[18] == 0)):
+    try:
+        for r in json.load(open(os.path.join(PL, f)))["L"]:
+            p = pidOf(r[li])
+            if p and ok(r) and W.get(p, [0])[0] in (2, 3): L[p] = (r[la], r[lo])
+    except Exception as e:
+        print(f, "not read:", e)
+def dist(a, b, c, d):
+    k = 111320 * math.cos(math.radians((a + c) / 2)); return math.hypot((b - d) * k, (a - c) * 110540)
+
+CF = os.path.join(HERE, "bywater.json"); C = json.load(open(CF)) if os.path.exists(CF) else {}
+def fresh(p):
+    e = C.get(p); return e and "r" in e and (time.mktime(time.strptime(TODAY, "%Y-%m-%d")) - time.mktime(time.strptime(e["d"], "%Y-%m-%d"))) / 86400 <= RECHECK
+todo = {p: v for p, v in L.items() if not fresh(p) and any(dist(v[0], v[1], s[1], s[2]) <= NEAR for s in SPR)}
+lim = int(os.environ.get("BW_LIMIT", "0") or 0)
+if lim: todo = dict(list(todo.items())[:lim])
+# group the listings with the springs near them; one network per group (springs within 15 km of each other share)
+groups = []
+for p, (la, lo) in todo.items():
+    near = [k for k, s in enumerate(SPR) if dist(la, lo, s[1], s[2]) <= NEAR]
+    for gr in groups:
+        if set(near) & gr["s"]: gr["s"] |= set(near); gr["p"].append(p); break
+    else: groups.append({"s": set(near), "p": [p]})
+print(f"bywater: {len(L):,} listings with frontage or on a spring; {len(todo):,} to route near {sum(len(g['s']) for g in groups)} springs in {len(groups)} areas", flush=True)
+
+def route(gr):
+    pts = [L[p] for p in gr["p"]] + [(SPR[k][1], SPR[k][2]) for k in gr["s"]]
+    pad = 0.03
+    box = (min(x[1] for x in pts) - pad, min(x[0] for x in pts) - pad, max(x[1] for x in pts) + pad, max(x[0] for x in pts) + pad)
+    feats = []
+    for t in tiles(box): feats += flowlines(t)
+    lat0 = (box[1] + box[3]) / 2; kx = 111320 * math.cos(math.radians(lat0)); ky = 110540
+    key = lambda x, y: (round(x, 6), round(y, 6))
+    adj = {}; seen = set()
+    for f in feats:
+        if (f["attributes"].get("fcode") or 0) in SKIP: continue
+        for path in (f.get("geometry") or {}).get("paths", []):
+            for (x0, y0), (x1, y1) in zip(path, path[1:]):
+                a, b = key(x0, y0), key(x1, y1)
+                if a == b or (a, b) in seen: continue
+                seen.add((a, b)); m = math.hypot((x1 - x0) * kx, (y1 - y0) * ky)
+                adj.setdefault(a, []).append((b, m, 0)); adj.setdefault(b, []).append((a, m, m))   # walking b->a goes against the flow
+    nodes = list(adj)
+    if not nodes: return {p: {"r": []} for p in gr["p"]}
+    import numpy as np
+    arr = np.array(nodes)
+    def snap(la, lo):
+        d = np.hypot((arr[:, 0] - lo) * kx, (arr[:, 1] - la) * ky); i = int(d.argmin()); return nodes[i], float(d[i])
+    sp = {k: snap(SPR[k][1], SPR[k][2]) for k in gr["s"]}
+    out = {}
+    for p in gr["p"]:
+        la, lo = L[p]; src, sd = snap(la, lo)
+        if sd > SNAP: out[p] = {"r": [], "snap": round(sd)}; continue
+        D = {src: 0.0}; U = {src: 0.0}; prev = {}; hq = [(0.0, src)]
+        targets = {v[0]: k for k, v in sp.items() if v[1] <= SNAP}
+        found = {}
+        while hq and len(found) < len(targets):
+            d, u = heapq.heappop(hq)
+            if d > D.get(u, 1e18) or d > MAXR: continue
+            if u in targets and targets[u] not in found: found[targets[u]] = u
+            for v, m, up in adj.get(u, ()):
+                nd = d + m
+                if nd < D.get(v, 1e18): D[v] = nd; U[v] = U[u] + up; prev[v] = u; heapq.heappush(hq, (nd, v))
+        res = []
+        for k, node in found.items():
+            pth = [node]
+            while pth[-1] != src: pth.append(prev[pth[-1]])
+            pth = pth[::-1]
+            if len(pth) > 60: step = len(pth) / 60; pth = [pth[int(i * step)] for i in range(60)] + [pth[-1]]
+            s = SPR[k]
+            res.append([s[0], round(D[node] + sd + sp[k][1]), round(U[node]), round(dist(la, lo, s[1], s[2])), [[x, y] for x, y in pth]])
+        res.sort(key=lambda r: r[1]); out[p] = {"r": res[:3]}
+    return out
+LOCK = threading.Lock(); fails = [0]
+def work(gr):
+    try:
+        r = route(gr)
+    except Exception as e:
+        with LOCK: fails[0] += 1
+        print("  area failed:", str(e)[:150], flush=True); return
+    with LOCK:
+        for p, v in r.items(): v["d"] = TODAY; C[p] = v
+with ThreadPoolExecutor(int(os.environ.get("BW_THREADS", "6"))) as ex: list(ex.map(work, groups))
+json.dump(C, open(CF, "w"), separators=(",", ":"))
+B = {}; R = {}
+for p in L:
+    e = C.get(p)
+    if e and e.get("r"):
+        B[p] = [r[:4] for r in e["r"]]; R[p] = {r[0]: r[4] for r in e["r"]}
+DX = json.load(open(DJ)); DX["B"] = B; json.dump(DX, open(DJ, "w"), separators=(",", ":"), ensure_ascii=False)
+json.dump(R, open(os.path.join(HERE, "routes.json"), "w"), separators=(",", ":"))
+print(f"BYWATER {TODAY}: {len(B):,} listings reach a clear spring by water within {MAXR // 1000} km; areas failed {fails[0]}; {round(time.time() - t0)} s", flush=True)

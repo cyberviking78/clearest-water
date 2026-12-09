@@ -1051,6 +1051,17 @@ details.sat summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--la
 .dxc{font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;background:var(--land-soft);color:var(--land);cursor:help}
 .dxc.mf{background:var(--warn-soft);color:var(--warn)}
 .dxc.ls{background:var(--land-map);color:#141a00}
+button.dxc{font-family:inherit;border:0;line-height:inherit;cursor:pointer}
+.dxc.wf3{background:var(--lake);color:#fff} .dxc.wf2{background:var(--lake-soft);color:var(--lake)}
+.dxc.wf1{background:var(--warn-soft);color:var(--warn)} .dxc.wb{background:#d9f1fb;color:#0b5c7a} .dxc.wf0{background:var(--none-soft);color:var(--none)}
+.toggle.wacc select{font:inherit;font-size:13px;margin-left:6px}
+#lotbox{position:fixed;inset:0;z-index:3000} #lotbox[hidden]{display:none}
+#lotbox .bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+#lotbox .lotw{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);background:var(--surface);color:var(--ink);border-radius:10px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+#lotbox .lothd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+#lotbox .cl{font-size:24px;line-height:1;background:none;border:0;color:var(--ink);cursor:pointer}
+#lotmap{height:min(62vh,520px);border-radius:6px}
+#lotcap{font-size:12.5px;color:var(--muted);margin:8px 0 0}
 .leaflet-popup .dxph img{width:100%;height:150px;margin:2px 0 6px}
 .leaflet-popup .dxph{display:block;width:100%}
 .leaflet-popup .dxt{margin:0 0 6px}
@@ -1160,6 +1171,7 @@ ul.lsts li.both{border-color:var(--trail);box-shadow:inset 3px 0 0 var(--lake)}
   <div class="toggle newwin" data-mode="property springs heads trails cities og rf ml oc up land explore map" hidden><span class="nwl">New listings</span><span class="newseg" role="group" aria-label="Which listings to show"><button type="button" data-nw="" aria-pressed="true">All listings</button><button type="button" data-nw="1" aria-pressed="false">Latest refresh</button><button type="button" data-nw="3" aria-pressed="false">Last 3 days</button><button type="button" data-nw="7" aria-pressed="false">This week</button></span><select id="newwin" aria-label="New listings" hidden><option value="" selected>All listings</option><option value="1">Only the latest refresh</option><option value="3">Only the last 3 days</option><option value="7">Only this week</option></select><input id="newonly" type="checkbox" hidden aria-hidden="true" tabindex="-1"></div>
   <label class="toggle" data-mode="property springs heads trails cities og rf ml oc up land explore map" hidden><input id="hidemf" type="checkbox"> Hide manufactured homes</label>
   <label class="toggle" data-mode="property springs heads trails cities og rf ml oc up land explore map" hidden title="Hides listings whose house point is in FEMA's 1%-a-year flood zone or floodway"><input id="hideflood" type="checkbox"> Hide flood zones</label>
+  <label class="toggle wacc" data-mode="property springs ml up map" hidden title="Whether the listing's own lot reaches the water, from public parcel maps">Water access <select id="wacc"><option value="">All listings</option><option value="3">Frontage confirmed</option><option value="32">Confirmed or likely frontage</option><option value="x1">Hide lots without frontage</option></select></label>
   <label class="toggle" data-mode="ml" hidden><input id="mlnear" type="checkbox"> Include listings near the lake (shore within about 250 m of the lot)</label>
   <label class="toggle" data-mode="og" hidden><input id="ogall" type="checkbox"> Also list forests with nothing for sale nearby</label>
   <label class="toggle" data-mode="trails" hidden><input id="trall" type="checkbox"> Also list trails with no houses for sale</label>
@@ -2346,12 +2358,12 @@ document.addEventListener("keydown",e=>{if(document.getElementById("dxbox").hidd
   bx.addEventListener("touchend",e=>{if(x0==null)return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40)dxStep(dx<0?1:-1)},{passive:true})}
 /* manufactured homes: drop them from every tab's list (and the map) while the box is ticked */
 const DXA=()=>({SH,TR,CT,OG,RF,ML,OC,UP});
-function mfApply(){if(!DX)return; const on=document.getElementById("hidemf").checked, off=!!(document.getElementById("hideflood")||{}).checked, A=DXA(); DXO=DXO||{};
+function mfApply(){if(!DX)return; const on=document.getElementById("hidemf").checked, off=!!(document.getElementById("hideflood")||{}).checked, wa=!!(document.getElementById("wacc")||{}).value, A=DXA(); DXO=DXO||{};
   /* each table's full list is kept the first time it's filtered, and again if the table is replaced (the web copy loads tables later) */
-  const keep=pi=>x=>{const p=pidOf(x[pi]), d=dxRec(p), g=DX.G&&DX.G[p]; return !(on&&d&&d[5]===1)&&!(off&&g&&g[0]>=4)};
+  const keep=(pi,n)=>x=>{const p=pidOf(x[pi]), d=dxRec(p), g=DX.G&&DX.G[p]; return !(on&&d&&d[5]===1)&&!(off&&g&&g[0]>=4)&&wfKeep(n,p)};
   let r=DXO.LS; if(!r||r.obj!==LS){r=DXO.LS={obj:LS,G:{},F:{}}}
-  Object.keys(LS).forEach(k=>{if(LS[k]!==r.F[k])r.G[k]=LS[k]; r.F[k]=LS[k]=(on||off)?r.G[k].filter(keep(12)):r.G[k]});
-  Object.keys(A).forEach(n=>{const o=A[n]; if(!o||!Array.isArray(o.L))return; let q=DXO[n]; if(!q||q.obj!==o||o.L!==q.F){q=DXO[n]={obj:o,L:o.L}} q.F=o.L=(on||off)?q.L.filter(keep(DXT[n])):q.L});
+  Object.keys(LS).forEach(k=>{if(LS[k]!==r.F[k])r.G[k]=LS[k]; r.F[k]=LS[k]=(on||off||wa)?r.G[k].filter(keep(12,"LS")):r.G[k]});
+  Object.keys(A).forEach(n=>{const o=A[n]; if(!o||!Array.isArray(o.L))return; let q=DXO[n]; if(!q||q.obj!==o||o.L!==q.F){q=DXO[n]={obj:o,L:o.L}} q.F=o.L=(on||off||wa)?q.L.filter(keep(DXT[n],n)):q.L});
   ALLL=null}
 document.getElementById("hidemf").addEventListener("input",()=>{try{localStorage.setItem("secchi-hidemf",document.getElementById("hidemf").checked?"1":"")}catch(e){} mfApply(); LIMIT=100; render()});
 try{document.getElementById("hidemf").checked=!!localStorage.getItem("secchi-hidemf")}catch(e){}
@@ -2359,7 +2371,7 @@ document.addEventListener("toggle",e=>{if(DX&&e.target.open&&e.target.tagName===
 let dxPend=false;
 new MutationObserver(()=>{if(DX&&!dxPend){dxPend=true;requestAnimationFrame(()=>{dxPend=false;dxDecorate(document.getElementById("list"))})}}).observe(document.getElementById("list"),{childList:true,subtree:true});
 function dxLoad(){if(typeof fetch!=="function")return;
-  fetch("details.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DX=d; if(document.getElementById("hidemf").checked||document.getElementById("hideflood").checked){mfApply(); render()}
+  fetch("details.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DX=d; if(document.getElementById("hidemf").checked||document.getElementById("hideflood").checked||(document.getElementById("wacc")||{}).value){mfApply(); render()}
     else{dxDecorate(document.getElementById("list")); if(mode==="land"||mode==="explore")render()}}).catch(()=>{})}
 setTimeout(dxLoad,300);
 /* Landscape tab */
@@ -3112,6 +3124,59 @@ function nwStart(){const s=document.getElementById("newwin"), Q=new URLSearchPar
 if(window.__install){const i0=window.__install; window.__install=function(){i0(); nwStart();
   const a0=window.__afterLoad; window.__afterLoad=function(n){try{newApply()}catch(e){console.error(e)} if(a0)a0(n)}}}
 else nwStart();
+/* ---- Water frontage (Dec 2026): does a water listing's own lot reach the water? From public parcel maps, by
+   pipeline/frontage/frontage.py: details.json "W" {property id: [code, gap m, lot acres, state]}, lot outlines in
+   pipeline/frontage/lots.json. Codes: 3 frontage confirmed, 2 likely (no parcel map; the agent marks it waterfront, the house is
+   close and nothing says the access is shared), 1 no frontage (the lot stops short of the water), 0 not confirmed. */
+function wfRec(p){return DX&&DX.W?DX.W[p]:null}
+function wfFt(m){const f=m*3.281; return f<1000?Math.max(5,Math.round(f/5)*5)+" ft":(m/1609.34).toFixed(1)+" mi"}
+function wfSrc(w){return (DX&&DX.Wsrc&&DX.Wsrc[w[3]])||"the state's parcel map"}
+function wfChip(p){const w=wfRec(p); if(!w)return"";
+  if(w[0]===3)return `<button type="button" class="dxc wf3" data-lot="${p}" title="The lot reaches the water (lot outline: ${esc(wfSrc(w))}${w[2]?`, ${w[2]} acres`:""}). Tap to see it on satellite.">Frontage ✓</button>`;
+  if(w[0]===1)return `<button type="button" class="dxc wf1" data-lot="${p}" title="The lot stops about ${wfFt(w[1])} short of the water (lot outline: ${esc(wfSrc(w))}). Something lies between: a road, a neighbour's lot, or a public or association strip. On Army Corps lakes and many state lakes the shore itself is public land. Tap to see it on satellite.">No frontage · ${wfFt(w[1])} short</button>`;
+  if(w[0]===2)return `<span class="dxc wf2" title="No public parcel map here to check the lot, but the agent marks it waterfront, the house is close to the shore and the description doesn't say the access is shared or deeded.">Likely frontage</span>`;
+  return `<span class="dxc wf0" title="${w[3]?"The listing's map point fell on a lot whose address doesn't match the listing's, so the lot couldn't be checked.":"No public parcel map for this state, and the listing doesn't say enough to tell."}">Frontage not confirmed</span>`}
+/* springs by water (pipeline/frontage/bywater.py): details.json "B" {property id: [[spring, metres by water, metres against the
+   current, straight-line metres], ...]}, routes in pipeline/frontage/routes.json */
+function wbMi(m){return m<1609?Math.round(m*3.281/50)*50+" ft":(m/1609.34).toFixed(m<16093?1:0)+" mi"}
+function wbDir(r){const f=r[1]?r[2]/r[1]:0; return f>=.8?"upstream":f<=.2?"downstream":"up and down the network"}
+function wbChip(p){const B=DX&&DX.B&&DX.B[p]; if(!B||!B.length)return""; const r=B[0];
+  return `<button type="button" class="dxc wb" data-lot="${p}" data-spr="${esc(r[0])}" title="${esc(B.map(x=>`${x[0]}: ${wbMi(x[1])} by water, ${wbDir(x)} (${wbMi(x[3])} in a straight line)`).join("; "))}. Along USGS high-resolution flowlines; it doesn't know dams, shallows or closures. Tap to see the route.">${esc(r[0])} · ${wbMi(r[1])} by water${wbDir(r)==="upstream"?" ↑":wbDir(r)==="downstream"?" ↓":""}</button>`}
+/* first among the listing's badges, in the lists and the map popups */
+{const c0=dxChips; dxChips=function(p,wl){const c=c0(p,wl), f=wfChip(p)+wbChip(p); return f?(c?c.replace('<span class="dxt">',`<span class="dxt">${f}`):`<span class="dxt">${f}</span>`):c}}
+/* the lot view: the lot's outline over satellite imagery */
+const WFF={};
+function wfFile(n){if(!WFF[n])WFF[n]=(typeof fetch==="function"?fetch(`pipeline/frontage/${n}.json`).then(r=>r.ok?r.json():{}):Promise.resolve({})).catch(()=>({})); return WFF[n]}
+const WLV={map:null,layer:null};
+function wfOpen(p,spr){if(typeof L==="undefined")return; const w=wfRec(p), B=(DX&&DX.B&&DX.B[p])||[];
+  let bx=document.getElementById("lotbox");
+  if(!bx){document.body.insertAdjacentHTML("beforeend",`<div id="lotbox" hidden><div class="bg"></div><div class="lotw" role="dialog" aria-label="The lot on satellite"><div class="lothd"><b id="lotti"></b><button type="button" class="cl" aria-label="Close">×</button></div><div id="lotmap"></div><p id="lotcap"></p></div></div>`);
+    bx=document.getElementById("lotbox"); bx.addEventListener("click",e=>{if(e.target.closest(".cl")||e.target.matches(".bg"))bx.hidden=true})}
+  const a=document.querySelector(`a[href*="/home/${p}"]`), addr=a?(a.textContent||"").trim():"", r=spr?B.find(x=>x[0]===spr):null;
+  document.getElementById("lotti").textContent=r?`${r[0]}: ${wbMi(r[1])} by water, ${wbDir(r)}`:w&&w[0]===3?"Frontage: the lot reaches the water":w&&w[0]===1?`No frontage: the lot stops about ${wfFt(w[1])} short`:"The lot";
+  const cap=[];
+  if(w&&(w[0]===3||w[0]===1))cap.push(`Yellow: the lot, from ${esc(wfSrc(w))}${w[2]?` (${w[2]} acres)`:""}. Parcel maps aren't surveys and can sit a few metres off the imagery.`);
+  if(r)cap.push(`Blue: the way by water along USGS flowlines${r[2]?`, ${wbMi(r[2])} of it against the current`:""}. It doesn't know dams, shallows, private runs or closures.`);
+  document.getElementById("lotcap").innerHTML=`${addr?esc(addr)+" · ":""}${cap.join(" ")}${a?` <a href="${esc(a.getAttribute("href"))}" target="_blank" rel="noopener">Open the listing on Redfin</a>`:""}`;
+  bx.hidden=false;
+  Promise.all([wfFile("lots"),r?wfFile("routes"):Promise.resolve({})]).then(([LT,RT])=>{const rings=LT[p], rt=r&&RT[p]&&RT[p][r[0]];
+    if(!WLV.map){WLV.map=L.map("lotmap",{zoomControl:true,attributionControl:true});
+      L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:20,maxNativeZoom:19,attribution:"Imagery: Esri, Maxar, Earthstar Geographics"}).addTo(WLV.map)}
+    if(WLV.layer)WLV.layer.remove(); WLV.layer=L.featureGroup().addTo(WLV.map);
+    setTimeout(()=>{WLV.map.invalidateSize();
+      if(rings&&rings.length)L.polygon(rings.map(q=>q.map(([x,y])=>[y,x])),{color:"#ffd400",weight:3,fill:true,fillOpacity:.08}).addTo(WLV.layer);
+      if(rt&&rt.length){L.polyline(rt.map(([x,y])=>[y,x]),{color:"#29b6f6",weight:4,opacity:.95}).addTo(WLV.layer);
+        const e=rt[rt.length-1]; L.circleMarker([e[1],e[0]],{radius:7,color:"#fff",weight:2,fillColor:"#29b6f6",fillOpacity:1}).bindTooltip(r[0],{permanent:true,direction:"right"}).addTo(WLV.layer)}
+      if(WLV.layer.getLayers().length)WLV.map.fitBounds(WLV.layer.getBounds(),{padding:[40,40],maxZoom:19});
+      else document.getElementById("lotcap").insertAdjacentText("afterbegin","Nothing to draw for this listing yet. ")},30)})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-lot]"); if(b){e.preventDefault();e.stopPropagation();wfOpen(b.dataset.lot,b.dataset.spr||"")}},true);
+document.addEventListener("keydown",e=>{const bx=document.getElementById("lotbox"); if(bx&&!bx.hidden&&e.key==="Escape")bx.hidden=true});
+/* the Water access filter (Property, Springs, Upscale, Wild Lakes and the map): applied with the other listing filters (mfApply) */
+function wfWant(){return (document.getElementById("wacc")||{}).value||""}
+function wfKeep(n,p){const wa=wfWant(); if(!wa||!(n==="LS"||n==="UP"||n==="ML"))return true; const w=wfRec(p), c=w?w[0]:0;
+  return wa==="3"?c===3:wa==="32"?(c===3||c===2):wa==="x1"?c!==1:true}
+document.getElementById("wacc").addEventListener("input",()=>{try{localStorage.setItem("secchi-wacc",wfWant())}catch(e){} mfApply(); LIMIT=100; render()});
+try{if(!/[?&]wacc=/.test(location.search)){const v=localStorage.getItem("secchi-wacc"); if(v)document.getElementById("wacc").value=v}}catch(e){}
 /* ---------- water + trails ---------- */
 const WTD=()=>{const e=document.getElementById("wtd"), b=document.getElementById("wtboth");return (e&&+e.value)||(b&&b.checked?1609:0)};
 const wtGet=path=>WT.w[path]||(mode==="map"&&document.getElementById("showct").checked?CTW[path]:null)||null;

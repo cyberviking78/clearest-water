@@ -298,9 +298,11 @@ for tag, body, anchor in (("explore-css", src("explore.css"), "</style>"), ("exp
         assert h.count(anchor) >= 1, f"anchor for {tag} not found"
         h = h.replace(anchor, new + "\n" + anchor, 1)
 # one-time wiring: the tab button, the state list, the modes, the site-wide flood filter
+TEMPLATE = os.path.exists(os.path.join(os.path.dirname(HERE), "site", "src", "page.html"))
 def once(old, new):
+    """one-time wiring of a page built before the template source (site/src) existed; with the source, the wiring is in it already"""
     global h
-    if new in h: return
+    if TEMPLATE or new in h: return
     assert h.count(old) == 1, f"{h.count(old)}x: {old[:90]}"
     h = h.replace(old, new)
 if NEWONLY in h: once(NEWONLY, NEWONLY2)   # the old week-only tick box; since Dec 8 the page has the New listings buttons instead
