@@ -1801,7 +1801,9 @@ try{if(!/[?&]wacc=/.test(location.search)){const v=localStorage.getItem("secchi-
    bicycling directions in a new tab. The straight-line distance the tabs show can hide a river, a highway or private land. */
 /* Chad's Mapbox public token. The account has no payment method, so it runs on Mapbox's free trial allowance (10,000
    Directions requests a month) and can never be billed; if it runs out, the button falls back to Google Maps. */
-const MBX_TOKEN="";
+/* Chad's Mapbox public token. The account has no payment method, so it runs on Mapbox's free trial allowance (10,000
+   Directions requests a month) and can never be billed; if it runs out, the button falls back to Google Maps. */
+const MBX_TOKEN="pk.eyJ1IjoiY2hhZC1jb25uZWxsIiwiYSI6ImNteGdrNWZyeDA1dW8zMG9kNDZ5c2xneXAifQ.qD_5RDf72z7uBKsmJGrmQw";
 function rtHome(p){const f=(o,pi,la)=>{if(!o||!Array.isArray(o.L))return null; const x=o.L.find(r=>pidOf(r[pi])===p); return x?[x[la],x[la+1]]:null};
   return (typeof TR!=="undefined"&&f(TR,11,15))||(typeof CT!=="undefined"&&f(CT,12,16))||null}
 function rtKm(m){return m<1609?Math.round(m*3.281/50)*50+" ft":(m/1609.34).toFixed(1)+" mi"}
