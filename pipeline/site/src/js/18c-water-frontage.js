@@ -55,6 +55,8 @@ try{if(!/[?&]wacc=/.test(location.search)){const v=localStorage.getItem("secchi-
 /* ---- Ride to the trail (Trails and Cities tabs): the bike route from the house to the nearest point of its trail
    (pipeline/frontage/trailpts.json), from Mapbox's cycling directions when a Mapbox token is set below, otherwise Google Maps
    bicycling directions in a new tab. The straight-line distance the tabs show can hide a river, a highway or private land. */
+/* Chad's Mapbox public token. The account has no payment method, so it runs on Mapbox's free trial allowance (10,000
+   Directions requests a month) and can never be billed; if it runs out, the button falls back to Google Maps. */
 const MBX_TOKEN="";
 function rtHome(p){const f=(o,pi,la)=>{if(!o||!Array.isArray(o.L))return null; const x=o.L.find(r=>pidOf(r[pi])===p); return x?[x[la],x[la+1]]:null};
   return (typeof TR!=="undefined"&&f(TR,11,15))||(typeof CT!=="undefined"&&f(CT,12,16))||null}
@@ -78,5 +80,5 @@ function rtOpen(p){const h=rtHome(p);
         L.circleMarker(h,{radius:7,color:"#fff",weight:2,fillColor:"#ff7a1a",fillOpacity:1}).bindTooltip("House",{permanent:true,direction:"left"}).addTo(WLV.layer);
         L.circleMarker(tp,{radius:7,color:"#fff",weight:2,fillColor:"#2e7d32",fillOpacity:1}).bindTooltip("Trail",{permanent:true,direction:"right"}).addTo(WLV.layer);
         WLV.map.fitBounds(WLV.layer.getBounds(),{padding:[40,40],maxZoom:18})},80)})
-    .catch(()=>{document.getElementById("lotti").textContent="Ride to the trail"; document.getElementById("lotcap").innerHTML=`The route couldn't be found. <a href="https://www.google.com/maps/dir/?api=1&origin=${h[0]},${h[1]}&destination=${tp[0]},${tp[1]}&travelmode=bicycling" target="_blank" rel="noopener">Open it in Google Maps</a>`})})}
+    .catch(()=>{document.getElementById("lotti").textContent="Ride to the trail"; document.getElementById("lotcap").innerHTML=`Mapbox didn't return a route (no path found, or this month's free allowance is used up). <a href="https://www.google.com/maps/dir/?api=1&origin=${h[0]},${h[1]}&destination=${tp[0]},${tp[1]}&travelmode=bicycling" target="_blank" rel="noopener">Open it in Google Maps</a>`})})}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-ride]"); if(b){e.preventDefault();e.stopPropagation();rtOpen(b.dataset.ride)}},true);
