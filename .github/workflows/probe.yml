@@ -12,10 +12,15 @@ jobs:
       - uses: actions/checkout@v5
         with: {ref: frontage}
       - run: pip install -q shapely
+      - run: pip install -q numpy
       - run: python3 pipeline/frontage/frontage.py
         env: {FR_THREADS: "12"}
-      - uses: actions/upload-artifact@v7
+        timeout-minutes: 40
+      - run: python3 pipeline/frontage/bywater.py
+        timeout-minutes: 30
+      - if: always()
+        uses: actions/upload-artifact@v7
         with: {name: frontage, path: "pipeline/frontage/*.json", retention-days: 5}
-      - run: python3 -c "import json; d=json.load(open('details.json')); json.dump(dict(W=d['W'], Wsrc=d['Wsrc']), open('w.json','w'))"
+      - run: python3 -c "import json; d=json.load(open('details.json')); json.dump(dict(W=d['W'], Wsrc=d['Wsrc'], B=d.get('B')), open('w.json','w'))"
       - uses: actions/upload-artifact@v7
         with: {name: w, path: "w.json", retention-days: 5}
