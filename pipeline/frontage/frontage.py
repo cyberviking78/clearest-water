@@ -175,13 +175,17 @@ def water0(wkey):
     return None
 
 NHD = "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer"
-def hires(g, lat):
+def wkind(wkey):
+    if wkey[0] == "wild": return "lake"
+    try: return P[wkey[1]][wkey[2]].get("t") or "lake"
+    except Exception: return "lake"
+def hires(g, lat, kind="lake"):
     """the high-resolution NHD water near the lot: waterbodies (layer 12) and river areas (layer 9) as polygons, and streams and
     rivers (layer 6) as lines. The shorelines the on-the-water test uses are medium resolution and can sit tens of metres off the
     real bank. Geometry comes back generalized to about a metre, so a big lake's outline doesn't overwhelm the query."""
     x0, y0, x1, y1 = g.bounds; d = 200 / 111000; dx = d / math.cos(math.radians(lat))
     polys, lines, ok = [], [], 0
-    for lyr in (12, 9, 6):
+    for lyr in {"lake": (12,), "river": (9, 6), "spring": (12, 6)}.get(kind, (12, 9, 6)):
         q = dict(f="json", geometry=f"{x0 - dx},{y0 - d},{x1 + dx},{y1 + d}", geometryType="esriGeometryEnvelope", inSR=4326, outSR=4326,
                  spatialRel="esriSpatialRelIntersects", outFields="fcode", returnGeometry="true", geometryPrecision=6, maxAllowableOffset=0.00001)
         if lyr == 6: q["where"] = "fcode IN (46000,46003,46006,46007,33600,33601,33603)"
@@ -220,7 +224,7 @@ def measure(g, wkey, lat, lon):
     gp = transform(proj, g); wp = transform(proj, w); gc = gp.distance(wp)
     out = dict(gc=round(gc, 1), v=2)
     if gc > 400: out["gap"] = round(gc, 1); return out
-    polys, lines, ok = hires(g, lat)
+    polys, lines, ok = hires(g, lat, wkind(wkey))
     out["hrok"] = ok
     cand = []
     for pg in polys:
@@ -293,7 +297,10 @@ lim = int(os.environ.get("FR_LIMIT", "0") or 0)
 if lim: todo = todo[:lim]
 print(f"frontage: {len(cands):,} water listings, {sum(1 for c in cands.values() if c[4] in SRC):,} in states with parcel maps; looking up {len(todo):,}", flush=True)
 done = [0]
+BUDGET = float(os.environ.get("FR_BUDGET", "1500"))
+def over(): return time.time() - t0 > BUDGET
 def work(c):
+    if over(): return
     r = check(c)
     with LOCK:
         done[0] += 1
@@ -301,6 +308,7 @@ def work(c):
         if done[0] % 200 == 0: print(f"  {done[0]:,}/{len(todo):,} {round(time.time() - t0)} s", flush=True)
 with ThreadPoolExecutor(int(os.environ.get("FR_THREADS", "10"))) as ex: list(ex.map(work, todo))
 def remeasure(pid):
+    if over(): return
     e = C[pid]; c = cands[pid]
     try:
         g = unary_union([Polygon(r) for r in e["poly"] if len(r) >= 4])
@@ -329,6 +337,7 @@ for pid, c in cands.items():
     e = C.get(pid); tg = tags(pid)
     if e and "gap" in e:
         if e.get("addr") is False: code = 0
+        elif e.get("v") != 2 and e["gap"] > TOUCH: code = 0      # not yet measured against the high-resolution shore: no verdict
         else: code = 3 if e["gap"] <= TOUCH else 1
         W[pid] = [code, round(e["gap"]), e.get("acres"), st]
         if e.get("poly"): LOTS[pid] = e["poly"]
@@ -346,6 +355,9 @@ for pid, c in cands.items():
     e = C.get(pid) or {}; k = "gap" if "gap" in e else "err" if "err" in e else "none" if ("none" in e or "nowater" in e) else "skip"
     bys.setdefault(c[4], {}).setdefault(k, 0); bys[c[4]][k] += 1
 print("by state (looked up / errors / no parcel):", {k: (v.get("gap", 0), v.get("err", 0), v.get("none", 0)) for k, v in sorted(bys.items()) if k in SRC})
+left = sum(1 for p in cands if p in C and C[p].get("poly") and C[p].get("v") != 2)
+hrn = sum(1 for p in cands if p in C and C[p].get("hr") is not None)
+print(f"  high-resolution shore: {hrn:,} lots measured against it; {left:,} still to measure (next run)", flush=True)
 print(f"FRONTAGE {TODAY}: {len(W):,} water listings; frontage confirmed {stat.get(3, 0):,}, likely {stat.get(2, 0):,}, "
       f"no frontage {stat.get(1, 0):,}, not confirmed {stat.get(0, 0):,}; lookups failed {errs:,}; failing services {[h for h, n in HOSTFAIL.items() if n >= 6]}; "
       f"{round(time.time() - t0)} s", flush=True)
