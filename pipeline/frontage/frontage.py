@@ -31,7 +31,6 @@ MAXAC = 5000            # ignore parcels larger than this (whole townships, publ
 # ---- public statewide parcel maps (ArcGIS query endpoints). A state with two entries is tried in order.
 SRC = {
     "FL": ["https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0"],
-    "TX": ["https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer#identify"],
     "AR": ["https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6"],
     "WI": ["https://services3.arcgis.com/n6uYoouQZW75n5WI/ArcGIS/rest/services/Wisconsin_Statewide_Parcels_DB/FeatureServer/0",
            "https://services3.arcgis.com/n6uYoouQZW75n5WI/arcgis/rest/services/Wisconsin_Statewide_Parcels/FeatureServer/0"],
@@ -39,8 +38,7 @@ SRC = {
            "https://gis.maine.gov/mapservices/rest/services/mrs/Maine_Parcels_Unorganized_Territory/MapServer/0"],
     "VT": ["https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_VTPARCELS_WM_NOCACHE_v2/FeatureServer/1"],
     "NY": ["https://nysgeohub.ny.gov/arcgis/rest/services/Parcels/NYS_Tax_Parcels_Public/FeatureServer/1"],
-    "MN": ["https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/MapServer/1",
-           "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/0"],
+    "MN": ["https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/0"],
     "MA": ["https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0"],
     "NH": ["https://granit24a.sr.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/1",
            "https://granit24a.sr.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/0"],
@@ -48,7 +46,7 @@ SRC = {
     "MT": ["https://gis.dnrc.mt.gov/arcgis/rest/services/DNRALL/Cadastral/FeatureServer/0"],
 }
 SRC = {k: v for k, v in SRC.items() if not os.environ.get("FR_STATES") or k in os.environ["FR_STATES"].split(",")}
-NAME = {"FL": "Florida statewide cadastral (FDOR)", "TX": "TxGIO StratMap parcels", "AR": "Arkansas GIS Office parcels",
+NAME = {"FL": "Florida statewide cadastral (FDOR)", "AR": "Arkansas GIS Office parcels",
         "WI": "Wisconsin statewide parcels (SCO)", "ME": "Maine GeoLibrary parcels", "NC": "NC OneMap parcels", "VT": "VCGI parcels",
         "NY": "NYS tax parcels (public counties)", "MN": "MnGeo open parcels (opt-in counties)", "MA": "MassGIS property tax parcels",
         "NH": "NH parcel mosaic (GRANIT)", "IN": "IndianaMap parcels (IGIO)", "MT": "Montana cadastral (MSL/DOR)"}
