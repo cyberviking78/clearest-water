@@ -1,0 +1,16 @@
+name: Service probe
+on:
+  push:
+    branches: [ci-probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - run: curl -sSfL -o listings.json https://raw.githubusercontent.com/cyberviking78/clearest-water/main/pipeline/listings.json
+      - run: python3 probe/probe.py listings.json
+      - uses: actions/upload-artifact@v7
+        with: {name: probe, path: "probe_out.json", retention-days: 3}
