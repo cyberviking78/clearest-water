@@ -53,7 +53,7 @@ NAME = {"FL": "Florida statewide cadastral (FDOR)", "TX": "TxGIO StratMap parcel
         "NY": "NYS tax parcels (public counties)", "MN": "MnGeo open parcels (opt-in counties)", "MA": "MassGIS property tax parcels",
         "NH": "NH parcel mosaic (GRANIT)", "IN": "IndianaMap parcels (IGIO)", "MT": "Montana cadastral (MSL/DOR)"}
 
-def get(url, tries=3, timeout=60):
+def get(url, tries=2, timeout=30):
     err = None
     for a in range(tries):
         try:
@@ -79,7 +79,7 @@ def parcels(st, lon, lat, tol):
     """parcel polygons (with attributes) at the point, or within tol metres of it"""
     for url in SRC[st]:
         host = urllib.parse.urlparse(url).netloc
-        if HOSTFAIL.get(host, 0) >= 8: continue           # a service that keeps failing today is skipped
+        if HOSTFAIL.get(host, 0) >= 6: continue           # a service that keeps failing today is skipped
         d = tol / 111000
         if url.endswith("#identify"):      # a map service that only answers identify quickly (Texas)
             q = dict(geometry=f"{lon},{lat}", geometryType="esriGeometryPoint", sr=4326, layers="all:0", tolerance=max(1, int(tol / 3)) if tol else 0,
@@ -141,9 +141,20 @@ try:
 except Exception as e:
     print("wild lake listings not read:", e)
 
-# ---- water outlines
-SHORE = {}
+# ---- water outlines (each built once; a listing measures against the part within 3 km of it)
+SHORE = {}; WCACHE = {}; WLOCK = threading.Lock()
 def water(wkey):
+    with WLOCK:
+        if wkey not in WCACHE: WCACHE[wkey] = water0(wkey)
+        return WCACHE[wkey]
+def water_near(wkey, lon, lat):
+    w = water(wkey)
+    if w is None: return None
+    import shapely
+    d = 3000 / 111000; dx = d / math.cos(math.radians(lat))
+    c = shapely.clip_by_rect(w, lon - dx, lat - d, lon + dx, lat + d)
+    return None if c.is_empty else c
+def water0(wkey):
     if wkey[0] == "shore":
         g, i = wkey[1], wkey[2]
         if g not in SHORE:
@@ -168,6 +179,7 @@ def hires(g, w, lat):
     """the high-resolution NHD outline (waterbodies, layer 12; river areas, layer 9) of the same water near the lot: the shorelines
     the on-the-water test uses are medium resolution and can sit tens of metres off the real bank"""
     x0, y0, x1, y1 = g.bounds; d = 150 / 111000; dx = d / math.cos(math.radians(lat))
+    if HOSTFAIL.get("nhd", 0) >= 6: return None
     near = w.buffer(0.0015)
     out = []
     for lyr in (12, 9):
@@ -176,6 +188,7 @@ def hires(g, w, lat):
         try:
             r = get(f"{NHD}/{lyr}/query?" + urllib.parse.urlencode(q), tries=2)
         except Exception:
+            with LOCK: HOSTFAIL["nhd"] = HOSTFAIL.get("nhd", 0) + 1
             continue
         for f in r.get("features", []):
             pg = rings_poly(f.get("geometry") or {})
@@ -219,7 +232,7 @@ def check(c):
     cand.sort(key=lambda x: (x[0], x[1]))
     dpt, ac, g, a = cand[0]
     if dpt > 25: return dict(none=1)
-    w = water(wkey)
+    w = water_near(wkey, lon, lat)
     if w is None: return dict(nowater=1)
     gp = transform(proj, g); gap = gp.distance(transform(proj, w)); hr = None
     if gap > TOUCH and gap <= 150:          # close but not touching: measure against the high-resolution outline too
@@ -286,5 +299,5 @@ for pid, c in cands.items():
     bys.setdefault(c[4], {}).setdefault(k, 0); bys[c[4]][k] += 1
 print("by state (looked up / errors / no parcel):", {k: (v.get("gap", 0), v.get("err", 0), v.get("none", 0)) for k, v in sorted(bys.items()) if k in SRC})
 print(f"FRONTAGE {TODAY}: {len(W):,} water listings; frontage confirmed {stat.get(3, 0):,}, likely {stat.get(2, 0):,}, "
-      f"no frontage {stat.get(1, 0):,}, not confirmed {stat.get(0, 0):,}; lookups failed {errs:,}; failing services {[h for h, n in HOSTFAIL.items() if n >= 8]}; "
+      f"no frontage {stat.get(1, 0):,}, not confirmed {stat.get(0, 0):,}; lookups failed {errs:,}; failing services {[h for h, n in HOSTFAIL.items() if n >= 6]}; "
       f"{round(time.time() - t0)} s", flush=True)
