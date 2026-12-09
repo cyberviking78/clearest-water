@@ -292,7 +292,7 @@ NEWONLY = '  <label class="toggle" data-mode="property springs heads trails citi
 NEWONLY2 = NEWONLY.replace("land map", "land explore map")
 for tag, body, anchor in (("explore-css", src("explore.css"), "</style>"), ("explore-js", src("explore.js"), "/* ---------- map tab ---------- */"),
                           ("explore-html", src("explore.html"), '<section class="extra" data-mode="land" hidden>'),
-                          ("explore-ctl-html", src("explore-ctl.html"), NEWONLY2 if NEWONLY2 in h else NEWONLY)):
+                          ("explore-ctl-html", src("explore-ctl.html"), NEWONLY2 if NEWONLY2 in h else NEWONLY if NEWONLY in h else '  <div class="toggle newwin"')):
     new = block(tag, body)
     if new:
         assert h.count(anchor) >= 1, f"anchor for {tag} not found"
@@ -303,7 +303,7 @@ def once(old, new):
     if new in h: return
     assert h.count(old) == 1, f"{h.count(old)}x: {old[:90]}"
     h = h.replace(old, new)
-once(NEWONLY, NEWONLY2)
+if NEWONLY in h: once(NEWONLY, NEWONLY2)   # the old week-only tick box; since Dec 8 the page has the New listings buttons instead
 once('<label class="toggle" data-mode="property springs heads trails cities og rf ml oc up land map" hidden><input id="hidemf" type="checkbox"> Hide manufactured homes</label>',
      '<label class="toggle" data-mode="property springs heads trails cities og rf ml oc up land explore map" hidden><input id="hidemf" type="checkbox"> Hide manufactured homes</label>\n'
      '  <label class="toggle" data-mode="property springs heads trails cities og rf ml oc up land explore map" hidden title="Hides listings whose house point is in FEMA\'s 1%-a-year flood zone or floodway"><input id="hideflood" type="checkbox"> Hide flood zones</label>')
