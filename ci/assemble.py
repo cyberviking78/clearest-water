@@ -13,7 +13,8 @@ STEPS = [("waters", "run.py"), ("springheads", "heads/run_heads.py"), ("trails",
          ("landscape", "land/run_land.py"),   # landscape after every tab: it reads them all and sets "New"
          ("explore", "explore/explore.py"),   # then Explore, which scores every listing (and adds map-check badges to details.json)
          ("frontage", "frontage/frontage.py"),   # whether each water listing's lot reaches the water (details.json "W")
-         ("springs_by_water", "frontage/bywater.py")]   # and how far those lots are from the clear springs by water ("B")
+         ("springs_by_water", "frontage/bywater.py"),   # how far those lots are from the clear springs by water ("B")
+         ("trail_points", "frontage/trailpts.py")]   # and the nearest trail point to each trail-side house (Ride to the trail)
 out = dict(date=datetime.date.today().isoformat(), run=os.environ.get("GITHUB_RUN_ID"), steps={})
 def save(): json.dump(out, open(os.path.join(REPO, "ci", "last_run.json"), "w"), indent=1)
 # the page is built from its source files (pipeline/site/src, explore/, and the data in site/data); see site/template.py

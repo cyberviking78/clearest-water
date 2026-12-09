@@ -78,73 +78,82 @@ def fresh(p):
 todo = {p: v for p, v in L.items() if not fresh(p) and any(dist(v[0], v[1], s[1], s[2]) <= NEAR for s in SPR)}
 lim = int(os.environ.get("BW_LIMIT", "0") or 0)
 if lim: todo = dict(list(todo.items())[:lim])
-# group the listings with the springs near them; one network per group (springs within 15 km of each other share)
-groups = []
+# each listing with its nearest springs (up to three within 15 km); the flowlines are fetched by 0.05-degree tile, once
+TS = 0.05
+pairs = {}
 for p, (la, lo) in todo.items():
-    near = [k for k, s in enumerate(SPR) if dist(la, lo, s[1], s[2]) <= NEAR]
-    for gr in groups:
-        if set(near) & gr["s"]: gr["s"] |= set(near); gr["p"].append(p); break
-    else: groups.append({"s": set(near), "p": [p]})
-print(f"bywater: {len(L):,} listings with frontage or on a spring; {len(todo):,} to route near {sum(len(g['s']) for g in groups)} springs in {len(groups)} areas", flush=True)
-
-def route(gr):
-    pts = [L[p] for p in gr["p"]] + [(SPR[k][1], SPR[k][2]) for k in gr["s"]]
-    pad = 0.03
-    box = (min(x[1] for x in pts) - pad, min(x[0] for x in pts) - pad, max(x[1] for x in pts) + pad, max(x[0] for x in pts) + pad)
-    feats = []
-    for t in tiles(box): feats += flowlines(t)
-    lat0 = (box[1] + box[3]) / 2; kx = 111320 * math.cos(math.radians(lat0)); ky = 110540
-    key = lambda x, y: (round(x, 6), round(y, 6))
-    adj = {}; seen = set()
-    for f in feats:
-        if (f["attributes"].get("fcode") or 0) in SKIP: continue
-        for path in (f.get("geometry") or {}).get("paths", []):
-            for (x0, y0), (x1, y1) in zip(path, path[1:]):
-                a, b = key(x0, y0), key(x1, y1)
-                if a == b or (a, b) in seen: continue
-                seen.add((a, b)); m = math.hypot((x1 - x0) * kx, (y1 - y0) * ky)
-                adj.setdefault(a, []).append((b, m, 0)); adj.setdefault(b, []).append((a, m, m))   # walking b->a goes against the flow
-    nodes = list(adj)
-    if not nodes: return {p: {"r": []} for p in gr["p"]}
-    import numpy as np
-    arr = np.array(nodes)
-    def snap(la, lo):
-        d = np.hypot((arr[:, 0] - lo) * kx, (arr[:, 1] - la) * ky); i = int(d.argmin()); return nodes[i], float(d[i])
-    sp = {k: snap(SPR[k][1], SPR[k][2]) for k in gr["s"]}
-    out = {}
-    for p in gr["p"]:
-        la, lo = L[p]; src, sd = snap(la, lo)
-        if sd > SNAP: out[p] = {"r": [], "snap": round(sd)}; continue
-        D = {src: 0.0}; U = {src: 0.0}; prev = {}; hq = [(0.0, src)]
-        targets = {v[0]: k for k, v in sp.items() if v[1] <= SNAP}
-        found = {}
-        while hq and len(found) < len(targets):
-            d, u = heapq.heappop(hq)
-            if d > D.get(u, 1e18) or d > MAXR: continue
-            if u in targets and targets[u] not in found: found[targets[u]] = u
-            for v, m, up in adj.get(u, ()):
-                nd = d + m
-                if nd < D.get(v, 1e18): D[v] = nd; U[v] = U[u] + up; prev[v] = u; heapq.heappush(hq, (nd, v))
-        res = []
-        for k, node in found.items():
-            pth = [node]
-            while pth[-1] != src: pth.append(prev[pth[-1]])
-            pth = pth[::-1]
-            if len(pth) > 60: step = len(pth) / 60; pth = [pth[int(i * step)] for i in range(60)] + [pth[-1]]
-            s = SPR[k]
-            res.append([s[0], round(D[node] + sd + sp[k][1]), round(U[node]), round(dist(la, lo, s[1], s[2])), [[x, y] for x, y in pth]])
-        res.sort(key=lambda r: r[1]); out[p] = {"r": res[:3]}
-    return out
-LOCK = threading.Lock(); fails = [0]
-def work(gr):
+    near = sorted((dist(la, lo, s[1], s[2]), k) for k, s in enumerate(SPR))
+    pairs[p] = [k for d, k in near[:3] if d <= NEAR]
+need = set()
+for p, ks in pairs.items():
+    la, lo = L[p]
+    for k in ks:
+        s = SPR[k]; pad = 0.02
+        for tx in range(math.floor((min(lo, s[2]) - pad) / TS), math.floor((max(lo, s[2]) + pad) / TS) + 1):
+            for ty in range(math.floor((min(la, s[1]) - pad) / TS), math.floor((max(la, s[1]) + pad) / TS) + 1): need.add((tx, ty))
+print(f"bywater: {len(L):,} listings with frontage or on a spring; {len(todo):,} to route near {len({k for v in pairs.values() for k in v})} springs; {len(need):,} flowline tiles", flush=True)
+TILE = {}; LOCK = threading.Lock(); fails = [0]
+def fetch(t):
     try:
-        r = route(gr)
+        f = flowlines((t[0] * TS, t[1] * TS, (t[0] + 1) * TS, (t[1] + 1) * TS))
     except Exception as e:
         with LOCK: fails[0] += 1
-        print("  area failed:", str(e)[:150], flush=True); return
-    with LOCK:
-        for p, v in r.items(): v["d"] = TODAY; C[p] = v
-with ThreadPoolExecutor(int(os.environ.get("BW_THREADS", "6"))) as ex: list(ex.map(work, groups))
+        return
+    paths = [pth for x in f if (x["attributes"].get("fcode") or 0) not in SKIP for pth in (x.get("geometry") or {}).get("paths", [])]
+    with LOCK: TILE[t] = paths
+with ThreadPoolExecutor(int(os.environ.get("BW_THREADS", "8"))) as ex: list(ex.map(fetch, sorted(need)))
+print(f"  tiles fetched {len(TILE):,} (failed {fails[0]}) {round(time.time() - t0)} s", flush=True)
+# one network of every fetched flowline; edge lengths in metres; walking against the digitized direction is upstream
+key = lambda x, y: (round(x, 6), round(y, 6))
+adj = {}; seen = set()
+for paths in TILE.values():
+    for path in paths:
+        for (x0, y0), (x1, y1) in zip(path, path[1:]):
+            a, b = key(x0, y0), key(x1, y1)
+            if a == b or (a, b) in seen: continue
+            seen.add((a, b)); m = dist(y0, x0, y1, x1)
+            adj.setdefault(a, []).append((b, m, 0)); adj.setdefault(b, []).append((a, m, m))
+del seen
+import numpy as np
+nodes = list(adj); arr = np.array(nodes) if nodes else np.zeros((0, 2))
+print(f"  network {len(nodes):,} points {round(time.time() - t0)} s", flush=True)
+def snap(la, lo):
+    if not len(arr): return None, 1e9
+    m = (np.abs(arr[:, 0] - lo) < 0.02) & (np.abs(arr[:, 1] - la) < 0.02); idx = np.nonzero(m)[0]
+    if not len(idx): return None, 1e9
+    k = 111320 * math.cos(math.radians(la)); d = np.hypot((arr[idx, 0] - lo) * k, (arr[idx, 1] - la) * 110540); i = int(d.argmin())
+    return nodes[idx[i]], float(d[i])
+def route1(p):
+    la, lo = L[p]; src, sd = snap(la, lo)
+    if src is None or sd > SNAP: return {"r": [], "snap": round(sd) if sd < 1e8 else None}
+    targets = {}
+    for k in pairs[p]:
+        n, d = snap(SPR[k][1], SPR[k][2])
+        if n is not None and d <= SNAP: targets.setdefault(n, []).append((k, d))
+    D = {src: 0.0}; U = {src: 0.0}; prev = {}; hq = [(0.0, src)]; found = {}
+    while hq and len(found) < len(targets):
+        d, u = heapq.heappop(hq)
+        if d > D.get(u, 1e18): continue
+        if d > MAXR: break
+        if u in targets and u not in found: found[u] = d
+        for v, m, up in adj.get(u, ()):
+            nd = d + m
+            if nd < D.get(v, 1e18): D[v] = nd; U[v] = U[u] + up; prev[v] = u; heapq.heappush(hq, (nd, v))
+    res = []
+    for node in found:
+        pth = [node]
+        while pth[-1] != src: pth.append(prev[pth[-1]])
+        pth = pth[::-1]
+        if len(pth) > 80: step = len(pth) / 80; pth = [pth[int(i * step)] for i in range(80)] + [pth[-1]]
+        for k, sdist in targets[node]:
+            s = SPR[k]; res.append([s[0], round(D[node] + sd + sdist), round(U[node]), round(dist(la, lo, s[1], s[2])), [[x, y] for x, y in pth]])
+    res.sort(key=lambda r: r[1]); return {"r": res[:3]}
+for p in todo:
+    try:
+        v = route1(p)
+    except Exception as e:
+        v = {"r": [], "err": str(e)[:100]}
+    v["d"] = TODAY; C[p] = v
 json.dump(C, open(CF, "w"), separators=(",", ":"))
 B = {}; R = {}
 for p in L:
@@ -153,4 +162,4 @@ for p in L:
         B[p] = [r[:4] for r in e["r"]]; R[p] = {r[0]: r[4] for r in e["r"]}
 DX = json.load(open(DJ)); DX["B"] = B; json.dump(DX, open(DJ, "w"), separators=(",", ":"), ensure_ascii=False)
 json.dump(R, open(os.path.join(HERE, "routes.json"), "w"), separators=(",", ":"))
-print(f"BYWATER {TODAY}: {len(B):,} listings reach a clear spring by water within {MAXR // 1000} km; areas failed {fails[0]}; {round(time.time() - t0)} s", flush=True)
+print(f"BYWATER {TODAY}: {len(B):,} listings reach a clear spring by water within {MAXR // 1000} km; flowline tiles failed {fails[0]}; {round(time.time() - t0)} s", flush=True)
