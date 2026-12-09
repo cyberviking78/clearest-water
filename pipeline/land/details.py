@@ -36,6 +36,14 @@ TAGS = [
     ("ct", "Cantilevered", r"\bcantilever\w*"),
     ("hs", "Built into the hillside", r"\bbuilt\s+into\s+(?:the\s+)?(?:hill|hillside|mountain|mountainside|rock|bluff|slope|landscape|earth)\b|\bearth[- ](?:sheltered|bermed|contact)\b|\bnestled\s+into\s+(?:the\s+)?(?:hill|hillside|mountainside|rock)\b|\bunderground\s+home\b"),
     ("og", "Off-grid", r"\boff[- ](?:the[- ])?grid\b"),
+    # water access, for the frontage check (frontage/frontage.py): frontage named outright, or access that is shared or deeded only
+    ("fw", "Frontage named", r"\b\d[\d,.]*\s*(?:ft|feet|foot|')\.?\s+(?:of\s+)?(?:private\s+|direct\s+|level\s+|sandy\s+|gentle\s+|deep\s+water\s+)?"
+                             r"(?:water\s?front(?:age)?|frontage|shore\s?line|shore\s?front|lake\s?front(?:age)?|river\s?front(?:age)?)\b"
+                             r"|\bprivate\s+(?:dock|boat\s+(?:dock|slip|house|ramp|launch)|beach|shoreline)\b"
+                             r"|\b(?:your|its)\s+own\s+(?:private\s+)?(?:dock|beach|shoreline|boat\s+(?:dock|ramp|slip|launch))\b"),
+    ("ac", "Shared or deeded water access", r"\bdeeded\s+(?:lake\s+|river\s+|water\s+|beach\s+|boat\s+|waterfront\s+)?(?:access|rights?|dock|slip|beach|lot)\b"
+                             r"|\b(?:shared|community|association|common|neighborhood)\s+(?:boat\s+)?(?:dock|beach|ramp|launch|slip|lake\s+access|waterfront|water\s+access|access\s+to\s+the\s+(?:lake|river))\b"
+                             r"|\blake\s+(?:rights|privileges)\b|\bdock\s+rights?\b|\bright\s+of\s+way\s+to\s+the\s+(?:lake|river|water)\b"),
 ]
 TAGRX = [(c, l, re.compile(p, re.I)) for c, l, p in TAGS]
 LABEL = {c: l for c, l, _ in TAGS}

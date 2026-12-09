@@ -1,0 +1,290 @@
+"""Water frontage: does a listing's own lot touch the lake, river or spring it is listed on?
+
+For every listing on the Property, Springs and Upscale tabs that is on or near the water, and every Wild Lakes listing on the
+shore, look up the lot (the parcel polygon at the listing's map point) in the state's public parcel map and measure the gap
+between the lot and the water's mapped outline (the same shorelines the on-the-water test uses):
+
+  3  frontage confirmed   the lot reaches the water (gap 15 m or less)
+  1  no frontage          the lot stops short of the water (the gap is kept, e.g. a road, a neighbour's lot or a common
+                          strip between it and the shore)
+  2  likely frontage      no parcel map here, but the agent marks it waterfront, the house is close to the shore and the
+                          description doesn't say the access is shared or deeded
+  0  not confirmed        no parcel map and too little evidence, or the map point fell on a different lot (the parcel's
+                          address doesn't match the listing's)
+
+Results are cached per listing (frontage/fr.json) and only new listings are looked up each day; a listing is looked up again
+after 60 days. Writes details.json "W" {property id: [code, gap m or null, lot acres or null, state]} and frontage/lots.json {property
+id: lot outline rings} for the site's lot view (served from the repository like the rest of pipeline/). Parcel services only answer from GitHub's runners, not from the Claude sandbox.
+Usage: python3 frontage/frontage.py [page.html]   (the page argument is ignored; kept for the refresh's step runner)"""
+import json, math, os, re, sys, time, threading, urllib.parse, urllib.request, warnings
+warnings.filterwarnings("ignore", category=DeprecationWarning)
+from concurrent.futures import ThreadPoolExecutor
+from shapely.geometry import Point, Polygon, MultiPolygon, shape, box
+from shapely.ops import transform, unary_union
+from shapely.validation import make_valid
+HERE = os.path.dirname(os.path.abspath(__file__)); PL = os.path.dirname(HERE); REPO = os.path.dirname(PL)
+TODAY = time.strftime("%Y-%m-%d", time.gmtime()); t0 = time.time()
+TOUCH = 15.0            # metres: a lot this close to the mapped shore reaches the water (maps and shorelines don't line up exactly)
+RECHECK = 60            # days before a listing is looked up again
+MAXAC = 5000            # ignore parcels larger than this (whole townships, public forest blocks)
+
+# ---- public statewide parcel maps (ArcGIS query endpoints). A state with two entries is tried in order.
+SRC = {
+    "FL": ["https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0"],
+    "TX": ["https://feature.geographic.texas.gov/arcgis/rest/services/Parcels/stratmap_land_parcels_48_most_recent/MapServer#identify"],
+    "AR": ["https://gis.arkansas.gov/arcgis/rest/services/FEATURESERVICES/Planning_Cadastre/FeatureServer/6"],
+    "WI": ["https://services3.arcgis.com/n6uYoouQZW75n5WI/ArcGIS/rest/services/Wisconsin_Statewide_Parcels_DB/FeatureServer/0",
+           "https://services3.arcgis.com/n6uYoouQZW75n5WI/arcgis/rest/services/Wisconsin_Statewide_Parcels/FeatureServer/0"],
+    "ME": ["https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/Parcels/FeatureServer/38",
+           "https://gis.maine.gov/mapservices/rest/services/mrs/Maine_Parcels_Unorganized_Territory/MapServer/0"],
+    "VT": ["https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_VTPARCELS_WM_NOCACHE_v2/FeatureServer/1"],
+    "NY": ["https://nysgeohub.ny.gov/arcgis/rest/services/Parcels/NYS_Tax_Parcels_Public/FeatureServer/1"],
+    "MN": ["https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/MapServer/1",
+           "https://enterprise.gisdata.mn.gov/aghost/rest/services/us_mn_state_mngeo/plan_parcels_open/FeatureServer/0"],
+    "MA": ["https://services1.arcgis.com/hGdibHYSPO59RG1h/arcgis/rest/services/Massachusetts_Property_Tax_Parcels/FeatureServer/0"],
+    "NH": ["https://granit24a.sr.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/1",
+           "https://granit24a.sr.unh.edu/hosting/rest/services/Hosted/CAD_ParcelMosaic/FeatureServer/0"],
+    "IN": ["https://gisdata.in.gov/server/rest/services/Hosted/Parcel_Boundaries_of_Indiana_Current/FeatureServer/0"],
+    "MT": ["https://gis.dnrc.mt.gov/arcgis/rest/services/DNRALL/Cadastral/FeatureServer/0"],
+}
+SRC = {k: v for k, v in SRC.items() if not os.environ.get("FR_STATES") or k in os.environ["FR_STATES"].split(",")}
+NAME = {"FL": "Florida statewide cadastral (FDOR)", "TX": "TxGIO StratMap parcels", "AR": "Arkansas GIS Office parcels",
+        "WI": "Wisconsin statewide parcels (SCO)", "ME": "Maine GeoLibrary parcels", "NC": "NC OneMap parcels", "VT": "VCGI parcels",
+        "NY": "NYS tax parcels (public counties)", "MN": "MnGeo open parcels (opt-in counties)", "MA": "MassGIS property tax parcels",
+        "NH": "NH parcel mosaic (GRANIT)", "IN": "IndianaMap parcels (IGIO)", "MT": "Montana cadastral (MSL/DOR)"}
+
+def get(url, tries=3, timeout=60):
+    err = None
+    for a in range(tries):
+        try:
+            return json.load(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "clearest-water/1.0"}), timeout=timeout))
+        except Exception as e:
+            err = e; time.sleep(3 * (a + 1))
+    raise err
+
+def rings_poly(g):
+    """ArcGIS rings -> shapely polygon (outer rings clockwise, holes counter-clockwise)"""
+    outs, holes = [], []
+    for r in g.get("rings", []):
+        if len(r) < 4: continue
+        a = sum((r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]) for i in range(len(r) - 1))
+        (outs if a < 0 else holes).append(Polygon(r))
+    if not outs: return None
+    p = unary_union([make_valid(o) for o in outs])
+    for h in holes: p = p.difference(make_valid(h))
+    return p if not p.is_empty else None
+
+LOCK = threading.Lock(); HOSTFAIL = {}
+def parcels(st, lon, lat, tol):
+    """parcel polygons (with attributes) at the point, or within tol metres of it"""
+    for url in SRC[st]:
+        host = urllib.parse.urlparse(url).netloc
+        if HOSTFAIL.get(host, 0) >= 8: continue           # a service that keeps failing today is skipped
+        d = tol / 111000
+        if url.endswith("#identify"):      # a map service that only answers identify quickly (Texas)
+            q = dict(geometry=f"{lon},{lat}", geometryType="esriGeometryPoint", sr=4326, layers="all:0", tolerance=max(1, int(tol / 3)) if tol else 0,
+                     mapExtent=f"{lon - .01},{lat - .01},{lon + .01},{lat + .01}", imageDisplay="600,600,96", returnGeometry="true", f="json")
+            try:
+                r = get(url.split("#")[0] + "/identify?" + urllib.parse.urlencode(q))
+            except Exception:
+                with LOCK: HOSTFAIL[host] = HOSTFAIL.get(host, 0) + 1
+                raise
+            out = [(rings_poly(x["geometry"]), x.get("attributes") or {}) for x in r.get("results", []) if x.get("geometry")]
+            out = [(g, a) for g, a in out if g is not None]
+            if out: return out
+            continue
+        geom = f"{lon},{lat}" if not tol else f"{lon - d / math.cos(math.radians(lat))},{lat - d},{lon + d / math.cos(math.radians(lat))},{lat + d}"
+        q = dict(f="json", geometry=geom, geometryType="esriGeometryEnvelope" if tol else "esriGeometryPoint", inSR=4326, outSR=4326,
+                 spatialRel="esriSpatialRelIntersects", outFields="*", returnGeometry="true")
+        try:
+            r = get(url + "/query?" + urllib.parse.urlencode(q))
+        except Exception:
+            with LOCK: HOSTFAIL[host] = HOSTFAIL.get(host, 0) + 1
+            raise
+        if "error" in r:
+            with LOCK: HOSTFAIL[host] = HOSTFAIL.get(host, 0) + 1
+            raise RuntimeError(str(r["error"])[:200])
+        out = [(rings_poly(f["geometry"]), f.get("attributes") or {}) for f in r.get("features", []) if f.get("geometry")]
+        out = [(g, a) for g, a in out if g is not None]
+        if out: return out
+    return []
+
+# ---- the listings to check: [pid, path, lat, lon, state, water key, mls flag, house metres from shore, tab]
+def pidOf(path): m = re.search(r"/home/(\d+)", path or ""); return m.group(1) if m else None
+P = json.load(open(os.path.join(PL, "props.json")))
+cands = {}
+def add(pid, path, lat, lon, st, wkey, mls, dist, tab):
+    if not pid or lat is None or lon is None: return
+    if pid not in cands: cands[pid] = [pid, path, lat, lon, st, wkey, mls, dist, tab]
+LS = json.load(open(os.path.join(PL, "listings.json")))
+for g, rows in LS.items():
+    for r in rows:
+        if r[1] in (0, 1):
+            st = (P[g][r[0]].get("st") or "FL") if g in ("FS", "SP") else g
+            add(pidOf(r[12]), r[12], r[16], r[17], st, ("shore", g, r[0]), bool(r[13]), r[11], "property")
+# Upscale: the same waters as the Property tab, found by state and name
+idx = {}
+for g, es in P.items():
+    for i, e in enumerate(es): idx.setdefault(((e.get("st") or g), e.get("n")), (g, i))
+try:
+    UP = json.load(open(os.path.join(PL, "up", "up.json")))
+    for r in UP["L"]:
+        if r[18] in (0, 2) and r[0] in ("l", "g", "r") and (r[2], r[1]) in idx:
+            add(pidOf(r[13]), r[13], r[16], r[17], r[2], ("shore",) + idx[(r[2], r[1])], bool(r[21]) if len(r) > 21 else False, r[12], "up")
+except Exception as e:
+    print("upscale listings not read:", e)
+# Wild Lakes: the lake outlines in wild/lakes_geom
+try:
+    ML = json.load(open(os.path.join(PL, "wild", "ml.json")))
+    for r in ML["L"]:
+        if r[18] == 0: add(pidOf(r[12]), r[12], r[15], r[16], r[9], ("wild", r[0]), False, r[11], "ml")
+except Exception as e:
+    print("wild lake listings not read:", e)
+
+# ---- water outlines
+SHORE = {}
+def water(wkey):
+    if wkey[0] == "shore":
+        g, i = wkey[1], wkey[2]
+        if g not in SHORE:
+            f = os.path.join(PL, "shore", f"{g}.json"); SHORE[g] = json.load(open(f)) if os.path.exists(f) else {}
+        e = SHORE[g].get(f"{g}_{i}")
+        return make_valid(shape(e["geom"])) if e and e.get("geom") else None
+    if wkey[0] == "wild":
+        # the lake's outline rides along in ml.json "K" (index 6): per ring, x and y at 1e5 then deltas
+        if "wild" not in SHORE: SHORE["wild"] = json.load(open(os.path.join(PL, "wild", "ml.json")))["K"]
+        rings = SHORE["wild"][wkey[1]][6] or []
+        polys = []
+        for r in rings:
+            x, y, pts = r[0], r[1], [(r[0] / 1e5, r[1] / 1e5)]
+            for j in range(2, len(r) - 1, 2):
+                x += r[j]; y += r[j + 1]; pts.append((x / 1e5, y / 1e5))
+            if len(pts) >= 4: polys.append(make_valid(Polygon(pts)))
+        return unary_union(polys) if polys else None
+    return None
+
+NHD = "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer"
+def hires(g, w, lat):
+    """the high-resolution NHD outline (waterbodies, layer 12; river areas, layer 9) of the same water near the lot: the shorelines
+    the on-the-water test uses are medium resolution and can sit tens of metres off the real bank"""
+    x0, y0, x1, y1 = g.bounds; d = 150 / 111000; dx = d / math.cos(math.radians(lat))
+    near = w.buffer(0.0015)
+    out = []
+    for lyr in (12, 9):
+        q = dict(f="json", geometry=f"{x0 - dx},{y0 - d},{x1 + dx},{y1 + d}", geometryType="esriGeometryEnvelope", inSR=4326, outSR=4326,
+                 spatialRel="esriSpatialRelIntersects", outFields="ftype", returnGeometry="true", geometryPrecision=6)
+        try:
+            r = get(f"{NHD}/{lyr}/query?" + urllib.parse.urlencode(q), tries=2)
+        except Exception:
+            continue
+        for f in r.get("features", []):
+            pg = rings_poly(f.get("geometry") or {})
+            if pg is not None and pg.intersects(near): out.append(pg)
+    return unary_union(out) if out else None
+
+def addr_ok(addr, attrs):
+    """True: an address in the parcel's attributes matches the listing's; False: it has addresses and none match; None: no address"""
+    m = re.match(r"\s*(\d+)\s+(.*)", addr or "")
+    if not m: return None
+    num, rest = m.group(1), [w for w in re.findall(r"[a-z]+", m.group(2).lower()) if w not in ("n", "s", "e", "w", "rd", "road", "dr", "ln", "st", "ave", "way", "ct", "hwy", "trl", "cir", "pl", "drive", "lane", "street")]
+    seen = False
+    for k, v in attrs.items():
+        if not isinstance(v, str) or not re.search(r"(addr|adr|site|situs|loc|prop|street|phy|address)", k, re.I): continue
+        if not re.match(r"\s*\d+\s+\w", v): continue
+        seen = True
+        if re.match(rf"\s*0*{num}\b", v) and (not rest or rest[0] in v.lower()): return True
+    return False if seen else None
+
+def acres(g, lat):
+    kx, ky = 111320 * math.cos(math.radians(lat)), 110540
+    return round(transform(lambda x, y, z=None: (x * kx, y * ky), g).area / 4046.86, 2)
+
+def check(c):
+    pid, path, lat, lon, st, wkey, mls, dist, tab = c
+    if st not in SRC: return None
+    try:
+        fs = parcels(st, lon, lat, 0); near = False
+        if not fs: fs = parcels(st, lon, lat, 25); near = True
+    except Exception as e:
+        return dict(err=str(e)[:120])
+    pt = Point(lon, lat)
+    kx, ky = 111320 * math.cos(math.radians(lat)), 110540
+    proj = lambda x, y, z=None: ((x - lon) * kx, (y - lat) * ky)
+    cand = []
+    for g, a in fs:
+        ac = acres(g, lat)
+        if ac > MAXAC: continue
+        cand.append((0 if g.contains(pt) else transform(proj, g).distance(Point(0, 0)), ac, g, a))
+    if not cand: return dict(none=1)
+    cand.sort(key=lambda x: (x[0], x[1]))
+    dpt, ac, g, a = cand[0]
+    if dpt > 25: return dict(none=1)
+    w = water(wkey)
+    if w is None: return dict(nowater=1)
+    gp = transform(proj, g); gap = gp.distance(transform(proj, w)); hr = None
+    if gap > TOUCH and gap <= 150:          # close but not touching: measure against the high-resolution outline too
+        hw = hires(g, w, lat)
+        if hw is not None: hr = round(gp.distance(transform(proj, hw)), 1); gap = min(gap, hr)
+    adr = None
+    try:
+        adr = addr_ok(path.split("/")[3].replace("-", " "), a)
+    except Exception:
+        pass
+    gs = g.simplify(0.00001)
+    poly = [[[round(x, 6), round(y, 6)] for x, y in ring.exterior.coords] for ring in (gs.geoms if hasattr(gs, "geoms") else [gs]) if hasattr(ring, "exterior")]
+    return dict(gap=round(gap, 1), hr=hr, acres=ac, addr=adr, near=near or dpt > 0, poly=poly)
+
+# ---- cache
+CF = os.path.join(HERE, "fr.json")
+C = json.load(open(CF)) if os.path.exists(CF) else {}
+def stale(pid):
+    e = C.get(pid)
+    if not e or "err" in e: return True
+    return (time.mktime(time.strptime(TODAY, "%Y-%m-%d")) - time.mktime(time.strptime(e["d"], "%Y-%m-%d"))) / 86400 > RECHECK
+todo = [c for c in cands.values() if c[4] in SRC and stale(c[0])]
+lim = int(os.environ.get("FR_LIMIT", "0") or 0)
+if lim: todo = todo[:lim]
+print(f"frontage: {len(cands):,} water listings, {sum(1 for c in cands.values() if c[4] in SRC):,} in states with parcel maps; looking up {len(todo):,}", flush=True)
+done = [0]
+def work(c):
+    r = check(c)
+    with LOCK:
+        done[0] += 1
+        if r is not None: r["d"] = TODAY; C[c[0]] = r
+        if done[0] % 200 == 0: print(f"  {done[0]:,}/{len(todo):,} {round(time.time() - t0)} s", flush=True)
+with ThreadPoolExecutor(int(os.environ.get("FR_THREADS", "10"))) as ex: list(ex.map(work, todo))
+json.dump(C, open(CF, "w"), separators=(",", ":"))
+
+# ---- description evidence (details.json tags: "fw" frontage named, "ac" shared or deeded access only)
+DJ = os.path.join(REPO, "details.json")
+DX = json.load(open(DJ)) if os.path.exists(DJ) else {}
+def tags(pid):
+    d = (DX.get("D") or {}).get(pid)
+    return set((d[4] or "").split(",")) if d and len(d) > 4 else set()
+
+W = {}; LOTS = {}; stat = {}
+for pid, c in cands.items():
+    pid_, path, lat, lon, st, wkey, mls, dist, tab = c
+    e = C.get(pid); tg = tags(pid)
+    if e and "gap" in e:
+        if e.get("addr") is False: code = 0
+        else: code = 3 if e["gap"] <= TOUCH else 1
+        W[pid] = [code, round(e["gap"]), e.get("acres"), st]
+        if e.get("poly"): LOTS[pid] = e["poly"]
+    else:
+        likely = ("fw" in tg) or (mls and dist is not None and dist <= 75)
+        code = 2 if likely and "ac" not in tg else 0
+        W[pid] = [code, None, None, st if st in SRC else ""]
+    stat[W[pid][0]] = stat.get(W[pid][0], 0) + 1
+DX["W"] = W; DX["Wsrc"] = {k: NAME[k] for k in SRC}
+json.dump(DX, open(DJ, "w"), separators=(",", ":"), ensure_ascii=False)
+json.dump(LOTS, open(os.path.join(HERE, "lots.json"), "w"), separators=(",", ":"))
+errs = sum(1 for c in cands.values() if "err" in (C.get(c[0]) or {}))
+bys = {}
+for pid, c in cands.items():
+    e = C.get(pid) or {}; k = "gap" if "gap" in e else "err" if "err" in e else "none" if ("none" in e or "nowater" in e) else "skip"
+    bys.setdefault(c[4], {}).setdefault(k, 0); bys[c[4]][k] += 1
+print("by state (looked up / errors / no parcel):", {k: (v.get("gap", 0), v.get("err", 0), v.get("none", 0)) for k, v in sorted(bys.items()) if k in SRC})
+print(f"FRONTAGE {TODAY}: {len(W):,} water listings; frontage confirmed {stat.get(3, 0):,}, likely {stat.get(2, 0):,}, "
+      f"no frontage {stat.get(1, 0):,}, not confirmed {stat.get(0, 0):,}; lookups failed {errs:,}; failing services {[h for h, n in HOSTFAIL.items() if n >= 8]}; "
+      f"{round(time.time() - t0)} s", flush=True)
