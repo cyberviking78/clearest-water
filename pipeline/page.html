@@ -1053,7 +1053,7 @@ details.sat summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--la
 .dxc.ls{background:var(--land-map);color:#141a00}
 button.dxc{font-family:inherit;border:0;line-height:inherit;cursor:pointer}
 .dxc.wf3{background:var(--lake);color:#fff} .dxc.wf2{background:var(--lake-soft);color:var(--lake)}
-.dxc.wf1{background:var(--warn-soft);color:var(--warn)} .dxc.wb{background:#d9f1fb;color:#0b5c7a} .dxc.rt{background:#ffe9d6;color:#9a4a00} .dxc.wf0{background:var(--none-soft);color:var(--none)}
+.dxc.wf1{background:var(--warn-soft);color:var(--warn)} .dxc.wb{background:#d9f1fb;color:#0b5c7a} .dxc.wb0{background:var(--none-soft);color:var(--none)} .dxc.rt{background:#ffe9d6;color:#9a4a00} .dxc.wf0{background:var(--none-soft);color:var(--none)}
 .toggle.wacc select{font:inherit;font-size:13px;margin-left:6px}
 #lotbox{position:fixed;inset:0;z-index:3000} #lotbox[hidden]{display:none}
 #lotbox .bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
@@ -3143,8 +3143,10 @@ function wfChip(p){const w=wfRec(p); if(!w)return"";
    current, straight-line metres], ...]}, routes in pipeline/frontage/routes.json */
 function wbMi(m){return m<400?Math.round(m*3.281/10)*10+" ft":(m/1609.34).toFixed(m<16093?1:0)+" mi"}
 function wbDir(r){const f=r[1]?r[2]/r[1]:0; return f>=.8?"upstream":f<=.2?"downstream":"up and down the network"}
-function wbChip(p){const B=DX&&DX.B&&DX.B[p]; if(!B||!B.length)return""; const r=B[0];
-  return `<button type="button" class="dxc wb" data-lot="${p}" data-spr="${esc(r[0])}" title="${esc(B.map(x=>`${x[0]}: ${wbMi(x[1])} by water, ${wbDir(x)} (${wbMi(x[3])} in a straight line)`).join("; "))}. Along USGS high-resolution flowlines; it doesn't know dams, shallows or closures. Tap to see the route.">${esc(r[0])} · ${wbMi(r[1])} by water${wbDir(r)==="upstream"?" ↑":wbDir(r)==="downstream"?" ↓":""}</button>`}
+function wbChip(p){const B=DX&&DX.B&&DX.B[p]; if(!B||!B.length)return""; const r=B[0], others=B.filter(x=>x!==r&&x[1]!=null);
+  const also=others.length?` Also by water: ${others.map(x=>`${x[0]} ${wbMi(x[1])} ${wbDir(x)}`).join("; ")}.`:"";
+  if(r[1]==null)return `<span class="dxc wb0" title="USGS's mapped streams and rivers don't connect this lot's water to ${esc(r[0])} within 15 miles: canals, tidal marsh and small spring runs are often unmapped, so check the satellite view. ${wbMi(r[3])} in a straight line.${esc(also)}">${esc(r[0])} · no water route mapped</span>`;
+  return `<button type="button" class="dxc wb" data-lot="${p}" data-spr="${esc(r[0])}" title="${esc(r[0])}: ${wbMi(r[1])} by water, ${wbDir(r)} (${wbMi(r[3])} in a straight line), along USGS high-resolution flowlines; it doesn't know dams, shallows or closures.${esc(also)} Tap to see the route.">${esc(r[0])} · ${wbMi(r[1])} by water${wbDir(r)==="upstream"?" ↑":wbDir(r)==="downstream"?" ↓":""}</button>`}
 /* first among the listing's badges, in the lists and the map popups */
 {const c0=dxChips; dxChips=function(p,wl){const c=c0(p,wl), f=wfChip(p)+wbChip(p); return f?(c?c.replace('<span class="dxt">',`<span class="dxt">${f}`):`<span class="dxt">${f}</span>`):c}}
 /* the lot view: the lot's outline over satellite imagery */

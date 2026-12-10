@@ -17,7 +17,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); PL = os.path.dirname(HERE); REPO = os.path.dirname(PL)
 TODAY = time.strftime("%Y-%m-%d", time.gmtime()); t0 = time.time()
 NHD = "https://hydro.nationalmap.gov/arcgis/rest/services/nhd/MapServer"
-NEAR = 15000; MAXR = 25000; SNAP = 800; RECHECK = 120
+NEAR = 15000; MAXR = 25000; SNAP = 1000; RECHECK = 120
 SKIP = {56600, 56700, 42800, 42801, 42802, 42803, 42804, 42805, 42806, 42807, 42808, 42809, 42810, 42811, 42812, 42813, 42814, 42815, 42816}   # coastline, shoreline, pipelines
 
 def get(url, data):
@@ -53,6 +53,8 @@ SPR = []
 for g, es in P.items():
     for i, e in enumerate(es):
         if e.get("t") == "spring" and e.get("lat") is not None: SPR.append((e["n"], e["lat"], e["lon"], g, i))
+SPK = {(s[3], s[4]): k for k, s in enumerate(SPR)}
+PRIM = {}        # property id -> the spring the listing is filed under on the Springs tab (routed first, and shown first)
 def pidOf(p): m = re.search(r"/home/(\d+)", p or ""); return m.group(1) if m else None
 DJ = os.path.join(REPO, "details.json"); DX = json.load(open(DJ))
 W = DX.get("W") or {}
@@ -62,6 +64,7 @@ for g, rows in LS.items():
     for r in rows:
         p = pidOf(r[12])
         c = W.get(p, [0])[0]     # frontage confirmed or likely; on a spring's own shore only when no parcel map could say (not "no frontage")
+        if p and (g, r[0]) in SPK: PRIM[p] = SPK[(g, r[0])]
         if p and r[16] is not None and (c in (2, 3) or (c == 0 and g in ("FS", "SP") and r[1] == 0)): L[p] = (r[16], r[17])
 for f, li, la, lo, ok in (("up/up.json", 13, 16, 17, lambda r: r[18] in (0, 2)), ("wild/ml.json", 12, 15, 16, lambda r: r[18] == 0)):
     try:
@@ -75,8 +78,8 @@ def dist(a, b, c, d):
 
 CF = os.path.join(HERE, "bywater.json"); C = json.load(open(CF)) if os.path.exists(CF) else {}
 def fresh(p):
-    e = C.get(p); return e and "r" in e and (time.mktime(time.strptime(TODAY, "%Y-%m-%d")) - time.mktime(time.strptime(e["d"], "%Y-%m-%d"))) / 86400 <= RECHECK
-todo = {p: v for p, v in L.items() if not fresh(p) and any(dist(v[0], v[1], s[1], s[2]) <= NEAR for s in SPR)}
+    e = C.get(p); return e and "r" in e and e.get("v") == 2 and (time.mktime(time.strptime(TODAY, "%Y-%m-%d")) - time.mktime(time.strptime(e["d"], "%Y-%m-%d"))) / 86400 <= RECHECK
+todo = {p: v for p, v in L.items() if not fresh(p) and (p in PRIM or any(dist(v[0], v[1], s[1], s[2]) <= NEAR for s in SPR))}
 lim = int(os.environ.get("BW_LIMIT", "0") or 0)
 if lim: todo = dict(list(todo.items())[:lim])
 # each listing with its nearest springs (up to three within 15 km); the flowlines are fetched by 0.05-degree tile, once
@@ -84,7 +87,9 @@ TS = 0.05
 pairs = {}
 for p, (la, lo) in todo.items():
     near = sorted((dist(la, lo, s[1], s[2]), k) for k, s in enumerate(SPR))
-    pairs[p] = [k for d, k in near[:3] if d <= NEAR]
+    ks = [k for d, k in near[:3] if d <= NEAR]
+    if p in PRIM: ks = [PRIM[p]] + [k for k in ks if k != PRIM[p]][:2]      # the listing's own spring first, whatever its distance
+    pairs[p] = ks
 need = set()
 for p, ks in pairs.items():
     la, lo = L[p]
@@ -126,7 +131,9 @@ def snap(la, lo):
     return nodes[idx[i]], float(d[i])
 def route1(p):
     la, lo = L[p]; src, sd = snap(la, lo)
-    if src is None or sd > SNAP: return {"r": [], "snap": round(sd) if sd < 1e8 else None}
+    if src is None or sd > SNAP:
+        pk = PRIM.get(p); s = SPR[pk] if pk is not None else None
+        return {"r": [[s[0], None, None, round(dist(la, lo, s[1], s[2])), []]] if s else [], "snap": round(sd) if sd < 1e8 else None, "v": 2}
     targets = {}
     for k in pairs[p]:
         n, d = snap(SPR[k][1], SPR[k][2])
@@ -148,19 +155,28 @@ def route1(p):
         if len(pth) > 80: step = len(pth) / 80; pth = [pth[int(i * step)] for i in range(80)] + [pth[-1]]
         for k, sdist in targets[node]:
             s = SPR[k]; res.append([s[0], round(D[node] + sd + sdist), round(U[node]), round(dist(la, lo, s[1], s[2])), [[x, y] for x, y in pth]])
-    res.sort(key=lambda r: r[1]); return {"r": res[:3]}
+    res.sort(key=lambda r: r[1])
+    pk = PRIM.get(p)
+    if pk is not None:
+        own = [r for r in res if r[0] == SPR[pk][0]]
+        if own: res = own + [r for r in res if r[0] != SPR[pk][0]]
+        else:      # no way by water found to the listing's own spring: say so first (null distance), then any others
+            s = SPR[pk]; res = [[s[0], None, None, round(dist(la, lo, s[1], s[2])), []]] + res
+    return {"r": res[:3], "v": 2}
 for p in todo:
     try:
         v = route1(p)
     except Exception as e:
         v = {"r": [], "err": str(e)[:100]}
-    v["d"] = TODAY; C[p] = v
+    v["d"] = TODAY; v["v"] = 2; C[p] = v
 json.dump(C, open(CF, "w"), separators=(",", ":"))
 B = {}; R = {}
 for p in L:
     e = C.get(p)
     if e and e.get("r"):
-        B[p] = [r[:4] for r in e["r"]]; R[p] = {r[0]: r[4] for r in e["r"]}
+        B[p] = [r[:4] for r in e["r"]]; R[p] = {r[0]: r[4] for r in e["r"] if r[4]}
 DX = json.load(open(DJ)); DX["B"] = B; json.dump(DX, open(DJ, "w"), separators=(",", ":"), ensure_ascii=False)
 json.dump(R, open(os.path.join(HERE, "routes.json"), "w"), separators=(",", ":"))
-print(f"BYWATER {TODAY}: {len(B):,} listings reach a clear spring by water within {MAXR // 1000} km; flowline tiles failed {fails[0]}; {round(time.time() - t0)} s", flush=True)
+nown = sum(1 for p, b in B.items() if p in PRIM and b and b[0][1] is not None)
+print(f"  listings filed under a spring: {sum(1 for p in B if p in PRIM):,}; {nown:,} reach their own spring by water", flush=True)
+print(f"BYWATER {TODAY}: {sum(1 for b in B.values() if any(r[1] is not None for r in b)):,} listings reach a clear spring by water within {MAXR // 1000} km; flowline tiles failed {fails[0]}; {round(time.time() - t0)} s", flush=True)

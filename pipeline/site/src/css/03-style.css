@@ -972,7 +972,7 @@ details.sat summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--la
 .dxc.ls{background:var(--land-map);color:#141a00}
 button.dxc{font-family:inherit;border:0;line-height:inherit;cursor:pointer}
 .dxc.wf3{background:var(--lake);color:#fff} .dxc.wf2{background:var(--lake-soft);color:var(--lake)}
-.dxc.wf1{background:var(--warn-soft);color:var(--warn)} .dxc.wb{background:#d9f1fb;color:#0b5c7a} .dxc.rt{background:#ffe9d6;color:#9a4a00} .dxc.wf0{background:var(--none-soft);color:var(--none)}
+.dxc.wf1{background:var(--warn-soft);color:var(--warn)} .dxc.wb{background:#d9f1fb;color:#0b5c7a} .dxc.wb0{background:var(--none-soft);color:var(--none)} .dxc.rt{background:#ffe9d6;color:#9a4a00} .dxc.wf0{background:var(--none-soft);color:var(--none)}
 .toggle.wacc select{font:inherit;font-size:13px;margin-left:6px}
 #lotbox{position:fixed;inset:0;z-index:3000} #lotbox[hidden]{display:none}
 #lotbox .bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
