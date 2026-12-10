@@ -217,7 +217,6 @@ def measure(g, wkey, lat, lon):
     proj = lambda x, y, z=None: ((x - lon) * kx, (y - lat) * ky)
     gc = transform(proj, g).distance(transform(proj, w))
     out = dict(gc=round(gc, 1), v=4, hr=None)
-    if gc > 400: out["gap"] = round(gc, 1); return out
     kind = wkind(wkey)
     for d in (TOUCH, NEAR, 100):
         r = hr_within(g, d, kind)
