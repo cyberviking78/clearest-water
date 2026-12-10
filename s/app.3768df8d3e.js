@@ -1759,7 +1759,7 @@ function wfChip(p){const w=wfRec(p); if(!w)return"";
   return `<span class="dxc wf0" title="${w[3]?"The listing's map point fell on a lot whose address doesn't match the listing's, so the lot couldn't be checked.":"No public parcel map for this state, and the listing doesn't say enough to tell."}">Frontage not confirmed</span>`}
 /* springs by water (pipeline/frontage/bywater.py): details.json "B" {property id: [[spring, metres by water, metres against the
    current, straight-line metres], ...]}, routes in pipeline/frontage/routes.json */
-function wbMi(m){return m<1609?Math.round(m*3.281/50)*50+" ft":(m/1609.34).toFixed(m<16093?1:0)+" mi"}
+function wbMi(m){return m<400?Math.round(m*3.281/10)*10+" ft":(m/1609.34).toFixed(m<16093?1:0)+" mi"}
 function wbDir(r){const f=r[1]?r[2]/r[1]:0; return f>=.8?"upstream":f<=.2?"downstream":"up and down the network"}
 function wbChip(p){const B=DX&&DX.B&&DX.B[p]; if(!B||!B.length)return""; const r=B[0];
   return `<button type="button" class="dxc wb" data-lot="${p}" data-spr="${esc(r[0])}" title="${esc(B.map(x=>`${x[0]}: ${wbMi(x[1])} by water, ${wbDir(x)} (${wbMi(x[3])} in a straight line)`).join("; "))}. Along USGS high-resolution flowlines; it doesn't know dams, shallows or closures. Tap to see the route.">${esc(r[0])} · ${wbMi(r[1])} by water${wbDir(r)==="upstream"?" ↑":wbDir(r)==="downstream"?" ↓":""}</button>`}
@@ -1809,7 +1809,7 @@ try{if(!/[?&]wacc=/.test(location.search)){const v=localStorage.getItem("secchi-
 const MBX_TOKEN="pk.eyJ1IjoiY2hhZC1jb25uZWxsIiwiYSI6ImNteGdrNWZyeDA1dW8zMG9kNDZ5c2xneXAifQ.qD_5RDf72z7uBKsmJGrmQw";
 function rtHome(p){const f=(o,pi,la)=>{if(!o||!Array.isArray(o.L))return null; const x=o.L.find(r=>pidOf(r[pi])===p); return x?[x[la],x[la+1]]:null};
   return (typeof TR!=="undefined"&&f(TR,11,15))||(typeof CT!=="undefined"&&f(CT,12,16))||null}
-function rtKm(m){return m<1609?Math.round(m*3.281/50)*50+" ft":(m/1609.34).toFixed(1)+" mi"}
+function rtKm(m){return m<400?Math.round(m*3.281/10)*10+" ft":(m/1609.34).toFixed(1)+" mi"}
 function rtLine(a,b){const k=Math.cos((a[0]+b[0])/2*Math.PI/180)*111320; return Math.hypot((a[1]-b[1])*k,(a[0]-b[0])*110540)}
 {const c0=dxChips; dxChips=function(p,wl){const c=c0(p,wl); if(mode!=="trails"&&mode!=="cities")return c;
   const b=`<button type="button" class="dxc rt" data-ride="${p}" title="The way by bike from the house to the trail, along roads and paths">Ride to the trail</button>`;

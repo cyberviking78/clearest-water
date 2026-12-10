@@ -61,7 +61,8 @@ LS = json.load(open(os.path.join(PL, "listings.json")))
 for g, rows in LS.items():
     for r in rows:
         p = pidOf(r[12])
-        if p and r[16] is not None and (W.get(p, [0])[0] in (2, 3) or (g in ("FS", "SP") and r[1] == 0)): L[p] = (r[16], r[17])
+        c = W.get(p, [0])[0]     # frontage confirmed or likely; on a spring's own shore only when no parcel map could say (not "no frontage")
+        if p and r[16] is not None and (c in (2, 3) or (c == 0 and g in ("FS", "SP") and r[1] == 0)): L[p] = (r[16], r[17])
 for f, li, la, lo, ok in (("up/up.json", 13, 16, 17, lambda r: r[18] in (0, 2)), ("wild/ml.json", 12, 15, 16, lambda r: r[18] == 0)):
     try:
         for r in json.load(open(os.path.join(PL, f)))["L"]:
