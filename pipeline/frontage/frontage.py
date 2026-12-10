@@ -190,13 +190,14 @@ def post(url, q, timeout=30):
     raise err
 # the high-resolution NHD water, asked by count only: does any of it lie within d metres of the lot? The server buffers the lot;
 # nothing but a number comes back, so a big lake's outline never has to be downloaded.
-HRQ = {"lake": [(12, "areasqkm>=0.02")], "spring": [(12, "areasqkm>=0.002"), (6, "fcode IN (46000,46003,46006,46007)")],
-       "river": [(9, "1=1"), (6, "fcode IN (46000,46003,46006,46007)")]}
+# every kind of water is asked of all three layers: a lake listing can face a river, and a spring listing usually faces the run or
+# the river below it (the Suwannee, the Santa Fe), which NHD maps as a river area (layer 9) as well as a line (layer 6)
+HRQ = [(12, "areasqkm>=0.004"), (9, "1=1"), (6, "fcode IN (46000,46003,46006,46007)")]
 def hr_within(g, d, kind):
     rings = [[list(map(float, xy)) for xy in r.exterior.coords] for r in (g.geoms if hasattr(g, "geoms") else [g]) if hasattr(r, "exterior")]
     geom = json.dumps({"rings": rings, "spatialReference": {"wkid": 4326}})
     n, ok = 0, 0
-    for lyr, where in HRQ.get(kind, HRQ["lake"]):
+    for lyr, where in HRQ:
         dd = d + (10 if lyr == 6 else 0)        # a river line is the middle of the channel: its bank is about 10 m out
         q = dict(f="json", where=where, geometry=geom, geometryType="esriGeometryPolygon", inSR=4326, spatialRel="esriSpatialRelIntersects",
                  distance=dd, units="esriSRUnit_Meter", returnCountOnly="true")
@@ -215,7 +216,7 @@ def measure(g, wkey, lat, lon):
     kx, ky = 111320 * math.cos(math.radians(lat)), 110540
     proj = lambda x, y, z=None: ((x - lon) * kx, (y - lat) * ky)
     gc = transform(proj, g).distance(transform(proj, w))
-    out = dict(gc=round(gc, 1), v=3, hr=None)
+    out = dict(gc=round(gc, 1), v=4, hr=None)
     if gc > 400: out["gap"] = round(gc, 1); return out
     kind = wkind(wkey)
     for d in (TOUCH, NEAR, 100):
@@ -305,7 +306,7 @@ def remeasure(pid):
         return
     if m:
         with LOCK: e.update(m)
-redo = [p for p in cands if p in C and C[p].get("poly") and C[p].get("v") != 3]
+redo = [p for p in cands if p in C and C[p].get("poly") and C[p].get("v") != 4]
 if lim: redo = redo[:lim]
 if redo:
     print(f"  measuring {len(redo):,} earlier lots against the high-resolution shore", flush=True)
@@ -325,7 +326,7 @@ for pid, c in cands.items():
     e = C.get(pid); tg = tags(pid)
     if e and "gap" in e:
         if e.get("addr") is False: code = 0
-        elif e.get("v") != 3 and e["gap"] > TOUCH: code = 0      # not yet measured against the high-resolution shore: no verdict
+        elif e.get("v") != 4 and e["gap"] > TOUCH: code = 0      # not yet measured against the high-resolution shore: no verdict
         else: code = 3 if e["gap"] <= TOUCH else 2 if e["gap"] <= NEAR else 1
         W[pid] = [code, round(e["gap"]), e.get("acres"), st]
         if e.get("poly"): LOTS[pid] = e["poly"]
@@ -343,7 +344,7 @@ for pid, c in cands.items():
     e = C.get(pid) or {}; k = "gap" if "gap" in e else "err" if "err" in e else "none" if ("none" in e or "nowater" in e) else "skip"
     bys.setdefault(c[4], {}).setdefault(k, 0); bys[c[4]][k] += 1
 print("by state (looked up / errors / no parcel):", {k: (v.get("gap", 0), v.get("err", 0), v.get("none", 0)) for k, v in sorted(bys.items()) if k in SRC})
-left = sum(1 for p in cands if p in C and C[p].get("poly") and C[p].get("v") != 3)
+left = sum(1 for p in cands if p in C and C[p].get("poly") and C[p].get("v") != 4)
 hrn = sum(1 for p in cands if p in C and C[p].get("hr") is not None)
 print(f"  high-resolution shore: {hrn:,} lots measured against it; {left:,} still to measure (next run)", flush=True)
 print(f"FRONTAGE {TODAY}: {len(W):,} water listings; frontage confirmed {stat.get(3, 0):,}, likely {stat.get(2, 0):,}, "
