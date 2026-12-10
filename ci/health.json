@@ -1,26 +1,24 @@
 {
- "date": "2026-12-09",
- "ok": false,
- "problems": [
-  "The explore step failed (AssertionError: 0x:   <label class=\"toggle\" data-mode=\"property springs heads trails cities og rf ml oc up lan); its tab kept the previous data."
- ],
+ "date": "2026-12-10",
+ "ok": true,
+ "problems": [],
  "notes": [],
  "metrics": {
-  "date": "2026-12-09",
-  "homes": 251482,
+  "date": "2026-12-10",
+  "homes": 252295,
   "searches": 27382,
   "rows_without_details": 0,
   "photos": 0.998,
-  "descriptions": 0.948,
+  "descriptions": 0.949,
   "prices": 1.0,
   "sizes": 0.987,
-  "landscape": 1461,
+  "landscape": 1456,
   "checks_pending": {
    "n": 0,
    "r": 0,
    "e": 0,
    "f": 0,
-   "p": 0,
+   "p": 335,
    "w": 0,
    "b": 0
   },
