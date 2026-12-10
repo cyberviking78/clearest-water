@@ -25,7 +25,7 @@ function wbChip(p){const B=DX&&DX.B&&DX.B[p]; if(!B||!B.length)return""; const r
 {const c0=dxChips; dxChips=function(p,wl){const c=c0(p,wl), f=wfChip(p)+wbChip(p); return f?(c?c.replace('<span class="dxt">',`<span class="dxt">${f}`):`<span class="dxt">${f}</span>`):c}}
 /* the lot view: the lot's outline over satellite imagery */
 const WFF={};
-function wfFile(n){if(!WFF[n])WFF[n]=(typeof fetch==="function"?fetch(`pipeline/frontage/${n}.json`).then(r=>r.ok?r.json():{}):Promise.resolve({})).catch(()=>({})); return WFF[n]}
+function wfFile(n){if(!WFF[n])WFF[n]=(typeof fetch==="function"?fetch(`pipeline/frontage/${n}.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():{}):Promise.resolve({})).catch(()=>({})); return WFF[n]}
 const WLV={map:null,layer:null};
 function wfOpen(p,spr,blank){if(typeof L==="undefined")return; const w=wfRec(p), B=(DX&&DX.B&&DX.B[p])||[];
   let bx=document.getElementById("lotbox");

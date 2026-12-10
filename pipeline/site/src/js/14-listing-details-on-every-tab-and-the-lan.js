@@ -63,7 +63,7 @@ document.addEventListener("toggle",e=>{if(DX&&e.target.open&&e.target.tagName===
 let dxPend=false;
 new MutationObserver(()=>{if(DX&&!dxPend){dxPend=true;requestAnimationFrame(()=>{dxPend=false;dxDecorate(document.getElementById("list"))})}}).observe(document.getElementById("list"),{childList:true,subtree:true});
 function dxLoad(){if(typeof fetch!=="function")return;
-  fetch("details.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DX=d; if(document.getElementById("hidemf").checked||document.getElementById("hideflood").checked||(document.getElementById("wacc")||{}).value){mfApply(); render()}
+  fetch("details.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DX=d; if(document.getElementById("hidemf").checked||document.getElementById("hideflood").checked||(document.getElementById("wacc")||{}).value){mfApply(); render()}
     else{dxDecorate(document.getElementById("list")); if(mode==="land"||mode==="explore")render()}}).catch(()=>{})}
 setTimeout(dxLoad,300);
 /* Landscape tab */
