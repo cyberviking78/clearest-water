@@ -179,63 +179,50 @@ def wkind(wkey):
     if wkey[0] == "wild": return "lake"
     try: return P[wkey[1]][wkey[2]].get("t") or "lake"
     except Exception: return "lake"
-def hires(g, lat, kind="lake"):
-    """the high-resolution NHD water near the lot: waterbodies (layer 12) and river areas (layer 9) as polygons, and streams and
-    rivers (layer 6) as lines. The shorelines the on-the-water test uses are medium resolution and can sit tens of metres off the
-    real bank. Geometry comes back generalized to about a metre, so a big lake's outline doesn't overwhelm the query."""
-    x0, y0, x1, y1 = g.bounds; d = 200 / 111000; dx = d / math.cos(math.radians(lat))
-    polys, lines, ok = [], [], 0
-    for lyr in {"lake": (12,), "river": (9, 6), "spring": (12, 6)}.get(kind, (12, 9, 6)):
-        q = dict(f="json", geometry=f"{x0 - dx},{y0 - d},{x1 + dx},{y1 + d}", geometryType="esriGeometryEnvelope", inSR=4326, outSR=4326,
-                 spatialRel="esriSpatialRelIntersects", outFields="fcode", returnGeometry="true", geometryPrecision=6, maxAllowableOffset=0.00001)
-        if lyr == 6: q["where"] = "fcode IN (46000,46003,46006,46007,33600,33601,33603)"
-        try:
-            r = post(f"{NHD}/{lyr}/query", q)
-        except Exception:
-            continue
-        if "error" in r: continue
-        ok += 1
-        for f in r.get("features", []):
-            gm = f.get("geometry") or {}
-            if "rings" in gm:
-                pg = rings_poly(gm)
-                if pg is not None: polys.append(pg)
-            elif "paths" in gm:
-                from shapely.geometry import LineString
-                lines += [LineString(pth) for pth in gm["paths"] if len(pth) > 1]
-    return polys, lines, ok
-def post(url, q):
+def post(url, q, timeout=30):
     err = None
     for a in range(2):
         try:
             req = urllib.request.Request(url, urllib.parse.urlencode(q).encode(), {"User-Agent": "clearest-water/1.0", "Content-Type": "application/x-www-form-urlencoded"})
-            return json.load(urllib.request.urlopen(req, timeout=40))
+            return json.load(urllib.request.urlopen(req, timeout=timeout))
         except Exception as e:
-            err = e; time.sleep(3)
+            err = e; time.sleep(2)
     raise err
+# the high-resolution NHD water, asked by count only: does any of it lie within d metres of the lot? The server buffers the lot;
+# nothing but a number comes back, so a big lake's outline never has to be downloaded.
+HRQ = {"lake": [(12, "areasqkm>=0.02")], "spring": [(12, "areasqkm>=0.002"), (6, "fcode IN (46000,46003,46006,46007)")],
+       "river": [(9, "1=1"), (6, "fcode IN (46000,46003,46006,46007)")]}
+def hr_within(g, d, kind):
+    rings = [[list(map(float, xy)) for xy in r.exterior.coords] for r in (g.geoms if hasattr(g, "geoms") else [g]) if hasattr(r, "exterior")]
+    geom = json.dumps({"rings": rings, "spatialReference": {"wkid": 4326}})
+    n, ok = 0, 0
+    for lyr, where in HRQ.get(kind, HRQ["lake"]):
+        dd = d + (10 if lyr == 6 else 0)        # a river line is the middle of the channel: its bank is about 10 m out
+        q = dict(f="json", where=where, geometry=geom, geometryType="esriGeometryPolygon", inSR=4326, spatialRel="esriSpatialRelIntersects",
+                 distance=dd, units="esriSRUnit_Meter", returnCountOnly="true")
+        try:
+            r = post(f"{NHD}/{lyr}/query", q)
+        except Exception:
+            continue
+        if "error" in r or "count" not in r: continue
+        ok += 1; n += r["count"]
+    return (n > 0) if ok else None
 def measure(g, wkey, lat, lon):
-    """gap in metres between the lot and its water: against the high-resolution NHD water of the same lake or river when the
-    service answers (polygons within 250 m of the medium-resolution shore count as the same water; a river line counts as a
-    bank 10 m out from it), else against the medium-resolution shore"""
+    """gap band between the lot and its water, from the high-resolution NHD water when the service answers (25, 40 and 100 m),
+    else the medium-resolution shore's distance"""
     w = water_near(wkey, lon, lat)
     if w is None: return None
     kx, ky = 111320 * math.cos(math.radians(lat)), 110540
     proj = lambda x, y, z=None: ((x - lon) * kx, (y - lat) * ky)
-    gp = transform(proj, g); wp = transform(proj, w); gc = gp.distance(wp)
-    out = dict(gc=round(gc, 1), v=2, hr=None)
+    gc = transform(proj, g).distance(transform(proj, w))
+    out = dict(gc=round(gc, 1), v=3, hr=None)
     if gc > 400: out["gap"] = round(gc, 1); return out
-    polys, lines, ok = hires(g, lat, wkind(wkey))
-    out["hrok"] = ok
-    if not ok: out["v"] = 1          # the high-resolution service didn't answer: measured again next run
-    cand = []
-    for pg in polys:
-        pp = transform(proj, pg)
-        if pp.area >= 4000 and pp.distance(wp) <= 250: cand.append(gp.distance(pp))     # an acre or more: not a pool or a garden pond
-    for ln in lines:
-        lp = transform(proj, ln)
-        if lp.distance(wp) <= 150: cand.append(max(0.0, gp.distance(lp) - 10))
-    if cand: out["hr"] = round(min(cand), 1); out["gap"] = out["hr"]
-    else: out["gap"] = round(gc, 1)
+    kind = wkind(wkey)
+    for d in (TOUCH, NEAR, 100):
+        r = hr_within(g, d, kind)
+        if r is None: out["v"] = 1; out["gap"] = round(gc, 1); return out      # the service didn't answer: measured again next run
+        if r: out["hr"] = out["gap"] = d; return out
+    out["hr"] = out["gap"] = 101.0     # no high-resolution water within 100 m of the lot
     return out
 
 def addr_ok(addr, attrs):
@@ -318,7 +305,7 @@ def remeasure(pid):
         return
     if m:
         with LOCK: e.update(m)
-redo = [p for p in cands if p in C and C[p].get("poly") and (C[p].get("v") != 2 or (C[p].get("hrok") == 0 and C[p].get("gc", 0) <= 400))]
+redo = [p for p in cands if p in C and C[p].get("poly") and C[p].get("v") != 3]
 if lim: redo = redo[:lim]
 if redo:
     print(f"  measuring {len(redo):,} earlier lots against the high-resolution shore", flush=True)
@@ -338,7 +325,7 @@ for pid, c in cands.items():
     e = C.get(pid); tg = tags(pid)
     if e and "gap" in e:
         if e.get("addr") is False: code = 0
-        elif e.get("v") != 2 and e["gap"] > TOUCH: code = 0      # not yet measured against the high-resolution shore: no verdict
+        elif e.get("v") != 3 and e["gap"] > TOUCH: code = 0      # not yet measured against the high-resolution shore: no verdict
         else: code = 3 if e["gap"] <= TOUCH else 2 if e["gap"] <= NEAR else 1
         W[pid] = [code, round(e["gap"]), e.get("acres"), st]
         if e.get("poly"): LOTS[pid] = e["poly"]
@@ -356,7 +343,7 @@ for pid, c in cands.items():
     e = C.get(pid) or {}; k = "gap" if "gap" in e else "err" if "err" in e else "none" if ("none" in e or "nowater" in e) else "skip"
     bys.setdefault(c[4], {}).setdefault(k, 0); bys[c[4]][k] += 1
 print("by state (looked up / errors / no parcel):", {k: (v.get("gap", 0), v.get("err", 0), v.get("none", 0)) for k, v in sorted(bys.items()) if k in SRC})
-left = sum(1 for p in cands if p in C and C[p].get("poly") and C[p].get("v") != 2)
+left = sum(1 for p in cands if p in C and C[p].get("poly") and C[p].get("v") != 3)
 hrn = sum(1 for p in cands if p in C and C[p].get("hr") is not None)
 print(f"  high-resolution shore: {hrn:,} lots measured against it; {left:,} still to measure (next run)", flush=True)
 print(f"FRONTAGE {TODAY}: {len(W):,} water listings; frontage confirmed {stat.get(3, 0):,}, likely {stat.get(2, 0):,}, "

@@ -1748,11 +1748,14 @@ else nwStart();
    close and nothing says the access is shared), 1 no frontage (the lot stops short of the water), 0 not confirmed. */
 function wfRec(p){return DX&&DX.W?DX.W[p]:null}
 function wfFt(m){const f=m*3.281; return f<1000?Math.max(5,Math.round(f/5)*5)+" ft":(m/1609.34).toFixed(1)+" mi"}
+/* how far short a lot stops: the frontage check measures in bands against USGS's high-resolution water (40-100 m, over 100 m) */
+function wfShort(m){return m>=101?"330+ ft":m>=100?"130–330 ft":"about "+wfFt(m)}
 function wfSrc(w){return (DX&&DX.Wsrc&&DX.Wsrc[w[3]])||"the state's parcel map"}
 function wfChip(p){const w=wfRec(p); if(!w)return"";
   if(w[0]===3)return `<button type="button" class="dxc wf3" data-lot="${p}" title="The lot reaches the water (lot outline: ${esc(wfSrc(w))}${w[2]?`, ${w[2]} acres`:""}). Tap to see it on satellite.">Frontage ✓</button>`;
-  if(w[0]===1)return `<button type="button" class="dxc wf1" data-lot="${p}" title="The lot stops about ${wfFt(w[1])} short of the water (lot outline: ${esc(wfSrc(w))}). Something lies between: a road, a neighbour's lot, or a public or association strip. On Army Corps lakes and many state lakes the shore itself is public land. Tap to see it on satellite.">No frontage · ${wfFt(w[1])} short</button>`;
-  if(w[0]===2)return `<span class="dxc wf2" title="No public parcel map here to check the lot, but the agent marks it waterfront, the house is close to the shore and the description doesn't say the access is shared or deeded.">Likely frontage</span>`;
+  if(w[0]===1)return `<button type="button" class="dxc wf1" data-lot="${p}" title="The lot stops ${wfShort(w[1])} short of the water (lot outline: ${esc(wfSrc(w))}). Something lies between: a road, a neighbour's lot, or a public or association strip. On Army Corps lakes and many state lakes the shore itself is public land. Tap to see it on satellite.">No frontage · ${wfShort(w[1])} short</button>`;
+  if(w[0]===2)return w[1]!=null?`<button type="button" class="dxc wf2" data-lot="${p}" title="The lot ends within about 130 ft of the mapped water (lot outline: ${esc(wfSrc(w))}): close enough that it may well reach it, given how parcel maps and shorelines line up. Tap to see it on satellite.">Likely frontage</button>`
+    :`<span class="dxc wf2" title="No public parcel map here to check the lot, but the agent marks it waterfront, the house is close to the shore and the description doesn't say the access is shared or deeded.">Likely frontage</span>`;
   return `<span class="dxc wf0" title="${w[3]?"The listing's map point fell on a lot whose address doesn't match the listing's, so the lot couldn't be checked.":"No public parcel map for this state, and the listing doesn't say enough to tell."}">Frontage not confirmed</span>`}
 /* springs by water (pipeline/frontage/bywater.py): details.json "B" {property id: [[spring, metres by water, metres against the
    current, straight-line metres], ...]}, routes in pipeline/frontage/routes.json */
@@ -1772,9 +1775,9 @@ function wfOpen(p,spr,blank){if(typeof L==="undefined")return; const w=wfRec(p),
     bx=document.getElementById("lotbox"); bx.addEventListener("click",e=>{if(e.target.closest(".cl")||e.target.matches(".bg"))bx.hidden=true})}
   const a=document.querySelector(`a[href*="/home/${p}"]`), li=a&&a.closest("li,article,.leaflet-popup-content"), ad=li&&li.querySelector(".ad,.lad,.pp-addr,b"),
     addr=ad?(ad.firstChild&&ad.firstChild.nodeType===3?ad.firstChild.textContent:ad.textContent||"").trim():"", r=spr?B.find(x=>x[0]===spr):null;
-  document.getElementById("lotti").textContent=r?`${r[0]}: ${wbMi(r[1])} by water, ${wbDir(r)}`:w&&w[0]===3?"Frontage: the lot reaches the water":w&&w[0]===1?`No frontage: the lot stops about ${wfFt(w[1])} short`:"The lot";
+  document.getElementById("lotti").textContent=r?`${r[0]}: ${wbMi(r[1])} by water, ${wbDir(r)}`:w&&w[0]===3?"Frontage: the lot reaches the water":w&&w[0]===2?"Likely frontage: the lot ends within about 130 ft of the water":w&&w[0]===1?`No frontage: the lot stops ${wfShort(w[1])} short`:"The lot";
   const cap=[];
-  if(w&&(w[0]===3||w[0]===1))cap.push(`Yellow: the lot, from ${esc(wfSrc(w))}${w[2]?` (${w[2]} acres)`:""}. Parcel maps aren't surveys and can sit a few metres off the imagery.`);
+  if(w&&w[1]!=null&&(w[0]===3||w[0]===2||w[0]===1))cap.push(`Yellow: the lot, from ${esc(wfSrc(w))}${w[2]?` (${w[2]} acres)`:""}. Parcel maps aren't surveys and can sit a few metres off the imagery.`);
   if(r)cap.push(`Blue: the way by water along USGS flowlines${r[2]?`, ${wbMi(r[2])} of it against the current`:""}. It doesn't know dams, shallows, private runs or closures.`);
   document.getElementById("lotcap").innerHTML=`${addr?esc(addr)+" · ":""}${cap.join(" ")}${a?` <a href="${esc(a.getAttribute("href"))}" target="_blank" rel="noopener">Open the listing on Redfin</a>`:""}`;
   bx.hidden=false;
