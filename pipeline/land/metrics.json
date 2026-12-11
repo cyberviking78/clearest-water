@@ -1,19 +1,19 @@
 {
- "date": "2026-12-10",
- "homes": 252295,
- "searches": 27382,
+ "date": "2026-12-11",
+ "homes": 262655,
+ "searches": 28509,
  "rows_without_details": 0,
  "photos": 0.998,
- "descriptions": 0.949,
+ "descriptions": 0.948,
  "prices": 1.0,
  "sizes": 0.987,
- "landscape": 1456,
+ "landscape": 1959,
  "checks_pending": {
   "n": 0,
-  "r": 0,
+  "r": 1040,
   "e": 0,
   "f": 0,
-  "p": 335,
+  "p": 1,
   "w": 0,
   "b": 0
  }
