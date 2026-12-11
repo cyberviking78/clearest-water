@@ -443,7 +443,7 @@ function setMode(m){mode=m;
 document.getElementById("springs").innerHTML=SPRINGS.map((r,i)=>`<li class="row"><span class="rk">${i+1}</span><div class="nm">${esc(r[0])}<small>${esc(r[1])} Co., FL · max horizontal Secchi</small></div><div class="val"><b>${r[2]}</b> <span class="u">m</span><span class="sub">${Math.round(r[2]/.3048)} ft</span></div>${r[3]?`<div class="note">${esc(r[3])}</div>`:""}</li>`).join("");
 document.getElementById("sources").innerHTML=SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("");
 try{const p=localStorage.getItem("secchi-st");if(p&&NAMES[p])sel.value=p}catch(e){}
-["q","st","hide","kind","dir","ptype","haslist","newonly","incnear","showwat","shmag","shprice","shlist","shrecent","showsh","trtype","trdist","trprice","trall","showtr","trwat","ctboth","showct","ogac","ogdist","ogtype","ogprice","ogall","showog","rfzone","rfac","rfwater","rftype","rfprice","showrf","mlelev","mlnamed","mltype","mlprice","mlnear","showml","octype","ocprice","showoc","fsilook","upkind","upprice","upnear","showup","upsolo","dsq","dszone","dsac","dsprice","dsbarn","showds","lfeat","lmin","lprice","lsort","showland","showsat"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{LIMIT=100;render()}));
+["q","st","hide","kind","dir","ptype","haslist","newonly","incnear","showls","showwat","shmag","shprice","shlist","shrecent","showsh","trtype","trdist","trprice","trall","showtr","trwat","ctboth","showct","ogac","ogdist","ogtype","ogprice","ogall","showog","rfzone","rfac","rfwater","rftype","rfprice","showrf","mlelev","mlnamed","mltype","mlprice","mlnear","showml","octype","ocprice","showoc","fsilook","upkind","upprice","upnear","showup","upsolo","dsq","dszone","dsac","dsprice","dsbarn","showds","lfeat","lmin","lprice","lsort","showland","showsat"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{LIMIT=100;render()}));
 document.getElementById("kind").addEventListener("input",()=>{try{localStorage.setItem("secchi-kind",document.getElementById("kind").value)}catch(e){}});
 document.getElementById("list").addEventListener("click",e=>{if(e.target.id==="more"){LIMIT+=100;render()}});
 document.getElementById("t-national").addEventListener("click",()=>setMode("national"));
@@ -1580,7 +1580,8 @@ function renderMap(){
   setTimeout(()=>m.invalidateSize(),0); mapMaxCtl(m);
   const q=document.getElementById("q").value.trim().toLowerCase(), s=sel.value, pt=document.getElementById("ptype").value,
     nw=document.getElementById("newonly").checked, near=document.getElementById("incnear").checked, sw=(!SO&&document.getElementById("showwat").checked)&&!document.getElementById("wtboth").checked;
-  const L0=allListings().filter(o=>!SO&&(!s||o.st===s)&&(!pt||o.x[3]===pt)&&(!nw||o.x[15])&&(near||o.x[1]===0)&&wtOK(o.x[12])&&
+  const LSON=document.getElementById("showls").checked;
+  const L0=allListings().filter(o=>!SO&&LSON&&(!s||o.st===s)&&(!pt||o.x[3]===pt)&&(!nw||o.x[15])&&(near||o.x[1]===0)&&wtOK(o.x[12])&&
     (!q||(o.x[8]+" "+o.x[9]+" "+NAMES[o.st]+" "+o.waters.map(w=>w.n).join(" ")).toLowerCase().includes(q)||o.st.toLowerCase()===q));
   const on=tok("--lake"), nr=tok("--warn"), surf=tok("--surface"), trc=tok("--trail");
   MAPV.cluster.clearLayers();

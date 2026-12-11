@@ -268,7 +268,8 @@ function renderMap(){
   setTimeout(()=>m.invalidateSize(),0); mapMaxCtl(m);
   const q=document.getElementById("q").value.trim().toLowerCase(), s=sel.value, pt=document.getElementById("ptype").value,
     nw=document.getElementById("newonly").checked, near=document.getElementById("incnear").checked, sw=(!SO&&document.getElementById("showwat").checked)&&!document.getElementById("wtboth").checked;
-  const L0=allListings().filter(o=>!SO&&(!s||o.st===s)&&(!pt||o.x[3]===pt)&&(!nw||o.x[15])&&(near||o.x[1]===0)&&wtOK(o.x[12])&&
+  const LSON=document.getElementById("showls").checked;
+  const L0=allListings().filter(o=>!SO&&LSON&&(!s||o.st===s)&&(!pt||o.x[3]===pt)&&(!nw||o.x[15])&&(near||o.x[1]===0)&&wtOK(o.x[12])&&
     (!q||(o.x[8]+" "+o.x[9]+" "+NAMES[o.st]+" "+o.waters.map(w=>w.n).join(" ")).toLowerCase().includes(q)||o.st.toLowerCase()===q));
   const on=tok("--lake"), nr=tok("--warn"), surf=tok("--surface"), trc=tok("--trail");
   MAPV.cluster.clearLayers();

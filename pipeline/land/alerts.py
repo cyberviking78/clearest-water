@@ -25,7 +25,8 @@ def build(h, H, site, reg, meta, LAND, info, out):
         for x in rows: LSG[x[12]] = (g, x)
     LR = {r[0]: r for r in LAND}
     first_run = meta.get("first_run_date") == D.TODAY
-    today = [p for p in set(site) | set(LR) if reg.get(p, [""])[0] == D.TODAY] if not first_run else []
+    quiet = set((meta.get("quiet") or {}).get(D.TODAY, []))     # a new tab's first search: homes never searched before, not new listings
+    today = [p for p in set(site) | set(LR) if reg.get(p, [""])[0] == D.TODAY and p not in quiet] if not first_run else []
     items = []
     for p in today:
         hm = H.get(p); f = info.get(p, {})

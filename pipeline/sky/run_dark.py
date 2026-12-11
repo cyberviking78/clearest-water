@@ -126,13 +126,14 @@ L = sorted(rows.values(), key=lambda x: (x[8], -x[10], x[0], -x[5]))
 gone = len([k for k in seen if k not in rows]) if not first_run else 0
 seen = {x[12]: x[13] for x in L}
 json.dump(seen, open(seenp, "w"), separators=(",", ":")); json.dump(dict(date=TODAY, prev=prev, n=len(L)), open(metap, "w"))
-# the first search finds hundreds of homes no other tab ever searched: tell details.py they're not all new today
+# the first search finds hundreds of homes no other tab ever searched: tell details.py they're not all new today. Houses Redfin
+# shows as listed 2 days ago or less really are new, so they keep their New flag (Dec 11, 2026)
 if first_run:
     REG = os.path.join(ROOT, "land", "first_seen.json"); MP = REG.replace(".json", "_meta.json")
     reg = json.load(open(REG)) if os.path.exists(REG) else {}
     if os.path.exists(MP):
         m = json.load(open(MP)); q = m.setdefault("quiet", {})
-        q[TODAY] = sorted(set(q.get(TODAY, [])) | {p for p in (D.PIDRX.search(x[12]).group(1) for x in L if D.PIDRX.search(x[12])) if p not in reg})
+        q[TODAY] = sorted(set(q.get(TODAY, [])) | {p for p in (D.PIDRX.search(x[12]).group(1) for x in L if D.PIDRX.search(x[12]) and not (x[9] is not None and x[9] <= 2)) if p not in reg})
         json.dump(m, open(MP, "w"))
 DS = dict(date=TODAY, prev=prev, first=first_run, minp=MINP, maxp=MAXP, minac=MINAC, cells=len(cells), L=L)
 json.dump(DS, open(HERE + "/dark.json", "w"), separators=(",", ":"), ensure_ascii=False)
