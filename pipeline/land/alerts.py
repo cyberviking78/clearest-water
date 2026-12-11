@@ -42,6 +42,9 @@ def build(h, H, site, reg, meta, LAND, info, out):
                 hd = SH.get("heads", [])[x[0]]; why.append(f"Springhead {hd[0]} (magnitude {hd[3]}): {SHT[x[1]]}")
             elif n == "UP" and x[18] == 0:
                 why.append(f"Upscale: on {x[1]} ({x[3]})")
+            elif n == "DS" and x[10] == 2:
+                why.append(f"Custom-built house on {x[5]:g} acres under a {['pristine', 'near-pristine', 'near-pristine', 'excellent', 'excellent'][x[0]]} night sky"
+                           + (" (barndominium)" if x[18] else ""))
             elif n == "OC" and x[2] == "h":
                 why.append("Oceanfront house on the clear open ocean")
         r = LR.get(p)

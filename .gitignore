@@ -19,3 +19,4 @@ pipeline/up/wcsv/
 pipeline/water/src/hydrolakes/
 pipeline/water/src/sat_outlines.json
 pipeline/explore/src/
+pipeline/sky/csv/

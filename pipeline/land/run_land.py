@@ -31,7 +31,8 @@ def fields(n, x):
          "RF": dict(price=1, ty=2, beds=3, baths=4, sqft=5, ac=6, addr=7, city=8, st=9, lat=16, yr=18),
          "ML": dict(price=1, ty=2, beds=3, baths=4, sqft=5, ac=6, addr=7, city=8, st=9, lat=15, yr=17),
          "OC": dict(price=1, ty=2, beds=3, baths=4, sqft=5, ac=6, addr=7, city=8, st=9, lat=15, yr=17),
-         "UP": dict(st=2, price=4, beds=5, baths=6, sqft=7, ac=8, addr=9, city=10, lat=16, yr=19)}[n]
+         "UP": dict(st=2, price=4, beds=5, baths=6, sqft=7, ac=8, addr=9, city=10, lat=16, yr=19),
+         "DS": dict(price=1, beds=2, baths=3, sqft=4, ac=5, addr=6, city=7, st=8, lat=15, yr=11)}[n]
     f = {k: (x[i] if i < len(x) else None) for k, i in g.items()}
     f["lon"] = x[g["lat"] + 1]; f.setdefault("ty", "h"); f.setdefault("yr", None); f.setdefault("st", None)
     return f

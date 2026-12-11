@@ -31,22 +31,22 @@
   window.__has = names => names.every(n => !DF[n] || HAS[n]);
   const BASE = ["LS", "FSD", "PR", "FSB", "WT", "TR", "FSI", "MOS"];
   window.__MODE = { lakes: [], rivers: [], national: ["NL", "NR"], property: BASE, springs: BASE, heads: ["SH", "WT", "TR", "FSI", "MOS", "FSD"],
-    trails: ["TR", "TR.L", "WT"], cities: ["CT", "TR", "TR.L"], og: ["OG"], rf: ["RF", "RFZ"], ml: ["ML"], oc: ["OC"], up: ["UP"], land: ["LAND"], explore: ["EX"], map: BASE };
+    trails: ["TR", "TR.L", "WT"], cities: ["CT", "TR", "TR.L"], og: ["OG"], rf: ["RF", "RFZ"], ml: ["ML"], oc: ["OC"], up: ["UP"], ds: ["DS"], land: ["LAND"], explore: ["EX"], map: BASE };
   window.__mapNeed = function () {
     const c = id => { const e = document.getElementById(id); return !!(e && e.checked) }, so = c("upsolo"), n = BASE.slice();
     if (!so) {
       if (c("showsh")) n.push("SH"); if (c("showtr")) n.push("TR.L"); if (c("showog")) n.push("OG"); if (c("showrf")) n.push("RF", "RFZ");
-      if (c("showml")) n.push("ML"); if (c("showoc")) n.push("OC"); if (c("showland")) n.push("LAND"); if (c("showct")) n.push("CT", "TR.L");
+      if (c("showml")) n.push("ML"); if (c("showoc")) n.push("OC"); if (c("showland")) n.push("LAND"); if (c("showds")) n.push("DS"); if (c("showct")) n.push("CT", "TR.L");
     }
     if (c("showup")) n.push("UP"); if (c("geosky")) n.push("SKY"); if (c("showsat")) n.push("SAT");
     return n;
   };
   /* ---- the tab to open: the address (?tab=), else the old #hash or the last tab used; phones open on the map */
   const Q = new URLSearchParams(location.search);
-  const MODES = ["lakes", "rivers", "national", "property", "springs", "heads", "trails", "cities", "og", "rf", "ml", "oc", "up", "land", "explore", "map"];
+  const MODES = ["lakes", "rivers", "national", "property", "springs", "heads", "trails", "cities", "og", "rf", "ml", "oc", "up", "ds", "land", "explore", "map"];
   const HASH = { "#rivers": "rivers", "#lakes": "lakes", "#national": "national", "#property": "property", "#springs": "springs", "#map": "map",
     "#springheads": "heads", "#trails": "trails", "#cities": "cities", "#oldgrowth": "og", "#rainforest": "rf", "#mountainlakes": "ml",
-    "#oceanfront": "oc", "#upscale": "up", "#landscape": "land", "#explore": "explore" };
+    "#oceanfront": "oc", "#upscale": "up", "#darksky": "ds", "#landscape": "land", "#explore": "explore" };
   let m0 = Q.get("tab");
   if (!MODES.includes(m0)) {
     m0 = HASH[location.hash] || null;
@@ -176,7 +176,7 @@
       $("shh").addEventListener("touchend", e => { if (y0 == null) return; const dy = e.changedTouches[0].clientY - y0; y0 = null; if (Math.abs(dy) > 30 && (dy < 0) !== sheetOn) $("shh").click() }, { passive: true });
       sheetUpdate(true);
     }
-    const GROUPS = () => [MAPV.cluster, MAPV.heads, MAPV.trl, MAPV.ct, MAPV.ogl, MAPV.rfl, MAPV.mll, MAPV.ocl, MAPV.upl, MAPV.lndl].filter(Boolean);
+    const GROUPS = () => [MAPV.cluster, MAPV.heads, MAPV.trl, MAPV.ct, MAPV.ogl, MAPV.rfl, MAPV.mll, MAPV.ocl, MAPV.upl, MAPV.dsl, MAPV.lndl].filter(Boolean);
     function inView() {
       const m = MAPV.map, b = m.getBounds(), c = m.getCenter(), out = [];
       GROUPS().forEach(g => { if (!m.hasLayer(g)) return; g.eachLayer(l => { if (l.getLatLng && l.getPopup && l.getPopup() && b.contains(l.getLatLng())) out.push([l, g]) }) });

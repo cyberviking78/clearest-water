@@ -62,7 +62,8 @@ FIELDS = {"LS": dict(price=2, ty=3, beds=4, baths=5, sqft=6, ac=7, addr=8, city=
           "RF": dict(price=1, ty=2, beds=3, baths=4, sqft=5, ac=6, addr=7, city=8, st=9, lat=16, yr=18),
           "ML": dict(price=1, ty=2, beds=3, baths=4, sqft=5, ac=6, addr=7, city=8, st=9, lat=15, yr=17),
           "OC": dict(price=1, ty=2, beds=3, baths=4, sqft=5, ac=6, addr=7, city=8, st=9, lat=15, yr=17),
-          "UP": dict(st=2, price=4, beds=5, baths=6, sqft=7, ac=8, addr=9, city=10, lat=16, yr=19)}
+          "UP": dict(st=2, price=4, beds=5, baths=6, sqft=7, ac=8, addr=9, city=10, lat=16, yr=19),
+          "DS": dict(price=1, beds=2, baths=3, sqft=4, ac=5, addr=6, city=7, st=8, lat=15, yr=11)}
 LSG = {}
 for g, rows in (obj("LS") or {}).items():
     for x in rows: LSG[id(x)] = g
@@ -216,7 +217,7 @@ SKYN = ["0", "1a", "1b", "2a", "2b", "3a", "3b", "4a", "4b", "5a", "5b", "6a", "
 # ---------------------------------------------------------------- scores
 RF_L = {x[13]: x for x in (obj("RF") or {}).get("L", [])}
 W, S = CK.points(); WF = CK.nearest(W, [[p, info[p]["lat"], info[p]["lon"]] for p in pids], 3000); SP = CK.nearest(S, [[p, info[p]["lat"], info[p]["lon"]] for p in pids], 1000)
-TABSET = ["LS", "SH", "TR", "CT", "OG", "RF", "ML", "OC", "UP"]
+TABSET = ["LS", "SH", "TR", "CT", "OG", "RF", "ML", "OC", "UP", "DS"]
 FLOODTXT = {5: "regulatory floodway", 4: "1%-a-year (100-year) flood zone", 3: "future 1% flood zone", 2: "0.2%-a-year (500-year) flood zone", 1: "levee-protected area"}
 WHPTXT = {1: "very low", 2: "low", 3: "moderate", 4: "high", 5: "very high"}
 L, G, TN = [], {}, {}

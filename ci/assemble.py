@@ -9,7 +9,7 @@ os.environ["KEEP_RF"] = "1"; os.environ.pop("SHARD", None); os.environ.pop("PULL
 STEPS = [("waters", "run.py"), ("springheads", "heads/run_heads.py"), ("trails", "trails/run_trails.py"),
          ("water_trails", "trails/water_trails.py"), ("cities", "cities/run_cities.py"), ("old_growth", "og/run_og.py"),
          ("rainforest", "rain/run_rain.py"), ("wild_lakes", "wild/run_wild.py"), ("oceanfront", "ocean/run_ocean.py"),
-         ("upscale", "up/run_up.py"), ("water_notes", "water/water_notes.py"), ("satellite_lakes", "water/sat_tab.py"),
+         ("upscale", "up/run_up.py"), ("dark_sky", "sky/run_dark.py"), ("water_notes", "water/water_notes.py"), ("satellite_lakes", "water/sat_tab.py"),
          ("landscape", "land/run_land.py"),   # landscape after every tab: it reads them all and sets "New"
          ("explore", "explore/explore.py"),   # then Explore, which scores every listing (and adds map-check badges to details.json)
          ("frontage", "frontage/frontage.py"),   # whether each water listing's lot reaches the water (details.json "W")

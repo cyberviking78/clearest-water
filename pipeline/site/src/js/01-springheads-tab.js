@@ -59,6 +59,7 @@ function render(){
   if(mode==="ml"){renderML();return}
   if(mode==="oc"){renderOC();return}
   if(mode==="up"){renderUP();return}
+  if(mode==="ds"){renderDS();return}
   if(mode==="land"){renderLand();return}
   if(mode==="explore"){renderExplore();return}
   if(mode==="cities"){renderCities();return}
@@ -89,10 +90,11 @@ function setMode(m){mode=m;
   document.getElementById("t-ml").setAttribute("aria-pressed",m==="ml");
   document.getElementById("t-oc").setAttribute("aria-pressed",m==="oc");
   document.getElementById("t-up").setAttribute("aria-pressed",m==="up");
+  document.getElementById("t-ds").setAttribute("aria-pressed",m==="ds");
   document.getElementById("t-land").setAttribute("aria-pressed",m==="land");
   document.getElementById("t-explore").setAttribute("aria-pressed",m==="explore");
   document.getElementById("t-cities").setAttribute("aria-pressed",m==="cities");
-  {const qi=document.getElementById("q"), ph=m==="explore"?"Find a town, county or state":m==="land"?"Find a town, county or state":m==="up"?"Find a lake, river, town or state":m==="oc"?"Find a town, county or state":m==="ml"?"Find a lake, town or state":m==="rf"?"Find a town, county or state":m==="og"?"Find a forest, town or state":m==="trails"?"Find a trail, town or state":m==="cities"?"Find a city, trail or state":"Find a lake, river or state";qi.placeholder=ph;qi.setAttribute("aria-label",ph)}
+  {const qi=document.getElementById("q"), ph=m==="explore"?"Find a town, county or state":m==="land"?"Find a town, county or state":m==="up"?"Find a lake, river, town or state":m==="ds"?"Find a town, county or state":m==="oc"?"Find a town, county or state":m==="ml"?"Find a lake, town or state":m==="rf"?"Find a town, county or state":m==="og"?"Find a forest, town or state":m==="trails"?"Find a trail, town or state":m==="cities"?"Find a city, trail or state":"Find a lake, river or state";qi.placeholder=ph;qi.setAttribute("aria-label",ph)}
   document.getElementById("lede").textContent=LEDE[m];
   document.querySelectorAll("[data-mode]").forEach(el=>el.hidden=!el.dataset.mode.split(" ").includes(m));
   LIMIT=100;
@@ -112,6 +114,7 @@ function setMode(m){mode=m;
     document.getElementById("facts").innerHTML=`<span class="chip"><b>${A.length.toLocaleString()}</b> listings with a landscape score of 5+</span><span class="chip"><b>${nh.toLocaleString()}</b> houses · <b>${(A.length-nh).toLocaleString()}</b> land</span><span class="chip"><b>${c("creek")}</b> with a stream on the lot · <b>${c("falls")}</b> near a waterfall · <b>${c("rock")}</b> rocky</span><span class="chip"><b>${nn}</b> ${nwSince(LAND.prev)}</span><span class="chip">Checked ${fmtD(LAND.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
+  if(m==="ds"){dsFacts(); try{localStorage.setItem("secchi-mode",m)}catch(e){} render(); return;}
   if(m==="up"){
     const on=UP.L.filter(x=>x[18]!==1), nn=on.filter(x=>x[15]).length, c=k=>on.filter(x=>x[0]===k).length;
     document.getElementById("facts").innerHTML=`<span class="chip"><b>${on.length}</b> houses at $750k–$1.25M on the clearest water</span><span class="chip"><b>${c("l")}</b> lakes · <b>${c("g")}</b> Great Lakes · <b>${c("r")}</b> rivers · <b>${c("m")}</b> wild lakes</span><span class="chip"><b>${UP.L.length-on.length}</b> more near the water</span>`+(UP.first?`<span class="chip">First check · new listings are flagged from the next refresh</span>`:`<span class="chip"><b>${nn}</b> ${nwSince(UP.prev)}</span>`)+`<span class="chip">Redfin, ${fmtD(UP.date)}</span>`;
@@ -170,7 +173,7 @@ function setMode(m){mode=m;
 document.getElementById("springs").innerHTML=SPRINGS.map((r,i)=>`<li class="row"><span class="rk">${i+1}</span><div class="nm">${esc(r[0])}<small>${esc(r[1])} Co., FL · max horizontal Secchi</small></div><div class="val"><b>${r[2]}</b> <span class="u">m</span><span class="sub">${Math.round(r[2]/.3048)} ft</span></div>${r[3]?`<div class="note">${esc(r[3])}</div>`:""}</li>`).join("");
 document.getElementById("sources").innerHTML=SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("");
 try{const p=localStorage.getItem("secchi-st");if(p&&NAMES[p])sel.value=p}catch(e){}
-["q","st","hide","kind","dir","ptype","haslist","newonly","incnear","showwat","shmag","shprice","shlist","shrecent","showsh","trtype","trdist","trprice","trall","showtr","trwat","ctboth","showct","ogac","ogdist","ogtype","ogprice","ogall","showog","rfzone","rfac","rfwater","rftype","rfprice","showrf","mlelev","mlnamed","mltype","mlprice","mlnear","showml","octype","ocprice","showoc","fsilook","upkind","upprice","upnear","showup","upsolo","lfeat","lmin","lprice","lsort","showland","showsat"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{LIMIT=100;render()}));
+["q","st","hide","kind","dir","ptype","haslist","newonly","incnear","showwat","shmag","shprice","shlist","shrecent","showsh","trtype","trdist","trprice","trall","showtr","trwat","ctboth","showct","ogac","ogdist","ogtype","ogprice","ogall","showog","rfzone","rfac","rfwater","rftype","rfprice","showrf","mlelev","mlnamed","mltype","mlprice","mlnear","showml","octype","ocprice","showoc","fsilook","upkind","upprice","upnear","showup","upsolo","dsq","dszone","dsac","dsprice","dsbarn","showds","lfeat","lmin","lprice","lsort","showland","showsat"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{LIMIT=100;render()}));
 document.getElementById("kind").addEventListener("input",()=>{try{localStorage.setItem("secchi-kind",document.getElementById("kind").value)}catch(e){}});
 document.getElementById("list").addEventListener("click",e=>{if(e.target.id==="more"){LIMIT+=100;render()}});
 document.getElementById("t-national").addEventListener("click",()=>setMode("national"));
@@ -184,6 +187,7 @@ document.getElementById("t-rf").addEventListener("click",()=>setMode("rf"));
 document.getElementById("t-ml").addEventListener("click",()=>setMode("ml"));
 document.getElementById("t-oc").addEventListener("click",()=>setMode("oc"));
 document.getElementById("t-up").addEventListener("click",()=>setMode("up"));
+document.getElementById("t-ds").addEventListener("click",()=>setMode("ds"));
 document.getElementById("t-land").addEventListener("click",()=>setMode("land"));
 document.getElementById("t-explore").addEventListener("click",()=>setMode("explore"));
 document.getElementById("t-cities").addEventListener("click",()=>setMode("cities"));

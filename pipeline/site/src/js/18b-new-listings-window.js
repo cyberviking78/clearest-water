@@ -3,10 +3,10 @@
    (x.n0) and its first-seen date; the flag the tabs read is rewritten here: 2 = first seen in the latest refresh, 1 = new in the
    chosen window, 0 = not new. Every tab's "Only new" filter, its "N new" counts and the New badges then follow the choice. */
 /* [table, first-seen index, new-flag index, Redfin path index] */
-const NWT=[["LS",14,15,12],["SH",14,15,12],["TR",13,14,11],["CT",14,15,12],["OG",13,14,12],["RF",14,15,13],["ML",13,14,12],["OC",13,14,12],["UP",14,15,13],["LAND",20,21,1],["EX",14,15,1]];
+const NWT=[["LS",14,15,12],["SH",14,15,12],["TR",13,14,11],["CT",14,15,12],["OG",13,14,12],["RF",14,15,13],["ML",13,14,12],["OC",13,14,12],["UP",14,15,13],["DS",13,14,12],["LAND",20,21,1],["EX",14,15,1]];
 function nwTable(n){try{switch(n){case"LS":return typeof LS!=="undefined"?LS:null;case"SH":return typeof SH!=="undefined"?SH:null;case"TR":return typeof TR!=="undefined"?TR:null;
   case"CT":return typeof CT!=="undefined"?CT:null;case"OG":return typeof OG!=="undefined"?OG:null;case"RF":return typeof RF!=="undefined"?RF:null;case"ML":return typeof ML!=="undefined"?ML:null;
-  case"OC":return typeof OC!=="undefined"?OC:null;case"UP":return typeof UP!=="undefined"?UP:null;case"LAND":return typeof LAND!=="undefined"?LAND:null;case"EX":return typeof EX!=="undefined"?EX:null}}catch(e){}return null}
+  case"OC":return typeof OC!=="undefined"?OC:null;case"UP":return typeof UP!=="undefined"?UP:null;case"DS":return typeof DS!=="undefined"?DS:null;case"LAND":return typeof LAND!=="undefined"?LAND:null;case"EX":return typeof EX!=="undefined"?EX:null}}catch(e){}return null}
 /* every row array of a table, the manufactured/flood filter's full copies included */
 function nwArrays(n){const o=nwTable(n), out=[]; if(!o)return out;
   if(n==="LS"){Object.values(o).forEach(a=>Array.isArray(a)&&out.push(a)); try{if(DXO&&DXO.LS)Object.values(DXO.LS.G).forEach(a=>Array.isArray(a)&&out.push(a))}catch(e){}}

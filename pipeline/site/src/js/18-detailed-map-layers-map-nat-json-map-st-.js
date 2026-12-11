@@ -237,6 +237,8 @@ function initMap(){
     iconCreateFunction:c=>{const n=c.getChildCount(), s=n<10?30:n<50?36:44; return L.divIcon({html:`<div class="mc occ" style="width:${s}px;height:${s}px">${n}</div>`,className:"",iconSize:[s,s]})}});
   MAPV.upl=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:42,spiderfyOnMaxZoom:true,chunkedLoading:true,
     iconCreateFunction:c=>{const n=c.getChildCount(), s=n<10?30:n<50?36:44; return L.divIcon({html:`<div class="mc upc" style="width:${s}px;height:${s}px">${n}</div>`,className:"",iconSize:[s,s]})}});
+  MAPV.dsl=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:42,spiderfyOnMaxZoom:true,chunkedLoading:true,
+    iconCreateFunction:c=>{const n=c.getChildCount(), s=n<10?30:n<50?36:44; return L.divIcon({html:`<div class="mc dsc" style="width:${s}px;height:${s}px">${n}</div>`,className:"",iconSize:[s,s]})}});
   MAPV.lndl=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:42,spiderfyOnMaxZoom:true,chunkedLoading:true,
     iconCreateFunction:c=>{const n=c.getChildCount(), s=n<10?30:n<50?36:44; return L.divIcon({html:`<div class="mc landc" style="width:${s}px;height:${s}px">${n}</div>`,className:"",iconSize:[s,s]})}});
   MAPV.trl=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:42,spiderfyOnMaxZoom:true,chunkedLoading:true,
@@ -244,7 +246,7 @@ function initMap(){
   MAPV.ct=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:42,spiderfyOnMaxZoom:true,chunkedLoading:true,
     iconCreateFunction:c=>{const n=c.getChildCount(), s=n<10?30:n<50?36:44; return L.divIcon({html:`<div class="mc ctc" style="width:${s}px;height:${s}px">${n}</div>`,className:"",iconSize:[s,s]})}});
   m.addLayer(MAPV.waters); m.addLayer(MAPV.cluster); m.addLayer(MAPV.rfA); m.addLayer(MAPV.ogA); m.addLayer(MAPV.heads); m.addLayer(MAPV.trl); m.addLayer(MAPV.mlA); m.addLayer(MAPV.ogl); m.addLayer(MAPV.rfl); m.addLayer(MAPV.mll); m.addLayer(MAPV.ocA);
-  const mlGate=()=>{const on=m.getZoom()>=8; if(on&&!m.hasLayer(MAPV.mlA))m.addLayer(MAPV.mlA); else if(!on&&m.hasLayer(MAPV.mlA))m.removeLayer(MAPV.mlA)}; m.on("zoomend",mlGate); mlGate(); m.addLayer(MAPV.ocl); m.addLayer(MAPV.upl); m.addLayer(MAPV.lndl); m.on("popupopen",dxPopup); m.addLayer(MAPV.ct);
+  const mlGate=()=>{const on=m.getZoom()>=8; if(on&&!m.hasLayer(MAPV.mlA))m.addLayer(MAPV.mlA); else if(!on&&m.hasLayer(MAPV.mlA))m.removeLayer(MAPV.mlA)}; m.on("zoomend",mlGate); mlGate(); m.addLayer(MAPV.ocl); m.addLayer(MAPV.upl); m.addLayer(MAPV.dsl); m.addLayer(MAPV.lndl); m.on("popupopen",dxPopup); m.addLayer(MAPV.ct);
   m.on("zoomend",()=>{if(!MAPV.counties)return; if(m.getZoom()>=7){if(!m.hasLayer(MAPV.counties))MAPV.counties.addTo(m).bringToBack(),MAPV.base.bringToBack()}else if(m.hasLayer(MAPV.counties))m.removeLayer(MAPV.counties)});
   if(typeof fetch==="function"&&typeof topojson!=="undefined"){
     fetch("map/counties-10m.json").then(r=>r.json()).then(t=>{
@@ -361,6 +363,13 @@ function renderMap(){
     MAPV.upl.addLayers(UL.map(x=>L.marker([x[16],x[17]],{icon:L.divIcon({className:"",iconSize:[16,16],html:`<div style="width:12px;height:12px;margin:2px;background:${uc};border:2px solid ${od};transform:rotate(45deg);box-shadow:0 0 0 1px ${uc}"></div>`}),title:`${money(x[4])} · ${x[1]}`}).bindPopup(()=>upPopup(x),{maxWidth:300})));
     if(s)UL.forEach(x=>{const b=STBOX[s]=STBOX[s]||[90,180,-90,-180];b[0]=Math.min(b[0],x[16]);b[1]=Math.min(b[1],x[17]);b[2]=Math.max(b[2],x[16]);b[3]=Math.max(b[3],x[17])});
   }
+  MAPV.dsl.clearLayers(); let nDS=0;
+  if(!SO&&document.getElementById("showds").checked&&pt!=="l"&&typeof DS!=="undefined"&&DS.L){const dc=tok("--sky"), od=tok("--og-dot");
+    const DL=DS.L.filter(x=>dsOK(x,{s,nw,q}));
+    nDS=DL.length;
+    MAPV.dsl.addLayers(DL.map(x=>L.marker([x[15],x[16]],{icon:L.divIcon({className:"",iconSize:[18,18],html:`<div class="dsm${x[18]?" b":""}" style="background:${dc};border-color:${od}">${x[18]?"B":x[10]===2?"★":""}</div>`}),title:`${money(x[1])} · ${x[5]} acres · ${DSZ[x[0]].toLowerCase()} sky`}).bindPopup(()=>dsPopup(x),{maxWidth:300})));
+    if(s)DL.forEach(x=>{const b=STBOX[s]=STBOX[s]||[90,180,-90,-180];b[0]=Math.min(b[0],x[15]);b[1]=Math.min(b[1],x[16]);b[2]=Math.max(b[2],x[15]);b[3]=Math.max(b[3],x[16])});
+  }
   MAPV.lndl.clearLayers(); let nLD=0;
   if(!SO&&document.getElementById("showland").checked){const lc=tok("--land-map"), od=tok("--og-dot");
     const LL=LAND.L.filter(x=>landOK(x,{s,nw,q}));
@@ -369,7 +378,7 @@ function renderMap(){
     if(s)LL.forEach(x=>{const b=STBOX[s]=STBOX[s]||[90,180,-90,-180];b[0]=Math.min(b[0],x[2]);b[1]=Math.min(b[1],x[3]);b[2]=Math.max(b[2],x[2]);b[3]=Math.max(b[3],x[3])});
   }
   const shownStates=new Set(L0.map(o=>o.st));
-  document.getElementById("mapcount").textContent=`${L0.length.toLocaleString()} waterfront listing${L0.length===1?"":"s"} in ${shownStates.size} state${shownStates.size===1?"":"s"}`+(nH?` · ${nH} springhead listing${nH===1?"":"s"}`:"")+(nT?` · ${nT.toLocaleString()} house${nT===1?"":"s"} near bike trails`:"")+(nC?` · ${nC.toLocaleString()} city house${nC===1?"":"s"} near bike trails`:"")+(nO?` · ${nO} listing${nO===1?"":"s"} of 25+ acres near old growth`:"")+(nR?` · ${nR} of 25+ acres in rainforest country`:"")+(nM?` · ${nM} on wild lakes`:"")+(nOC?` · ${nOC} oceanfront`:"")+(nUP?` · ${nUP} upscale`:"")+(nLD?` · ${nLD.toLocaleString()} landscape`:"");
+  document.getElementById("mapcount").textContent=`${L0.length.toLocaleString()} waterfront listing${L0.length===1?"":"s"} in ${shownStates.size} state${shownStates.size===1?"":"s"}`+(nH?` · ${nH} springhead listing${nH===1?"":"s"}`:"")+(nT?` · ${nT.toLocaleString()} house${nT===1?"":"s"} near bike trails`:"")+(nC?` · ${nC.toLocaleString()} city house${nC===1?"":"s"} near bike trails`:"")+(nO?` · ${nO} listing${nO===1?"":"s"} of 25+ acres near old growth`:"")+(nR?` · ${nR} of 25+ acres in rainforest country`:"")+(nM?` · ${nM} on wild lakes`:"")+(nOC?` · ${nOC} oceanfront`:"")+(nUP?` · ${nUP} upscale`:"")+(nDS?` · ${nDS} dark-sky house${nDS===1?"":"s"}`:"")+(nLD?` · ${nLD.toLocaleString()} landscape`:"");
   if(WTD()&&!L0.length&&!nH&&!nC){const d=WTD(), n=new Set([...Object.values(LS).flatMap(v=>v.map(x=>x[12])),...SH.L.map(x=>x[12])].filter(p=>wtNear(p,d))).size;
     document.getElementById("mapcount").textContent=`No water listings within ${d===400?"¼ mile":d===800?"½ mile":"1 mile"} of a major bike trail${s?" in "+NAMES[s]:""}`+(s&&n?` · ${n} nationwide; set the state menu to All states to see them`:"");}
   if(s&&STBOX[s]){const b=STBOX[s];m.fitBounds([[b[0],b[1]],[b[2],b[3]]],{padding:[30,30],maxZoom:10})}

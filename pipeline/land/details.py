@@ -11,7 +11,7 @@ Usage: imported by run_land.py"""
 import csv, glob, json, os, re, sys, datetime
 csv.field_size_limit(10 ** 8)
 HERE = os.path.dirname(os.path.abspath(__file__)); PL = os.path.dirname(HERE)
-DIRS = ["wcsv", "heads/rf", "heads/rf_hi", "trails/rf", "cities/rf", "og/csv", "rain/csv", "wild/csv", "ocean/csv", "up/wcsv"]
+DIRS = ["wcsv", "heads/rf", "heads/rf_hi", "trails/rf", "cities/rf", "og/csv", "rain/csv", "wild/csv", "ocean/csv", "up/wcsv", "sky/csv"]
 TODAY = datetime.date.today().isoformat()
 NEW_DAYS = 7          # "New" on the site: first seen in the last week (the refresh runs daily)
 KEEP_DAYS = 60        # a home not seen for this long is forgotten
@@ -36,6 +36,11 @@ TAGS = [
     ("ct", "Cantilevered", r"\bcantilever\w*"),
     ("hs", "Built into the hillside", r"\bbuilt\s+into\s+(?:the\s+)?(?:hill|hillside|mountain|mountainside|rock|bluff|slope|landscape|earth)\b|\bearth[- ](?:sheltered|bermed|contact)\b|\bnestled\s+into\s+(?:the\s+)?(?:hill|hillside|mountainside|rock)\b|\bunderground\s+home\b"),
     ("og", "Off-grid", r"\boff[- ](?:the[- ])?grid\b"),
+    # barn-style homes (Dec 10, 2026; the Dark Sky tab highlights them): barndominium ("barndo"), shop-house ("shouse"), post-frame
+    # or pole-barn homes and converted barns. Restrictions ("no barndominiums") and build-one-here pitches are left out (BARN_NOT).
+    ("bn", "Barndominium", r"\bbarn[- ]?d[oa]min\w*|\bbarndos?\b|\bshouses?\b|\bshop[- ](?:house|home)\b|\bbarn[- ]style\s+(?:home|house|living)\b"
+                           r"|\bpost[- ]frame\s+(?:home|house|construction|building)\b|\bpole[- ]barn\s+(?:home|house)\b|\bbarn\s+(?:home|house)\b"
+                           r"|\bconverted\s+(?:\w+\s+)?barn\s+(?:home|house)\b|\bbarn\s+conversion\b"),
     # water access, for the frontage check (frontage/frontage.py): frontage named outright, or access that is shared or deeded only
     ("fw", "Frontage named", r"\b\d[\d,.]*\s*(?:ft|feet|foot|')\.?\s+(?:of\s+)?(?:private\s+|direct\s+|level\s+|sandy\s+|gentle\s+|deep\s+water\s+)?"
                              r"(?:water\s?front(?:age)?|frontage|shore\s?line|shore\s?front|lake\s?front(?:age)?|river\s?front(?:age)?)\b"
@@ -47,6 +52,7 @@ TAGS = [
 ]
 TAGRX = [(c, l, re.compile(p, re.I)) for c, l, p in TAGS]
 LABEL = {c: l for c, l, _ in TAGS}
+BARN_NOT = re.compile(r"\b(?:no|not|nor|prohibit\w*|restrict\w*|without|excludes?|build(?:ing)?|potential|could|would|ideal\s+(?:spot|site|for)|perfect\s+(?:spot|site|for)|room\s+for|future|plans?\s+for|dream(?:ing)?\s+of)\b[^.]{0,45}$", re.I)
 MFRX = re.compile(r"\b(?:manufactured|mobile)\s+homes?\b|\b(?:single|double|triple)[- ]?wide\b|\bmanufactured\s+housing\b|\btrailer\s+home\b", re.I)
 MF_NOT_BEFORE = re.compile(r"\b(?:no|not|nor|prohibit\w*|restrict\w*|without|never|excludes?|allow\w*|permit\w*|welcome|ok|okay)\b[^.]{0,40}$", re.I)
 MF_NOT_AFTER = re.compile(r"^[^.]{0,30}\b(?:allowed|permitted|prohibited|not\s+allowed|ok|okay|welcome|acceptable|restrict\w*|parks?|community|communities|lots?|pads?|sites?|hook[- ]?ups?)\b", re.I)
@@ -70,6 +76,7 @@ def mine(text):
             if c == "wf" and NOT_FALLS.search(text[max(0, m.start() - 40):m.end() + 40]): continue
             if c == "rk" and m.group(0) == "Boulder" and not re.search(r"(?:^|[.!?|]\s*)$", text[:m.start()]): continue
             if c == "cr" and re.match(r"brook\s+trout", text[m.start():m.end() + 7], re.I): continue
+            if c == "bn" and (BARN_NOT.search(text[max(0, m.start() - 50):m.start()]) or MF_NOT_AFTER.search(text[m.end():m.end() + 32])): continue
             out[c] = sentence(text, m.start(), m.end()); break
     if "ov" in out: out.pop("cr", None)
     return out
@@ -149,6 +156,9 @@ def is_new(reg, meta, pid):
     only the listings the tabs themselves first saw that day count (the rest were simply first seen because the record began)."""
     v = reg.get(pid)
     if not v or v[0] <= cutoff(): return False
+    # a tab's first search (the Dark Sky tab, Dec 10, 2026) finds homes that were simply never searched before: run_dark.py lists
+    # them under "quiet" for that day, so they aren't all "new"
+    if pid in set((meta.get("quiet") or {}).get(v[0], [])): return False
     frd = meta.get("first_run_date", TODAY)
     if v[0] != frd: return True
     k = id(meta)
@@ -157,8 +167,8 @@ def is_new(reg, meta, pid):
 
 # ---- the site's listing tables: where each keeps its path, first-seen date and "new" flag
 TABLES = {"LS": (12, 14, 15), "SH": (12, 14, 15), "TR": (11, 13, 14), "CT": (12, 14, 15), "OG": (12, 13, 14), "RF": (13, 14, 15),
-          "ML": (12, 13, 14), "OC": (12, 13, 14), "UP": (13, 14, 15)}
-LATI = {"LS": 16, "SH": 16, "TR": 15, "CT": 16, "OG": 15, "RF": 16, "ML": 15, "OC": 15, "UP": 16}
+          "ML": (12, 13, 14), "OC": (12, 13, 14), "UP": (13, 14, 15), "DS": (12, 13, 14)}
+LATI = {"LS": 16, "SH": 16, "TR": 15, "CT": 16, "OG": 15, "RF": 16, "ML": 15, "OC": 15, "UP": 16, "DS": 15}
 PIDRX = re.compile(r"/home/(\d+)")
 def page_obj(h, name):
     i = h.find("const " + name + "=")

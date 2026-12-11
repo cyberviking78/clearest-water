@@ -65,7 +65,7 @@ function exList(){
   const F=EX.L.filter(x=>exOK(x,o)).map(x=>[x,exFit(x,w)]), so=$x("exsort").value;
   F.sort(so==="p"?(a,b)=>(a[0][4]||0)-(b[0][4]||0):so==="n"?(a,b)=>(b[0][14]||"").localeCompare(a[0][14]||"")||b[1]-a[1]:so==="a"?(a,b)=>(b[0][9]||0)-(a[0][9]||0):(a,b)=>b[1]-a[1]||(a[0][4]||0)-(b[0][4]||0));
   return F}
-const TABW={LS:"Property",SH:"Springheads",TR:"Trails",CT:"Cities",OG:"Old Growth",RF:"Rainforest",ML:"Wild Lakes",OC:"Oceanfront",UP:"Upscale",LAND:"Landscape"};
+const TABW={LS:"Property",SH:"Springheads",TR:"Trails",CT:"Cities",OG:"Old Growth",RF:"Rainforest",ML:"Wild Lakes",OC:"Oceanfront",UP:"Upscale",DS:"Dark Sky",LAND:"Landscape"};
 function exFacts1(x){const [,,,,,ty,beds,baths,sqft,ac,yr]=x;
   return (ty==="l"?["Land",ac?ac+" acres":null]:["House",beds!=null?beds+" bd":null,baths!=null?baths+" ba":null,sqft?sqft.toLocaleString()+" sq ft":null,ac?ac+" acres":null,yr?"built "+yr:null]).filter(Boolean).join(" · ")}
 const exDist=m=>m<805?Math.round(m*3.281/50)*50+" ft":(m/1609.34).toFixed(1)+" mi";

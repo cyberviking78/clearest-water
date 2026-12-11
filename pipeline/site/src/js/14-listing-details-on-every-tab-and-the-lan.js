@@ -1,7 +1,7 @@
 /* ---------- listing details on every tab, and the Landscape tab (pipeline/land) ---------- */
 let DX=null, DXO=null;
 const DXCDN="https://ssl.cdn-redfin.com/photo/";
-const DXT={LS:12,SH:12,TR:11,CT:12,OG:12,RF:13,ML:12,OC:12,UP:13};
+const DXT={LS:12,SH:12,TR:11,CT:12,OG:12,RF:13,ML:12,OC:12,UP:13,DS:12};
 const LANDI=new Map(LAND.L.map(x=>[x[0],x]));
 const pidOf=s=>{const m=/\/home\/(\d+)/.exec(s||"");return m?m[1]:null};
 function dxRec(pid){return DX&&pid?DX.D[pid]:null}
@@ -49,7 +49,7 @@ document.addEventListener("keydown",e=>{if(document.getElementById("dxbox").hidd
   bx.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
   bx.addEventListener("touchend",e=>{if(x0==null)return; const dx=e.changedTouches[0].clientX-x0; x0=null; if(Math.abs(dx)>40)dxStep(dx<0?1:-1)},{passive:true})}
 /* manufactured homes: drop them from every tab's list (and the map) while the box is ticked */
-const DXA=()=>({SH,TR,CT,OG,RF,ML,OC,UP});
+const DXA=()=>({SH,TR,CT,OG,RF,ML,OC,UP,DS});
 function mfApply(){if(!DX)return; const on=document.getElementById("hidemf").checked, off=!!(document.getElementById("hideflood")||{}).checked, wa=!!(document.getElementById("wacc")||{}).value, A=DXA(); DXO=DXO||{};
   /* each table's full list is kept the first time it's filtered, and again if the table is replaced (the web copy loads tables later) */
   const keep=(pi,n)=>x=>{const p=pidOf(x[pi]), d=dxRec(p), g=DX.G&&DX.G[p]; return !(on&&d&&d[5]===1)&&!(off&&g&&g[0]>=4)&&wfKeep(n,p)};
@@ -68,7 +68,7 @@ function dxLoad(){if(typeof fetch!=="function")return;
 setTimeout(dxLoad,300);
 /* Landscape tab */
 const LANDF={creek:["creek","creek-h","over","creek-d"],over:["creek-h","over"],falls:["falls","falls-d"],spring:["spring","spring-d"],rock:["rock","boulders","rock-d","bluff-d","hill-d"],relief:["relief"],design:["fl-d","ct-d","ar-d","gl-d","st-d"]};
-const TABN={LS:"Property",SH:"Springheads",TR:"Trails",CT:"Cities",OG:"Old Growth",RF:"Rainforest",ML:"Wild Lakes",OC:"Oceanfront",UP:"Upscale"};
+const TABN={LS:"Property",SH:"Springheads",TR:"Trails",CT:"Cities",OG:"Old Growth",RF:"Rainforest",ML:"Wild Lakes",OC:"Oceanfront",UP:"Upscale",DS:"Dark Sky"};
 function landHas(x,f){if(!f)return true; if(f==="creek")return x[18].some(z=>(z[0]==="creek"&&z[1]>=2)||z[0]==="creek-h"||z[0]==="over"); if(f==="over")return x[18].some(z=>z[0]==="creek-h"||z[0]==="over");
   if(f==="falls")return x[18].some(z=>z[0]==="falls"||z[0]==="falls-d"); if(f==="relief")return x[18].some(z=>z[0]==="relief"&&z[1]>=1);
   return x[18].some(z=>LANDF[f].includes(z[0]))}
