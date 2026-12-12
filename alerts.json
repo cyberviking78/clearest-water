@@ -1,1364 +1,282 @@
 {
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "first_run": false,
- "new_today": 516,
- "n": 59,
+ "new_today": 346,
+ "n": 12,
  "items": [
   {
-   "pid": "90492636",
-   "url": "https://www.redfin.com/WI/Spring-Green/5475-Knobs-Rd-53588/home/90492636",
-   "price": 599900,
+   "pid": "62810035",
+   "url": "https://www.redfin.com/TN/Knoxville/4808-Deanbrook-Rd-37920/home/62810035",
+   "price": 485000,
    "type": "house",
    "beds": 4.0,
    "baths": 2.0,
-   "sqft": 2356,
-   "acres": 30.0,
-   "addr": "5475 Knobs Rd",
-   "city": "Spring Green",
-   "st": "WI",
-   "lat": 43.081954,
-   "lon": -90.0351503,
+   "sqft": 1914,
+   "acres": 1.31,
+   "addr": "4808 Deanbrook Rd",
+   "city": "Knoxville",
+   "st": "TN",
+   "lat": 35.9204717,
+   "lon": -83.9468677,
    "why": [
-    "Landscape score 7: Frank Lloyd Wright or organic architecture, by the description; seasonal stream on the lot, 81 m from the house; spring-fed, by the description",
-    "Described as Frank Lloyd Wright or organic architecture: “10 MINUTES TO TALIESIN.”"
+    "Landscape score 7: Spring Creek, year-round stream on the lot, 39 m from the house; rock outcrop soil within about 330 ft: Loyston-Talbott-Rock outcrop complex (22% rock outcrop); the ground rises and falls 74 ft within 330 ft of the house"
    ],
    "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/129/mbphotov3/827/genMid.2035827_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/177/mbphotov3/218/genMid.1364218_0.jpg",
    "tabs": [
     "LAND"
    ]
   },
   {
-   "pid": "57788374",
-   "url": "https://www.redfin.com/WI/Dodgeville/3338-Rohowetz-Rd-53533/home/57788374",
-   "price": 699900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 3.0,
-   "sqft": 2400,
-   "acres": 40.0,
-   "addr": "3338 Rohowetz Rd",
-   "city": "Dodgeville",
-   "st": "WI",
-   "lat": 43.0271616,
-   "lon": -90.2104585,
-   "why": [
-    "Landscape score 7: Flint Creek, year-round stream on the lot, 177 m from the house; Frank Lloyd Wright or organic architecture, by the description; the ground rises and falls 85 ft within 330 ft of the house",
-    "Described as Frank Lloyd Wright or organic architecture: “This Frank Lloyd Wright feel home has character including built-ins and wall cutouts.”"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/129/mbphotov3/417/genMid.2036417_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "170957812",
-   "url": "https://www.redfin.com/CA/Grass-Valley/16101-Barbara-Ct-95949/home/170957812",
-   "price": 295000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.0,
-   "sqft": 760,
-   "acres": 10.03,
-   "addr": "16101 Barbara Ct",
-   "city": "Grass Valley",
-   "st": "CA",
-   "lat": 39.1273058,
-   "lon": -121.1886457,
-   "why": [
-    "Landscape score 10: seasonal stream runs under the house (its building outline); rock outcrop soil at the house: Ahwahnee-Rock outcrop complex (20% rock outcrop); the ground rises and falls 115 ft within 330 ft of the house"
-   ],
-   "landscape": 10,
-   "photo": "https://ssl.cdn-redfin.com/photo/77/mbphotov3/694/genMid.226020694_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "45550417",
-   "url": "https://www.redfin.com/CA/Chico/5056-Hooper-Ln-95928/home/45550417",
-   "price": 649000,
-   "type": "house",
-   "beds": 5.0,
-   "baths": 3.0,
-   "sqft": 3447,
-   "acres": 6.44,
-   "addr": "5056 Hooper Ln",
-   "city": "Chico",
-   "st": "CA",
-   "lat": 39.7808531,
-   "lon": -121.6665699,
-   "why": [
-    "Landscape score 10: seasonal stream runs under the house (its building outline); the description names a waterfall; rock outcrop soil within about 330 ft: Ultic Haploxeralfs-Rockstripe-Rock outcrop (15% rock outcrop)"
-   ],
-   "landscape": 10,
-   "photo": "https://ssl.cdn-redfin.com/photo/45/mbphotov3/959/genMid.SN26205959_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "200578732",
-   "url": "https://www.redfin.com/UT/Fairview/26-Birch-Creek-Dr-84629/unit-D26-28/home/200578732",
-   "price": 749900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 3072,
-   "acres": 5.87,
-   "addr": "26 Birch Creek Dr Unit D26&28",
-   "city": "Fairview",
-   "st": "UT",
-   "lat": 39.5923056,
-   "lon": -111.3777558,
-   "why": [
-    "Landscape score 10: North Fork Birch Creek, year-round stream on the lot, 46 m from the house; the ground rises and falls 208 ft within 330 ft of the house; the description names a waterfall"
-   ],
-   "landscape": 10,
-   "photo": "https://ssl.cdn-redfin.com/photo/171/mbphotov3/465/genMid.2153465_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "124415200",
-   "url": "https://www.redfin.com/CA/Weaverville/3051-Oregon-St-96093/home/124415200",
-   "price": 529000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 2192,
-   "acres": 7.68,
-   "addr": "3051 Oregon St",
-   "city": "Weaverville",
-   "st": "CA",
-   "lat": 40.731428,
-   "lon": -122.9819515,
-   "why": [
-    "Landscape score 9: the ground rises and falls 185 ft within 330 ft of the house; seasonal stream on the lot, 69 m from the house; the description names a waterfall"
-   ],
-   "landscape": 9,
-   "photo": "https://ssl.cdn-redfin.com/photo/45/mbphotov3/546/genMid.SN26254546_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "161583789",
-   "url": "https://www.redfin.com/WA/Ford/48428-Bull-Run-Rd-E-99013/home/161583789",
-   "price": 629000,
-   "type": "house",
-   "beds": 1.0,
-   "baths": 1.0,
-   "sqft": null,
-   "acres": 143.24,
-   "addr": "48428 E Bull Run Rd",
-   "city": "Ford",
-   "st": "WA",
-   "lat": 47.8152032,
-   "lon": -117.9427942,
-   "why": [
-    "Landscape score 9: Spring Creek, year-round stream on the lot, 99 m from the house; the description names a waterfall; rock outcrop soil within about 330 ft: Rock outcrop (100% rock outcrop)"
-   ],
-   "landscape": 9,
-   "photo": "https://ssl.cdn-redfin.com/photo/241/mbphotov3/722/genMid.202627722_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "165879818",
-   "url": "https://www.redfin.com/OR/Riddle/4696-Cow-Creek-Rd-97469/home/165879818",
-   "price": 649000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 1344,
-   "acres": 23.0,
-   "addr": "4696 Cow Creek Rd",
-   "city": "Riddle",
-   "st": "OR",
-   "lat": 42.922581,
-   "lon": -123.490822,
-   "why": [
-    "Landscape score 9: seasonal stream at the house (7 m from its map point); rock outcrop soil at the house: Rock outcrop (100% rock outcrop); the ground rises and falls 306 ft within 330 ft of the house"
-   ],
-   "landscape": 9,
-   "photo": "https://ssl.cdn-redfin.com/photo/84/mbphotov3/904/genMid.258104904_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "66069896",
-   "url": "https://www.redfin.com/CO/Golden/30620-Highway-72-80403/home/66069896",
-   "price": 696482,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 2819,
-   "acres": 5.33,
-   "addr": "30620 Highway 72",
-   "city": "Golden",
-   "st": "CO",
-   "lat": 39.906174,
-   "lon": -105.349202,
-   "why": [
-    "Landscape score 9: Coal Creek, year-round stream on the lot, 20 m from the house; rock outcrop soil within about 330 ft: Grimstone-Hiwan-Rock outcrop complex (20% rock outcrop); the ground rises and falls 118 ft within 330 ft of the house"
-   ],
-   "landscape": 9,
-   "photo": "https://ssl.cdn-redfin.com/photo/94/mbphotov3/004/genMid.8896004_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "140260872",
-   "url": "https://www.redfin.com/NY/Bearsville/51-Hutchin-Hill-Rd-12409/home/140260872",
-   "price": 699000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 1586,
-   "acres": 5.01,
-   "addr": "51 Hutchin Hill Rd",
-   "city": "Bearsville",
-   "st": "NY",
-   "lat": 42.070039,
-   "lon": -74.1596244,
-   "why": [
-    "Landscape score 9: Saw Kill, year-round stream on the lot, 31 m from the house; rock outcrop soil at the house: Arnot-Oquaga-Rock outcrop complex (20% rock outcrop); boulders, outcrops or ledges, by the description"
-   ],
-   "landscape": 9,
-   "photo": "https://ssl.cdn-redfin.com/photo/269/mbphotov3/080/genMid.1062080_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "204579764",
-   "url": "https://www.redfin.com/WV/Lizemores/14963-Clay-Hwy-25125/home/204579764",
-   "price": 359000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 1.5,
-   "sqft": 1380,
-   "acres": 63.0,
-   "addr": "14963 Clay Hwy",
-   "city": "Lizemores",
-   "st": "WV",
-   "lat": 38.325604,
-   "lon": -81.175104,
-   "why": [
-    "Landscape score 8: Right Fork Sycamore Creek, year-round stream on the lot, 176 m from the house; the ground rises and falls 167 ft within 330 ft of the house; a 0.2-acre pond on the lot"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/627/mbphotov3/474/genMid.285474_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "197522722",
-   "url": "https://www.redfin.com/WV/Hinton/1925-Freezeland-Mountain-Rd-25951/home/197522722",
-   "price": 399000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.0,
-   "sqft": 456,
-   "acres": 45.0,
-   "addr": "1925 Freezeland Mtn",
-   "city": "Hinton",
-   "st": "WV",
-   "lat": 37.7091547,
-   "lon": -80.9139121,
-   "why": [
-    "Landscape score 8: the ground rises and falls 312 ft within 330 ft of the house; Big Branch, seasonal stream on the lot, 126 m from the house; the description names a waterfall"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/636/mbphotov3/244/genMid.26-1244_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "205692682",
-   "url": "https://www.redfin.com/VT/Monkton/1318-Boro-Hill-RD-05469/home/205692682",
-   "price": 439000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.0,
-   "sqft": 1702,
-   "acres": 9.9,
-   "addr": "1318 Boro Hill Rd",
-   "city": "Monkton",
-   "st": "VT",
-   "lat": 44.223862915184945,
-   "lon": -73.13549705810546,
-   "why": [
-    "Landscape score 8: year-round stream on the lot, 96 m from the house; boulders, outcrops or ledges, by the description; the ground rises and falls 122 ft within 330 ft of the house"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/154/mbphotov3/525/genMid.5111525_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "167312084",
-   "url": "https://www.redfin.com/CA/Somerset/7431-Buzzards-Gulch-Rd-95684/home/167312084",
-   "price": 450000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.5,
-   "sqft": 2178,
-   "acres": 10.01,
-   "addr": "7431 Buzzards Gulch Rd",
-   "city": "Somerset",
-   "st": "CA",
-   "lat": 38.5982445,
-   "lon": -120.7328558,
-   "why": [
-    "Landscape score 8: rock outcrop soil at the house: Chaix very rocky coarse sandy loam (15% rock outcrop); seasonal stream on the lot, 107 m from the house; boulders, outcrops or ledges, by the description"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/77/mbphotov3/744/genMid.226137744_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "35202868",
-   "url": "https://www.redfin.com/CO/Golden/867-Gross-Dam-Rd-80403/home/35202868",
-   "price": 469000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 1256,
-   "acres": 10.05,
-   "addr": "867 Gross Dam Rd",
-   "city": "Golden",
-   "st": "CO",
-   "lat": 39.9145796,
-   "lon": -105.3497254,
-   "why": [
-    "Landscape score 8: the ground rises and falls 181 ft within 330 ft of the house; seasonal stream on the lot, 13 m from the house; rock outcrop soil within about 330 ft: Juget-Rock outcrop complex (30% rock outcrop)"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/91/mbphotov3/095/genMid.1072095_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "180034344",
-   "url": "https://www.redfin.com/MO/Branson/700-El-Monte-Rd-65616/home/180034344",
-   "price": 489000,
-   "type": "house",
-   "beds": 1.0,
-   "baths": 1.0,
-   "sqft": 545,
-   "acres": 52.04,
-   "addr": "700 El Monte Rd",
-   "city": "Branson",
-   "st": "MO",
-   "lat": 36.724561,
-   "lon": -93.269004,
-   "why": [
-    "Landscape score 8: rock outcrop soil at the house: Gasconade-Gatewood-Rock outcrop complex (15% rock outcrop); Emory Creek, seasonal stream on the lot, 197 m from the house; spring-fed, by the description"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/349/mbphotov3/903/genMid.60320903_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "201023982",
-   "url": "https://www.redfin.com/AR/West-Fork/11859-Arkansas-156-72774/home/201023982",
-   "price": 492000,
+   "pid": "194971508",
+   "url": "https://www.redfin.com/CO/Canon-City/269-Canyon-Ter-81212/home/194971508",
+   "price": 635000,
    "type": "house",
    "beds": 5.0,
    "baths": 2.5,
-   "sqft": 2298,
-   "acres": 34.5,
-   "addr": "11859 W Highway 156",
-   "city": "West Fork",
-   "st": "AR",
-   "lat": 35.9069107,
-   "lon": -94.2592442,
-   "why": [
-    "Landscape score 8: seasonal stream on the lot, 45 m from the house; rock outcrop soil within about 330 ft: Rock land (100% rock outcrop); spring-fed, by the description"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/295/mbphotov3/521/genMid.1340521_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "45551123",
-   "url": "https://www.redfin.com/CA/Chico/13411-Bean-Flat-Rd-95928/home/45551123",
-   "price": 499000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 1.0,
-   "sqft": 1238,
-   "acres": 50.12,
-   "addr": "13411 Bean Flt",
-   "city": "Chico",
-   "st": "CA",
-   "lat": 39.7928955,
-   "lon": -121.6625345,
-   "why": [
-    "Landscape score 8: seasonal stream on the lot, 12 m from the house; rock outcrop soil within about 330 ft: Ultic Haploxeralfs-Rockstripe-Rock outcrop (15% rock outcrop); the ground rises and falls 121 ft within 330 ft of the house"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/45/mbphotov3/750/genMid.SN26192750_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "167342760",
-   "url": "https://www.redfin.com/CA/Placerville/4910-Chisholm-Trl-95667/home/167342760",
-   "price": 499000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1500,
-   "acres": 10.62,
-   "addr": "4910 Chisholm Trl",
-   "city": "Placerville",
-   "st": "CA",
-   "lat": 38.6649636,
-   "lon": -120.6983854,
-   "why": [
-    "Landscape score 8: rock outcrop soil at the house: Ahwahnee very rocky coarse sandy loam (15% rock outcrop); seasonal stream on the lot, 43 m from the house; the ground rises and falls 140 ft within 330 ft of the house"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/77/mbphotov3/726/genMid.226134726_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "131034833",
-   "url": "https://www.redfin.com/NY/Herkimer/3391-State-Route-28-13350/home/131034833",
-   "price": 535000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 3.0,
-   "sqft": 2163,
-   "acres": 5.0,
-   "addr": "3391 State Route 28",
-   "city": "Herkimer",
-   "st": "NY",
-   "lat": 43.0655752,
-   "lon": -74.9918667,
-   "why": [
-    "Landscape score 8: year-round stream on the lot, 80 m from the house; rock outcrop soil within about 330 ft: Shaly rock land (50% rock outcrop); the ground rises and falls 160 ft within 330 ft of the house"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/189/mbphotov3/808/genMid.S1721808_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "136354690",
-   "url": "https://www.redfin.com/MT/Laurel/3111-Chief-Looking-Glass-Rd-59044/home/136354690",
-   "price": 555000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 2370,
-   "acres": 20.4,
-   "addr": "3111 Chief Looking Glass Rd",
-   "city": "Laurel",
-   "st": "MT",
-   "lat": 45.7177551,
-   "lon": -108.875199,
-   "why": [
-    "Landscape score 8: rock outcrop soil at the house: Rock land (90% rock outcrop); seasonal stream on the lot, 77 m from the house; the ground rises and falls 148 ft within 330 ft of the house"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/307/mbphotov3/779/genMid.360779_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "137980247",
-   "url": "https://www.redfin.com/NM/Cerrillos/88-Morning-Sun-Rd-87010/home/137980247",
-   "price": 655000,
-   "type": "house",
-   "beds": 1.0,
-   "baths": 1.0,
-   "sqft": 1981,
-   "acres": 162.59,
-   "addr": "88 Morning Sun",
-   "city": "Cerrillos",
-   "st": "NM",
-   "lat": 35.4355903,
-   "lon": -106.2151723,
-   "why": [
-    "Landscape score 8: rock outcrop soil at the house: Rock outcrop-Skyvillage complex (50% rock outcrop); seasonal stream on the lot, 294 m from the house; boulders, outcrops or ledges, by the description"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/215/mbphotov3/001/genMid.202605001_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "61727107",
-   "url": "https://www.redfin.com/CO/Craig/1070-Johnson-Way-81625/home/61727107",
-   "price": 699000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.5,
-   "sqft": 3743,
-   "acres": 35.47,
-   "addr": "1070 Johnson Way",
-   "city": "Craig",
+   "sqft": 17320,
+   "acres": 35.51,
+   "addr": "269 Canyon Ter",
+   "city": "Canon City",
    "st": "CO",
-   "lat": 40.5220483,
-   "lon": -107.4822132,
+   "lat": 38.609626,
+   "lon": -105.453982,
    "why": [
-    "Landscape score 8: rock outcrop soil at the house: Torriorthents-Rock outcrop (40% rock outcrop); seasonal stream on the lot, 133 m from the house; boulders, outcrops or ledges, by the description"
+    "Custom-built house on 35.5 acres under a excellent night sky (barndominium)"
    ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/65/mbphotov3/335/genMid.24291335_0.jpg",
+   "landscape": 6,
+   "photo": "https://ssl.cdn-redfin.com/photo/413/mbphotov3/439/genMid.7067439_0.jpg",
    "tabs": [
+    "DS",
     "LAND"
    ]
   },
   {
-   "pid": "129496447",
-   "url": "https://www.redfin.com/VA/Christiansburg/2944-Pilot-Rd-24073/home/129496447",
-   "price": 239900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 1.0,
-   "sqft": 1220,
-   "acres": 5.39,
-   "addr": "2944 Pilot Rd",
-   "city": "Christiansburg",
-   "st": "VA",
-   "lat": 37.0979965,
-   "lon": -80.3828961,
-   "why": [
-    "Landscape score 7: rock outcrop soil at the house: Caneyville-Opequon-Rock outcrop complex (20% rock outcrop); seasonal stream on the lot, 22 m from the house; the ground rises and falls 124 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/298/mbphotov3/539/genMid.933539_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "183007800",
-   "url": "https://www.redfin.com/UT/Fruitland/2106-S-Remington-Rd-84027/home/183007800",
-   "price": 245000,
+   "pid": "136376168",
+   "url": "https://www.redfin.com/MI/Owosso/634-7th-St-48867/home/136376168",
+   "price": 129900,
    "type": "house",
    "beds": 3.0,
    "baths": 2.0,
-   "sqft": 1264,
-   "acres": 5.0,
-   "addr": "2106 S Remington Rd",
-   "city": "Fruitland",
-   "st": "UT",
-   "lat": 40.2682945,
-   "lon": -110.8435157,
-   "why": [
-    "Landscape score 7: rock outcrop soil at the house: Moonshine-Rock outcrop-Cockey complex (20% rock outcrop); the ground rises and falls 205 ft within 330 ft of the house; the description names a creek or stream"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/171/mbphotov3/703/genMid.2185703_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "179022484",
-   "url": "https://www.redfin.com/VA/Thaxton/3287-Cool-Springs-Rd-24174/home/179022484",
-   "price": 275000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.0,
-   "sqft": 876,
-   "acres": 20.41,
-   "addr": "3287 Cool Springs Rd",
-   "city": "Thaxton",
-   "st": "VA",
-   "lat": 37.4014669,
-   "lon": -79.661029,
-   "why": [
-    "Landscape score 7: the ground rises and falls 174 ft within 330 ft of the house; Camp Creek, seasonal stream on the lot, 60 m from the house; boulders, outcrops or ledges, by the description"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/327/mbphotov3/194/genMid.370194_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "117844293",
-   "url": "https://www.redfin.com/AR/Omaha/19764-Dubuque-Rd-72662/home/117844293",
-   "price": 314900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1120,
-   "acres": 98.0,
-   "addr": "19764 Dubuque Rd",
-   "city": "Omaha",
-   "st": "AR",
-   "lat": 36.4466057,
-   "lon": -93.1171068,
-   "why": [
-    "Landscape score 7: boulders, outcrops or ledges, by the description; the ground rises and falls 130 ft within 330 ft of the house; the description names a creek or stream"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/184/mbphotov3/384/genMid.26040384_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "185179459",
-   "url": "https://www.redfin.com/OK/Jennings/364377-E-5400-Rd-74038/home/185179459",
-   "price": 328000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.5,
-   "sqft": 1224,
-   "acres": 40.0,
-   "addr": "364377 E 5400 Rd",
-   "city": "Jennings",
-   "st": "OK",
-   "lat": 36.2372609,
-   "lon": -96.51085,
-   "why": [
-    "Landscape score 7: Cedar Creek, year-round stream on the lot, 182 m from the house; rock outcrop soil within about 330 ft: Niotaze-Bigheart-Rock outcrop complex (19% rock outcrop); a pond, by the description"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/164/mbphotov3/262/genMid.2640262_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "117865035",
-   "url": "https://www.redfin.com/AR/Harrison/4657-Chaney-Hollow-Dr-72601/home/117865035",
-   "price": 349900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 1.5,
-   "sqft": 1465,
-   "acres": 20.0,
-   "addr": "4657 Chaney Hollow Dr",
-   "city": "Harrison",
-   "st": "AR",
-   "lat": 36.2738862,
-   "lon": -92.9561901,
-   "why": [
-    "Landscape score 7: year-round stream on the lot, 44 m from the house; boulders, outcrops or ledges, by the description; the ground rises and falls 114 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/295/mbphotov3/124/genMid.1366124_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "114723421",
-   "url": "https://www.redfin.com/CA/West-Point/955-Grinding-Rock-Ct-95255/home/114723421",
-   "price": 389000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1664,
-   "acres": 7.46,
-   "addr": "955 Grinding Rock Ct",
-   "city": "West Point",
-   "st": "CA",
-   "lat": 38.414399,
-   "lon": -120.522866,
-   "why": [
-    "Landscape score 7: seasonal stream at the house (12 m from its map point); rock outcrop soil within about 330 ft: Holland-Chawanakee-Rock outcrop complex (25% rock outcrop); the ground rises and falls 115 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/77/mbphotov3/816/genMid.226134816_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "131401403",
-   "url": "https://www.redfin.com/MO/Highlandville/594-Springview-Dr-65669/home/131401403",
-   "price": 405000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.5,
-   "sqft": 2709,
-   "acres": 6.9,
-   "addr": "594 Springview Dr",
-   "city": "Highlandville",
-   "st": "MO",
-   "lat": 36.8880598,
-   "lon": -93.2784169,
-   "why": [
-    "Landscape score 7: seasonal stream on the lot, 79 m from the house; the description names a waterfall; the ground rises and falls 113 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/349/mbphotov3/770/genMid.60336770_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "92732207",
-   "url": "https://www.redfin.com/NY/Fultonham/344-Pleasant-Valley-Rd-12071/home/92732207",
-   "price": 425000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.5,
-   "sqft": 660,
-   "acres": 56.36,
-   "addr": "344 Pleasant Valley Rd",
-   "city": "Fultonham",
-   "st": "NY",
-   "lat": 42.566511,
-   "lon": -74.4174091,
-   "why": [
-    "Landscape score 7: year-round stream on the lot, 18 m from the house; the description names a waterfall; the ground rises and falls 112 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/175/mbphotov3/406/genMid.202630406_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "122080303",
-   "url": "https://www.redfin.com/VA/Bedford/1907-Karnes-Rd-24523/home/122080303",
-   "price": 435000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1640,
-   "acres": 10.82,
-   "addr": "1907 Karnes Rd Rd",
-   "city": "Bedford",
-   "st": "VA",
-   "lat": 37.4215552,
-   "lon": -79.5894337,
-   "why": [
-    "Landscape score 7: seasonal stream on the lot, 17 m from the house; boulders, outcrops or ledges, by the description; the ground rises and falls 123 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/327/mbphotov3/299/genMid.368299_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "106355626",
-   "url": "https://www.redfin.com/NY/Berne/727-Irish-Hill-Rd-12023/home/106355626",
-   "price": 464900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1800,
-   "acres": 32.05,
-   "addr": "727 Irish Hill Rd",
-   "city": "Berne",
-   "st": "NY",
-   "lat": 42.6226784,
-   "lon": -74.13584,
-   "why": [
-    "Landscape score 7: year-round stream on the lot, 181 m from the house; the description names a waterfall; the ground rises and falls 123 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/175/mbphotov3/749/genMid.202626749_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "45593682",
-   "url": "https://www.redfin.com/CA/Forest-Ranch/4625-Dear-Abby-Rd-95942/home/45593682",
-   "price": 494000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 3.5,
-   "sqft": 2593,
-   "acres": 5.12,
-   "addr": "4625 Dear Abby Rd",
-   "city": "Forest Ranch",
-   "st": "CA",
-   "lat": 39.8835609,
-   "lon": -121.6820979,
-   "why": [
-    "Landscape score 7: rock outcrop soil at the house: Ultic Haploxeralfs-Rockstripe-Rock outcrop (15% rock outcrop); the ground rises and falls 144 ft within 330 ft of the house; seasonal stream 92 m away"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/45/mbphotov3/844/genMid.SN26162844_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "61042125",
-   "url": "https://www.redfin.com/CA/Caliente/15185-Rancheria-Creek-Rd-93518/home/61042125",
-   "price": 499000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 3.0,
-   "sqft": 2270,
-   "acres": 140.0,
-   "addr": "15185 Rancheria Creek Rd",
-   "city": "Caliente",
-   "st": "CA",
-   "lat": 35.3929609,
-   "lon": -118.4027957,
-   "why": [
-    "Landscape score 7: seasonal stream on the lot, 19 m from the house; boulders, outcrops or ledges, by the description; the ground rises and falls 162 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/45/mbphotov3/326/genMid.PV26094326_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "92663339",
-   "url": "https://www.redfin.com/NY/Delanson/341-Schoonmaker-Rd-12053/home/92663339",
-   "price": 499900,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 3.5,
-   "sqft": 2269,
-   "acres": 6.8,
-   "addr": "341 Schoonmaker Rd",
-   "city": "Delanson",
-   "st": "NY",
-   "lat": 42.7410378,
-   "lon": -74.2484627,
-   "why": [
-    "Landscape score 7: year-round stream on the lot, 70 m from the house; the ground rises and falls 104 ft within 330 ft of the house; a pond, by the description"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/175/mbphotov3/671/genMid.202626671_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "69873474",
-   "url": "https://www.redfin.com/CA/Tehachapi/24409-San-Juan-Dr-93561/home/69873474",
-   "price": 520000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 3.5,
-   "sqft": 3913,
-   "acres": 30.65,
-   "addr": "24409 San Juan",
-   "city": "Tehachapi",
-   "st": "CA",
-   "lat": 35.1780769,
-   "lon": -118.6324032,
-   "why": [
-    "Landscape score 7: the ground rises and falls 211 ft within 330 ft of the house; seasonal stream on the lot, 63 m from the house; boulders, outcrops or ledges, by the description"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/45/mbphotov3/829/genMid.OC26233829_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "45633559",
-   "url": "https://www.redfin.com/CA/Sutter-Creek/13171-Ridge-Ct-95685/home/45633559",
-   "price": 524500,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1504,
-   "acres": 18.27,
-   "addr": "13171 Ridge Ct",
-   "city": "Sutter Creek",
-   "st": "CA",
-   "lat": 38.400093,
-   "lon": -120.737821,
-   "why": [
-    "Landscape score 7: rock outcrop soil at the house: Maymen-Mariposa complex (30% rock outcrop); seasonal stream on the lot, 132 m from the house; the ground rises and falls 132 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/77/mbphotov3/451/genMid.226114451_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "129990399",
-   "url": "https://www.redfin.com/CO/Black-Hawk/4487-Smith-Hill-Rd-80422/home/129990399",
-   "price": 535000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.0,
-   "sqft": 1428,
-   "acres": 16.0,
-   "addr": "4487 Smith Hill Rd",
-   "city": "Black Hawk",
-   "st": "CO",
-   "lat": 39.8216169,
-   "lon": -105.4109232,
-   "why": [
-    "Landscape score 7: rock outcrop soil at the house: Grimstone-Peeler-Rock outcrop complex (20% rock outcrop); the ground rises and falls 150 ft within 330 ft of the house; spring-fed, by the description"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/94/mbphotov3/702/genMid.7966702_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "106851950",
-   "url": "https://www.redfin.com/ID/Lewiston/2707-Lindsay-Creek-Rd-83501/home/106851950",
-   "price": 550000,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 2.0,
-   "sqft": 2448,
-   "acres": 19.73,
-   "addr": "2707 Lindsay Creek Rd",
-   "city": "Lewiston",
-   "st": "ID",
-   "lat": 46.3931072,
-   "lon": -116.9390285,
-   "why": [
-    "Landscape score 7: Lindsay Creek, year-round stream on the lot, 25 m from the house; rock outcrop soil within about 330 ft: Lickskillet-Alpowa-Rock outcrop complex (15% rock outcrop); the ground rises and falls 142 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/228/mbphotov3/704/genMid.99003704_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "180621025",
-   "url": "https://www.redfin.com/UT/Hurricane/2497-S-630-W-84737/home/180621025",
-   "price": 560000,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 2.0,
-   "sqft": 1890,
+   "sqft": 1231,
    "acres": 0.2,
-   "addr": "2497 S 630 W",
-   "city": "Hurricane",
-   "st": "UT",
-   "lat": 37.1380663,
-   "lon": -113.2994473,
-   "why": [
-    "Landscape score 7: seasonal stream on the lot, 24 m from the house; rock outcrop soil within about 330 ft: Rock outcrop (100% rock outcrop); the ground rises and falls 142 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/470/mbphotov3/743/genMid.26-274743_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "202385883",
-   "url": "https://www.redfin.com/OK/Tahlequah/25031-S-490-Rd-74464/home/202385883",
-   "price": 585200,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1904,
-   "acres": 70.0,
-   "addr": "25031 S 490 Rd",
-   "city": "Tahlequah",
-   "st": "OK",
-   "lat": 35.8095933,
-   "lon": -95.0267591,
-   "why": [
-    "Landscape score 7: rock outcrop soil within about 330 ft: Shidler-Rock outcrop complex (38% rock outcrop); built into the hillside, by the description; the ground rises and falls 112 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/164/mbphotov3/619/genMid.2623619_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "174426758",
-   "url": "https://www.redfin.com/MO/De-Kalb/4590-SW-Dreier-Rd-64440/home/174426758",
-   "price": 590000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1836,
-   "acres": 29.41,
-   "addr": "4590 SW Dreier Rd",
-   "city": "De Kalb",
-   "st": "MO",
-   "lat": 39.6213032,
-   "lon": -94.933982,
-   "why": [
-    "Landscape score 7: the description names a waterfall; the ground rises and falls 102 ft within 330 ft of the house; the description names a creek or stream"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/157/mbphotov3/694/genMid.2650694_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "126222963",
-   "url": "https://www.redfin.com/AR/West-Fork/12825-E-Wallin-Mountain-Rd-72774/home/126222963",
-   "price": 619900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 2147,
-   "acres": 13.28,
-   "addr": "12825 E Wallin Mountain Rd",
-   "city": "West Fork",
-   "st": "AR",
-   "lat": 35.9748969,
-   "lon": -94.1518763,
-   "why": [
-    "Landscape score 7: seasonal stream on the lot, 76 m from the house; rock outcrop soil within about 330 ft: Rock land (100% rock outcrop); the ground rises and falls 99 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/295/mbphotov3/672/genMid.1363672_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "145109381",
-   "url": "https://www.redfin.com/CO/Trinidad/7880-Old-Sopris-Rd-81082/home/145109381",
-   "price": 649000,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 4.0,
-   "sqft": 3966,
-   "acres": 35.0,
-   "addr": "7880 Old Sopris Rd",
-   "city": "Trinidad",
-   "st": "CO",
-   "lat": 37.104286,
-   "lon": -104.582274,
-   "why": [
-    "Landscape score 7: the ground rises and falls 225 ft within 330 ft of the house; seasonal stream on the lot, 94 m from the house; boulders, outcrops or ledges, by the description"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/412/mbphotov3/852/genMid.239852_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "78940719",
-   "url": "https://www.redfin.com/OK/Sand-Springs/929-Barker-Creek-Dr-74063/home/78940719",
-   "price": 650000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 2.5,
-   "sqft": 2255,
-   "acres": 12.94,
-   "addr": "929 Barker Creek Dr",
-   "city": "Sand Springs",
-   "st": "OK",
-   "lat": 36.2087813,
-   "lon": -96.2310286,
-   "why": [
-    "Landscape score 7: rock outcrop soil at the house: Niotaze-Bigheart-Rock outcrop complex (20% rock outcrop); built into the hillside, by the description; a pond, by the description"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/164/mbphotov3/750/genMid.2637750_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "207267844",
-   "url": "https://www.redfin.com/NM/Bluewater/93-County-Road-29-RD-87005/home/207267844",
-   "price": 674900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 2270,
-   "acres": 120.0,
-   "addr": "93 County Road 29 Rd",
-   "city": "Bluewater",
-   "st": "NM",
-   "lat": 35.304075,
-   "lon": -108.028176,
-   "why": [
-    "Landscape score 7: rock outcrop soil at the house: Rock outcrop-Vessilla-Mion complex (45% rock outcrop); seasonal stream on the lot, 27 m from the house; a bluff, cliff or ravine, by the description"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/167/mbphotov3/915/genMid.1092915_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "90779353",
-   "url": "https://www.redfin.com/MI/Onekama/8424-3rd-St-49675/home/90779353",
-   "price": 685000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 1.5,
-   "sqft": 1331,
-   "acres": 10.09,
-   "addr": "8424 3rd St",
-   "city": "Onekama",
+   "addr": "634 7th St",
+   "city": "Owosso",
    "st": "MI",
-   "lat": 44.3663352,
-   "lon": -86.1941129,
+   "lat": 43.0048907,
+   "lon": -84.1846551,
    "why": [
-    "Landscape score 7: year-round stream on the lot, 71 m from the house; the description names a waterfall; spring-fed, by the description"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/173/mbphotov3/191/genMid.26043191_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "122573027",
-   "url": "https://www.redfin.com/NY/Saranac/288-Pup-Hill-Rd-12981/home/122573027",
-   "price": 695000,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 3.0,
-   "sqft": 2500,
-   "acres": 31.0,
-   "addr": "288 Pup Hill Rd",
-   "city": "Saranac",
-   "st": "NY",
-   "lat": 44.6245875,
-   "lon": -73.7460103,
-   "why": [
-    "Landscape score 7: seasonal stream on the lot, 12 m from the house; the description names a waterfall; a pond, by the description"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/449/mbphotov3/166/genMid.208166_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "25896090",
-   "url": "https://www.redfin.com/OR/Philomath/24898-Pleasant-View-Dr-97370/home/25896090",
-   "price": 699000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 1812,
-   "acres": 5.0,
-   "addr": "24898 Pleasant Vw",
-   "city": "Philomath",
-   "st": "OR",
-   "lat": 44.6038069,
-   "lon": -123.3864931,
-   "why": [
-    "Landscape score 7: the ground rises and falls 202 ft within 330 ft of the house; year-round stream 95 m away; the description names a creek or stream"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/85/mbphotov3/765/genMid.844765_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "193893422",
-   "url": "https://www.redfin.com/MO/Kissee-Mills/335-McGee-Keys-Rd-65680/home/193893422",
-   "price": 729900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 2106,
-   "acres": 78.62,
-   "addr": "335 Mcgee-keys Rd",
-   "city": "Kissee Mills",
-   "st": "MO",
-   "lat": 36.649373,
-   "lon": -92.952922,
-   "why": [
-    "Landscape score 7: Cane Creek, year-round stream on the lot, 200 m from the house; rock outcrop soil at the house: Gasconade-Gatewood-Rock outcrop complex (15% rock outcrop); the ground rises and falls 90 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/349/mbphotov3/986/genMid.60336986_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "76588958",
-   "url": "https://www.redfin.com/NM/Rowe/169-Tierra-del-Dios-Rd-87562/home/76588958",
-   "price": 699000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.5,
-   "sqft": 2531,
-   "acres": 10.0,
-   "addr": "169 Tierra Del Dios Rd",
-   "city": "Rowe",
-   "st": "NM",
-   "lat": 35.3014052,
-   "lon": -105.6258324,
-   "why": [
-    "Custom-built house on 10 acres under a near-pristine night sky"
+    "On Shiawassee River: 1.82 NTU, #2 clearest river in MI"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/167/mbphotov3/994/genMid.1114994_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/604/genMid.5050225604_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "91355515",
+   "url": "https://www.redfin.com/VT/South-Royalton/291-Moses-Ln-05068/home/91355515",
+   "price": 194900,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1008,
+   "acres": 2.9,
+   "addr": "291 Moses Ln",
+   "city": "South Royalton",
+   "st": "VT",
+   "lat": 43.816415,
+   "lon": -72.5118442,
+   "why": [
+    "On White River: 0.60 NTU, #7 clearest river in VT"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/154/mbphotov3/354/genMid.5117354_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "98233800",
+   "url": "https://www.redfin.com/MI/Roscommon/127-Laingsburg-Legion-Dr-48653/home/98233800",
+   "price": 215000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.0,
+   "sqft": 1008,
+   "acres": 0.04,
+   "addr": "127 Laingsburg Legion Dr",
+   "city": "Roscommon",
+   "st": "MI",
+   "lat": 44.508018,
+   "lon": -84.769249,
+   "why": [
+    "On Higgins Lake: 34.1 ft, #1 clearest lake in MI"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/422/mbphotov3/004/genMid.201844004_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "91243397",
+   "url": "https://www.redfin.com/VT/South-Londonderry/322-W-River-St-05155/home/91243397",
+   "price": 279000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1188,
+   "acres": 2.0,
+   "addr": "322 W River St",
+   "city": "South Londonderry",
+   "st": "VT",
+   "lat": 43.1884102,
+   "lon": -72.8117478,
+   "why": [
+    "On West River: 0.93 NTU, #12 clearest river in VT"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/154/mbphotov3/716/genMid.5114716_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "97797799",
+   "url": "https://www.redfin.com/MI/Tawas-City/2207-Douglas-Dr-48763/home/97797799",
+   "price": 425000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1476,
+   "acres": 0.28,
+   "addr": "2207 Douglas Dr",
+   "city": "Tawas City",
+   "st": "MI",
+   "lat": 44.215677,
+   "lon": -83.552802,
+   "why": [
+    "On Lake Huron shoreline: about 28 ft open lake"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/924/genMid.77080075924_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "205534948",
+   "url": "https://www.redfin.com/FL/Hudson/18909-Jebert-Dr-34667/home/205534948",
+   "price": 449000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1443,
+   "acres": 1.16,
+   "addr": "18909 Jebert Dr",
+   "city": "Hudson",
+   "st": "FL",
+   "lat": 28.4324769,
+   "lon": -82.660381,
+   "why": [
+    "On Magnolia Spring: 0.15 NTU, #14 clearest spring in FL"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/319/genMid.TB8574319_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "95881657",
+   "url": "https://www.redfin.com/NM/Mountainair/216-Moho-Trl-87036/home/95881657",
+   "price": 458900,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.5,
+   "sqft": 1947,
+   "acres": 20.35,
+   "addr": "216 Moho Trl",
+   "city": "Mountainair",
+   "st": "NM",
+   "lat": 34.4687957,
+   "lon": -106.2138224,
+   "why": [
+    "Custom-built house on 20.4 acres under a excellent night sky"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/167/mbphotov3/019/genMid.1099019_0.jpg",
    "tabs": [
     "DS"
    ]
   },
   {
-   "pid": "139190522",
-   "url": "https://www.redfin.com/FL/Dunnellon/12110-Palmetto-Ct-34432/home/139190522",
+   "pid": "203785621",
+   "url": "https://www.redfin.com/ME/Eustis/1-Patten-Rd-04936/home/203785621",
    "price": 775000,
    "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 1412,
-   "acres": 0.35,
-   "addr": "12110 Palmetto Ct",
-   "city": "Dunnellon",
-   "st": "FL",
-   "lat": 29.0476112,
-   "lon": -82.4566738,
-   "why": [
-    "Upscale: on Rainbow River (0.22 NTU turbidity)"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/037/genMid.OM737037_0.jpg",
-   "tabs": [
-    "UP"
-   ]
-  },
-  {
-   "pid": "67930714",
-   "url": "https://www.redfin.com/FL/Bonita-Springs/27239-Patrick-St-34135/home/67930714",
-   "price": 889000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1323,
-   "acres": 0.42,
-   "addr": "27239 Patrick St",
-   "city": "Bonita Springs",
-   "st": "FL",
-   "lat": 26.3418365,
-   "lon": -81.794706,
-   "why": [
-    "Upscale: on Imperial River (1.1 NTU turbidity)"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/195/mbphotov3/284/genMid.226040284_0.jpg",
-   "tabs": [
-    "UP"
-   ]
-  },
-  {
-   "pid": "98192884",
-   "url": "https://www.redfin.com/MI/Traverse-City/11111-S-West-Bay-Shore-Dr-49684/home/98192884",
-   "price": 995000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 1.5,
-   "sqft": 1360,
-   "acres": 0.21,
-   "addr": "11111 S W Bayshore Dr",
-   "city": "Traverse City",
-   "st": "MI",
-   "lat": 44.8171803,
-   "lon": -85.6443608,
-   "why": [
-    "Upscale: on Lake Michigan shoreline (about 49 ft visibility (open lake))"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/114/genMid.78080071114_0.jpg",
-   "tabs": [
-    "UP"
-   ]
-  },
-  {
-   "pid": "100333769",
-   "url": "https://www.redfin.com/ME/Brownville/59-Knights-Landing-Rd-04414/home/100333769",
-   "price": 999999,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 2960,
-   "acres": 1.12,
-   "addr": "59 Knights Landing Rd",
-   "city": "Brownville",
+   "beds": 4.0,
+   "baths": 1.0,
+   "sqft": 1728,
+   "acres": 2.0,
+   "addr": "1 Patten Rd",
+   "city": "Eustis",
    "st": "ME",
-   "lat": 45.3449363,
-   "lon": -68.9451155,
+   "lat": 45.154847,
+   "lon": -70.430438,
    "why": [
-    "Upscale: on Schoodic Lake (7,012 acres, 404 ft up)"
+    "Upscale: on Flagstaff Lake (16,803 acres, 1,047 ft up)"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/834/genMid.1661834_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/878/genMid.1689878_0.jpg",
    "tabs": [
     "UP"
    ]
   },
   {
-   "pid": "88106905",
-   "url": "https://www.redfin.com/NH/East-Wakefield/97-Round-Pond-Rd-03830/home/88106905",
-   "price": 1050000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 3.5,
-   "sqft": 2195,
-   "acres": 1.07,
-   "addr": "97 Round Pond Rd",
-   "city": "East Wakefield",
-   "st": "NH",
-   "lat": 43.5987628,
-   "lon": -70.9934864,
-   "why": [
-    "Upscale: on Lake Ivanhoe (66 acres, 574 ft up)"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/154/mbphotov3/043/genMid.P5120043_0.jpg",
-   "tabs": [
-    "UP"
-   ]
-  },
-  {
-   "pid": "89455725",
-   "url": "https://www.redfin.com/WI/Ashland/55285-Corbine-Rd-54806/home/89455725",
-   "price": 1165000,
+   "pid": "79029621",
+   "url": "https://www.redfin.com/NH/Madison/44-Eidelweiss-Dr-03849/home/79029621",
+   "price": 800000,
    "type": "house",
    "beds": 4.0,
-   "baths": 3.0,
-   "sqft": 4069,
-   "acres": 4.0,
-   "addr": "55285 Corbine Rd",
-   "city": "Ashland",
-   "st": "WI",
-   "lat": 46.6215451,
-   "lon": -90.8078924,
+   "baths": 4.0,
+   "sqft": 1828,
+   "acres": 0.25,
+   "addr": "44 Eidelweiss Dr",
+   "city": "Madison",
+   "st": "NH",
+   "lat": 43.936103,
+   "lon": -71.136265,
    "why": [
-    "Upscale: on Lake Superior shoreline (about 39 ft visibility (open lake))"
+    "Upscale: on Little Pea Porridge Pond (53 acres, 591 ft up)"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/114/mbphotov3/420/genMid.7179420_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/154/mbphotov3/110/genMid.5117110_0.jpg",
+   "tabs": [
+    "UP"
+   ]
+  },
+  {
+   "pid": "104049522",
+   "url": "https://www.redfin.com/NC/Marion/968-Plantation-Dr-28752/home/104049522",
+   "price": 985000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 3.5,
+   "sqft": 2122,
+   "acres": 0.61,
+   "addr": "968 Plantation Dr",
+   "city": "Marion",
+   "st": "NC",
+   "lat": 35.7163602,
+   "lon": -81.9821004,
+   "why": [
+    "Upscale: on Lake James (5,963 acres, 1,099 ft up)"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/103/mbphotov3/254/genMid.4449254_0.jpg",
    "tabs": [
     "UP"
    ]
