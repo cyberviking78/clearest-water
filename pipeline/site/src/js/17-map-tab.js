@@ -7,7 +7,7 @@ function waterIndex(){
   Object.keys(PR).forEach(k=>PR[k].forEach((r,wi)=>{(W[k]=W[k]||{})[wi]={n:r[1],t:r[0]==="l"?"lake":r[0]==="g"?"gl":"river",st:k,rank:r[2],v:r[3]}}));
   FSD.springs.forEach((r,i)=>{(W[r[17]]=W[r[17]]||{})[r[0]]={n:r[1],t:"spring",st:r[16],rank:i+1,fr:r}});
   (typeof FSB!=="undefined"?FSB:[]).forEach(r=>{(W[r[17]]=W[r[17]]||{})[r[0]]={n:r[1],t:"spring",st:r[16],rank:0,fsb:1,fr:r}});
-  FSD.rivers.forEach((r,i)=>{(W[r[14]]=W[r[14]]||{})[r[0]]={n:r[1],t:"spring-fed river",st:r[13],rank:i+1}});
+  FSD.rivers.forEach((r,i)=>{(W[r[14]]=W[r[14]]||{})[r[0]]={n:r[1],t:"spring-fed river",st:r[13],rank:i+1,v:r[3]+" NTU"}});
   return W;
 }
 let WIDX=null, ALLL=null;

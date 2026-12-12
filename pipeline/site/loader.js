@@ -31,7 +31,7 @@
   window.__has = names => names.every(n => !DF[n] || HAS[n]);
   const BASE = ["LS", "FSD", "PR", "FSB", "WT", "TR", "FSI", "MOS"];
   window.__MODE = { lakes: [], rivers: [], national: ["NL", "NR"], property: BASE, springs: BASE, heads: ["SH", "WT", "TR", "FSI", "MOS", "FSD"],
-    trails: ["TR", "TR.L", "WT"], cities: ["CT", "TR", "TR.L"], og: ["OG"], rf: ["RF", "RFZ"], ml: ["ML"], oc: ["OC"], up: ["UP"], ds: ["DS"], land: ["LAND"], explore: ["EX"], map: BASE };
+    trails: ["TR", "TR.L", "WT"], cities: ["CT", "TR", "TR.L"], og: ["OG"], rf: ["RF", "RFZ"], ml: ["ML"], oc: ["OC"], up: ["UP"], ds: ["DS"], vw: BASE.concat(["UP"]), land: ["LAND"], explore: ["EX"], map: BASE };
   window.__mapNeed = function () {
     const c = id => { const e = document.getElementById(id); return !!(e && e.checked) }, so = c("upsolo"), n = BASE.slice();
     if (!so) {
@@ -43,10 +43,10 @@
   };
   /* ---- the tab to open: the address (?tab=), else the old #hash or the last tab used; phones open on the map */
   const Q = new URLSearchParams(location.search);
-  const MODES = ["lakes", "rivers", "national", "property", "springs", "heads", "trails", "cities", "og", "rf", "ml", "oc", "up", "ds", "land", "explore", "map"];
+  const MODES = ["lakes", "rivers", "national", "property", "springs", "heads", "trails", "cities", "og", "rf", "ml", "oc", "up", "ds", "vw", "land", "explore", "map"];
   const HASH = { "#rivers": "rivers", "#lakes": "lakes", "#national": "national", "#property": "property", "#springs": "springs", "#map": "map",
     "#springheads": "heads", "#trails": "trails", "#cities": "cities", "#oldgrowth": "og", "#rainforest": "rf", "#mountainlakes": "ml",
-    "#oceanfront": "oc", "#upscale": "up", "#darksky": "ds", "#landscape": "land", "#explore": "explore" };
+    "#oceanfront": "oc", "#upscale": "up", "#darksky": "ds", "#verified": "vw", "#landscape": "land", "#explore": "explore" };
   let m0 = Q.get("tab");
   if (!MODES.includes(m0)) {
     m0 = HASH[location.hash] || null;

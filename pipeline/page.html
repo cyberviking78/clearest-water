@@ -1127,19 +1127,26 @@ ul.lsts li.both{border-color:var(--trail);box-shadow:inset 3px 0 0 var(--lake)}
 .mc.dsc{background:var(--sky);border-color:var(--og-dot);color:#fff}
 .dsm{width:12px;height:12px;margin:1px;border:2px solid;border-radius:50%;box-shadow:0 0 0 1px var(--sky);color:#fff;font:700 9px/12px var(--mono,monospace);text-align:center}
 .dsm.b{border-radius:3px}
+/* Verified Water tab */
+.rk.vw{font-family:var(--mono);font-size:12px;color:var(--lake);font-weight:600;padding-top:3px}
+.tt.vwup{color:#7a4b00;background:#fbecc8} .tt.vwt{color:var(--muted);background:color-mix(in srgb,var(--muted) 14%,transparent);cursor:help}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tt.vwup{color:#ffd27a;background:#3a2c0c}}
+:root[data-theme="dark"] .tt.vwup{color:#ffd27a;background:#3a2c0c}
+#mapwat{max-width:100%}
+button.mini{font:inherit;font-size:12px;padding:3px 9px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
 </style>
 
 <div class="wrap">
 <header>
   <div class="brand"><div class="disk" aria-hidden="true"></div><h1>Clearest Water by State</h1></div>
   <p class="lede" id="lede"></p>
-  <div class="tabs" role="group" aria-label="Water type"><button id="t-lakes" type="button" aria-pressed="true">Lakes</button><button id="t-rivers" type="button" aria-pressed="false">Rivers</button><button id="t-national" type="button" aria-pressed="false">National</button><button id="t-property" type="button" aria-pressed="false">Property</button><button id="t-springs" type="button" aria-pressed="false">Springs</button><button id="t-heads" type="button" aria-pressed="false">Springheads</button><button id="t-trails" type="button" aria-pressed="false">Trails</button><button id="t-cities" type="button" aria-pressed="false">Cities</button><button id="t-og" type="button" aria-pressed="false">Old Growth</button><button id="t-rf" type="button" aria-pressed="false">Rainforest</button><button id="t-ml" type="button" aria-pressed="false">Wild Lakes</button><button id="t-oc" type="button" aria-pressed="false">Oceanfront</button><button id="t-up" type="button" aria-pressed="false">Upscale</button><button id="t-ds" type="button" aria-pressed="false">Dark Sky</button><button id="t-land" type="button" aria-pressed="false">Landscape</button><button id="t-explore" type="button" aria-pressed="false">Explore</button><button id="t-map" type="button" aria-pressed="false">Map</button></div>
+  <div class="tabs" role="group" aria-label="Water type"><button id="t-lakes" type="button" aria-pressed="true">Lakes</button><button id="t-rivers" type="button" aria-pressed="false">Rivers</button><button id="t-national" type="button" aria-pressed="false">National</button><button id="t-property" type="button" aria-pressed="false">Property</button><button id="t-vw" type="button" aria-pressed="false">Verified Water</button><button id="t-springs" type="button" aria-pressed="false">Springs</button><button id="t-heads" type="button" aria-pressed="false">Springheads</button><button id="t-trails" type="button" aria-pressed="false">Trails</button><button id="t-cities" type="button" aria-pressed="false">Cities</button><button id="t-og" type="button" aria-pressed="false">Old Growth</button><button id="t-rf" type="button" aria-pressed="false">Rainforest</button><button id="t-ml" type="button" aria-pressed="false">Wild Lakes</button><button id="t-oc" type="button" aria-pressed="false">Oceanfront</button><button id="t-up" type="button" aria-pressed="false">Upscale</button><button id="t-ds" type="button" aria-pressed="false">Dark Sky</button><button id="t-land" type="button" aria-pressed="false">Landscape</button><button id="t-explore" type="button" aria-pressed="false">Explore</button><button id="t-map" type="button" aria-pressed="false">Map</button></div>
   <div class="facts" id="facts"></div>
 </header>
 
 <div class="controls">
   <input id="q" type="search" placeholder="Find a lake, river or state" aria-label="Find a lake, river or state">
-  <select id="st" aria-label="State" data-mode="lakes rivers national property springs heads trails cities og rf ml oc up ds land explore map"><option value="">All states</option></select>
+  <select id="st" aria-label="State" data-mode="lakes rivers national property vw springs heads trails cities og rf ml oc up ds land explore map"><option value="">All states</option></select>
   <select id="kind" aria-label="What to rank" data-mode="national" hidden><option value="lakes">Lakes by clarity</option><option value="rivers">Rivers by turbidity</option></select>
   <select id="dir" aria-label="Sort order" data-mode="national" hidden><option value="clear">Clearest first</option><option value="murky">Murkiest first</option></select>
   <select id="ptype" aria-label="Property type" data-mode="property springs heads land map" hidden><option value="">Houses and land</option><option value="h">Houses only</option><option value="l">Land only</option></select><select id="wtd" aria-label="Distance to a major bike trail" data-mode="property springs heads map" hidden><option value="">Bike trail: any distance</option><option value="400">Bike trail within ¼ mile</option><option value="800">Bike trail within ½ mile</option><option value="1609">Bike trail within 1 mile</option></select>
@@ -1155,6 +1162,7 @@ ul.lsts li.both{border-color:var(--trail);box-shadow:inset 3px 0 0 var(--lake)}
   <select id="octype" aria-label="Houses or land" data-mode="oc" hidden><option value="">Houses and land</option><option value="h">Houses only</option><option value="l">Land only</option></select><select id="ocprice" aria-label="Price" data-mode="oc" hidden><option value="750000">Up to $750k</option><option value="500000">Up to $500k</option><option value="350000">Up to $350k</option></select>
   <select id="upkind" aria-label="Upscale: which waters" data-mode="up map" hidden><option value="">Upscale: all waters</option><option value="l">Upscale: lakes 22 ft+</option><option value="g">Upscale: Great Lakes</option><option value="r">Upscale: rivers under 1.5 NTU</option><option value="m">Upscale: wild and alpine lakes</option></select><select id="upprice" aria-label="Upscale price" data-mode="up map" hidden><option value="">$750k–$1.25M</option><option value="a">$750k–$1M</option><option value="b">$1M–$1.25M</option></select>
   <label class="toggle" data-mode="up map" hidden><input id="upnear" type="checkbox"> Upscale: include houses near the water, not on it</label>
+  <select id="vwkind" aria-label="Water" data-mode="vw" hidden><option value="">Lakes and rivers</option><option value="lake">Lakes only (20 ft+ Secchi)</option><option value="river">Rivers only (under 1.5 NTU)</option></select><select id="vwfr" aria-label="Frontage" data-mode="vw" hidden><option value="on">Frontage confirmed or likely, plus on the shore (parcel not checked)</option><option value="32">Frontage confirmed or likely</option><option value="3">Frontage confirmed only</option></select><select id="vwty" aria-label="Houses or land" data-mode="vw" hidden><option value="">Houses and land</option><option value="h">Houses only</option><option value="l">Land only</option></select><select id="vwprice" aria-label="Price" data-mode="vw" hidden><option value="">Every price, $100k–$1.25M</option><option value="750">Up to $750k</option><option value="up">Upscale, $750k–$1.25M</option></select>
   <select id="dsq" aria-label="Dark Sky: house quality" data-mode="ds map" hidden><option value="2">Dark Sky: custom-built houses</option><option value="1">Dark Sky: custom or well built</option><option value="0">Dark Sky: all houses</option></select><select id="dszone" aria-label="Night sky" data-mode="ds" hidden><option value="">Pristine to excellent skies (zones 0–2)</option><option value="2">Pristine and near-pristine (zones 0–1)</option><option value="0">Pristine only (zone 0)</option></select><select id="dsac" aria-label="Acreage" data-mode="ds" hidden><option value="5">5 acres and up</option><option value="10">10 acres and up</option><option value="20">20 acres and up</option><option value="40">40 acres and up</option></select><select id="dsprice" aria-label="Price" data-mode="ds" hidden><option value="750000">Up to $750k</option><option value="500000">Up to $500k</option><option value="350000">Up to $350k</option></select>
   <label class="toggle" data-mode="ds" hidden><input id="dsbarn" type="checkbox"> Only barndominiums and barn homes</label>
   <select id="lfeat" aria-label="Landscape feature" data-mode="land map" hidden><option value="">Landscape: any feature</option><option value="creek">A stream on the lot or at the house</option><option value="over">A stream at the house, or built over one</option><option value="falls">A waterfall within a mile</option><option value="spring">A spring</option><option value="rock">Rock outcrops or boulders</option><option value="relief">Steep ground (50+ ft of rise within 330 ft)</option><option value="design">Notable architecture</option></select><select id="lmin" aria-label="Landscape score" data-mode="land map" hidden><option value="5">Landscape score 5+</option><option value="7">Score 7+</option><option value="9">Score 9+</option></select><select id="lprice" aria-label="Price" data-mode="land map" hidden><option value="">Any price</option><option value="a">Up to $750k</option><option value="b">$750k–$1.25M</option></select><select id="lsort" aria-label="Sort" data-mode="land" hidden><option value="">Highest score first</option><option value="p">Lowest price first</option><option value="n">Newest first</option></select>
@@ -1184,9 +1192,9 @@ ul.lsts li.both{border-color:var(--trail);box-shadow:inset 3px 0 0 var(--lake)}
   </div>
 
 <!--</explore-ctl-html>-->
-  <div class="toggle newwin" data-mode="property springs heads trails cities og rf ml oc up ds land explore map" hidden><span class="nwl">New listings</span><span class="newseg" role="group" aria-label="Which listings to show"><button type="button" data-nw="" aria-pressed="true">All listings</button><button type="button" data-nw="1" aria-pressed="false">Latest refresh</button><button type="button" data-nw="3" aria-pressed="false">Last 3 days</button><button type="button" data-nw="7" aria-pressed="false">This week</button></span><select id="newwin" aria-label="New listings" hidden><option value="" selected>All listings</option><option value="1">Only the latest refresh</option><option value="3">Only the last 3 days</option><option value="7">Only this week</option></select><input id="newonly" type="checkbox" hidden aria-hidden="true" tabindex="-1"></div>
-  <label class="toggle" data-mode="property springs heads trails cities og rf ml oc up ds land explore map" hidden><input id="hidemf" type="checkbox"> Hide manufactured homes</label>
-  <label class="toggle" data-mode="property springs heads trails cities og rf ml oc up ds land explore map" hidden title="Hides listings whose house point is in FEMA's 1%-a-year flood zone or floodway"><input id="hideflood" type="checkbox"> Hide flood zones</label>
+  <div class="toggle newwin" data-mode="property vw springs heads trails cities og rf ml oc up ds land explore map" hidden><span class="nwl">New listings</span><span class="newseg" role="group" aria-label="Which listings to show"><button type="button" data-nw="" aria-pressed="true">All listings</button><button type="button" data-nw="1" aria-pressed="false">Latest refresh</button><button type="button" data-nw="3" aria-pressed="false">Last 3 days</button><button type="button" data-nw="7" aria-pressed="false">This week</button></span><select id="newwin" aria-label="New listings" hidden><option value="" selected>All listings</option><option value="1">Only the latest refresh</option><option value="3">Only the last 3 days</option><option value="7">Only this week</option></select><input id="newonly" type="checkbox" hidden aria-hidden="true" tabindex="-1"></div>
+  <label class="toggle" data-mode="property vw springs heads trails cities og rf ml oc up ds land explore map" hidden><input id="hidemf" type="checkbox"> Hide manufactured homes</label>
+  <label class="toggle" data-mode="property vw springs heads trails cities og rf ml oc up ds land explore map" hidden title="Hides listings whose house point is in FEMA's 1%-a-year flood zone or floodway"><input id="hideflood" type="checkbox"> Hide flood zones</label>
   <label class="toggle wacc" data-mode="property springs ml up map" hidden title="Whether the listing's own lot reaches the water, from public parcel maps">Water access <select id="wacc"><option value="">All listings</option><option value="3">Frontage confirmed</option><option value="32">Confirmed or likely frontage</option><option value="x1">Hide lots without frontage</option></select></label>
   <label class="toggle" data-mode="ml" hidden><input id="mlnear" type="checkbox"> Include listings near the lake (shore within about 250 m of the lot)</label>
   <label class="toggle" data-mode="og" hidden><input id="ogall" type="checkbox"> Also list forests with nothing for sale nearby</label>
@@ -1195,6 +1203,7 @@ ul.lsts li.both{border-color:var(--trail);box-shadow:inset 3px 0 0 var(--lake)}
   <label class="toggle" data-mode="heads" hidden><input id="shlist" type="checkbox"> Only springheads with listings</label>
   <label class="toggle" data-mode="heads" hidden><input id="shrecent" type="checkbox"> Recent flow data only</label>
   <label class="toggle" data-mode="map property" hidden><input id="incnear" type="checkbox"> Include near-the-water listings (MLS waterfront, lot not touching the mapped shore)</label>
+  <span class="toggle" data-mode="map" hidden><select id="mapwat" aria-label="Which waters the map plots"><option value="v">Waters: verified clarity only (measured lakes 20 ft+, rivers under 1.5 NTU, springs)</option><option value="m">Waters: every measured water (lakes 15 ft+, rivers to 3 NTU), not-measured clear rivers, Great Lakes</option><option value="a">Waters: everything, including lakes clear by satellite (not measured)</option></select> <button type="button" id="mapvonly" class="mini">Only verified water</button></span>
   <label class="toggle" data-mode="map" hidden><input id="showls" type="checkbox" checked> Show waterfront listings on the top lakes, rivers and springs</label>
   <label class="toggle" data-mode="map" hidden><input id="showwat" type="checkbox" checked> Show the ranked lakes, rivers and springs</label>
   <label class="toggle" data-mode="map" hidden><input id="showsat" type="checkbox"> Show lakes clear by satellite (not measured)</label>
@@ -1290,6 +1299,13 @@ ul.lsts li.both{border-color:var(--trail);box-shadow:inset 3px 0 0 var(--lake)}
   <p><b>Open ocean only.</b> The coast is the Census Bureau's coastline for the Atlantic (Maine to Florida) and the Pacific (California, Oregon and Washington), cut into pieces about a kilometer long. That line also runs around bays and sounds, so each piece is tested for open sea: from just offshore, straight lines are drawn every 5 degrees, and the piece counts only if they run 40 km (25 miles) without touching land across a quarter of the compass or more. Beaches facing the ocean pass, including the ocean side of barrier islands. Shores on Chesapeake Bay, Delaware Bay, Long Island Sound, Cape Cod Bay, Narragansett Bay, Pamlico Sound, Biscayne Bay, Puget Sound, the Strait of Juan de Fuca and San Francisco Bay, and the bay side of barrier islands, don't.</p>
   <p><b>Clear water.</b> Clarity comes from the VIIRS satellite (NOAA CoastWatch): Kd490, how fast blue light fades with depth, measured in the water just off each piece of coast. Atlantic values are the U.S. East Coast 750 m product, typical over 2015 to 2025; Pacific values are the global 4 km product, typical over 2021 to 2025. A piece is clear when Kd490 is <span class="ockd"></span> per meter or less, which works out to about 15 ft of visibility, the same bar as the Lakes tab. The page shows each listing's water as an estimated visibility (about <span class="ock"></span> meters divided by Kd490, in feet), a rough guide: the satellite reads the water 1 to 3 km out on the Atlantic and 4 to 8 km out on the Pacific (its pixels there are coarser), and the surf line is often murkier, especially after a storm. By this measure the clear open coast is most of Maine, Rhode Island, New Hampshire's short coast, more than half of Massachusetts and of Florida's Atlantic side, part of North Carolina's Outer Banks, a little of Long Island, nearly all of California and Oregon, and a small part of Washington. The ocean coast from New Jersey to Virginia, and South Carolina and Georgia, reads murkier.</p>
   <p><b>Direct frontage.</b> Houses and land on Redfin priced $100,000 to $750,000, collected on <span class="ocdate"></span>, that the listing agent marked waterfront and whose map point sits within reach of a clear open-ocean piece: 90 m plus the width of a square of the lot's size (at most 250 m; 120 m for a house and 150 m for land when no lot size is given), with no bay or sound shore closer. Condos and other units in a building, boat slips and timeshare weeks aren't included. The distance runs from the listing's map point to the Census coastline at the water's edge, so a wide beach puts even a front-row house 100 m or more from the line, while a house across the beach road can come close; check the satellite view and the plat before you call.</p>
+</section>
+
+<section class="extra" data-mode="vw" hidden>
+  <h2>What counts as verified</h2>
+  <p><b>Waters.</b> Only waters whose clarity was measured in the water: lakes with a median Secchi depth of <b>20 ft or more</b> and rivers (spring-fed rivers included) with a median turbidity <b>under 1.5 NTU</b> or below the lab's reporting limit, from the same monitoring records as the Lakes and Rivers tabs. Left out: lakes whose clarity is only estimated from satellite colour, waters known for clear water but never measured, the Great Lakes shorelines (their figure is the open lake's, not the shore's), and springs, which have their own tab.</p>
+  <p><b>Listings.</b> Everything on the Property tab and the Upscale tab ($750,000 to $1,250,000) on those waters, houses and land, when the county parcel map shows the lot reaching the water (<i>Frontage ✓</i>) or ending within about 130 ft of it (<i>Likely frontage</i>), or, unless you choose otherwise, when the listing sits on the mapped shore and its parcel hasn't been checked yet. A lot the parcel map shows stopping short of the water is left out, as are listings merely near the water.</p>
+  <p><b>On the map,</b> the first menu in the map bar picks the waters it plots, and the waterfront listings follow it; <i>Only verified water</i> also turns off the layers that aren't about water clarity (trails, old growth, rainforest, wild lakes, oceanfront, landscape, dark sky, cities and the satellite lakes). Springs and springhead listings stay.</p>
 </section>
 
 <section class="extra" data-mode="ds" hidden>
@@ -1522,6 +1538,7 @@ const LEDE={
  ml:"Houses and land on the shore of clear, unspoiled lakes and ponds, named or not, at any elevation, in the West and in Tennessee, West Virginia, North Carolina, Maine, Vermont and New Hampshire: lakes whose water reads blue from satellite, and ponds ringed by forest or wild land. Each has a satellite link to check the water.",
  oc:"Houses and land priced $100,000 to $750,000 with direct frontage on the open Atlantic or Pacific where the water is clear from satellite: no bays, sounds or inlets, and the agent must have marked the listing waterfront. Each has a satellite link.",
  up:"Houses priced $750,000 to $1,250,000 on the clearest water: lakes with 22 ft or more of visibility, the Great Lakes, rivers under 1.5 NTU and the wild and alpine lakes of the West. Each has a satellite link.",
+ vw:"Only the waters whose clarity was measured in the water: lakes 20 ft or clearer and rivers under 1.5 NTU, and only the listings on them whose lot reaches the water or sits on the shore. Every price from $100,000 to $1,250,000, Upscale included. No satellite estimates, no near-the-water listings.",
  ds:"Houses (not land) on 5 acres or more, priced $100,000 to $750,000, under pristine, near-pristine or excellent night skies: light-pollution zones 0 to 2, the Milky Way-casting dark of the rural West, the northern woods and the Plains. Rated from each listing's own description: custom-built houses first, with barndominiums flagged. Manufactured and modular homes are left out.",
  explore:"Every listing on the site in one list and map, scored on water, trails, forest, landscape, quiet and risk with weights you set, so the property that ticks several boxes rises to the top. Star, hide and note listings, and share your shortlist.",
  land:"Houses and land whose own ground has something special: a stream at the house or on the lot, a waterfall or spring close by, rock outcrops, steep ground, or architecture made for its setting. Every listing is checked against USGS and USDA maps and its description.",
@@ -1530,8 +1547,8 @@ const LEDE={
  property:"Houses and land for sale on the shore of every lake and river on the state lists, priced $100,000 to $750,000, each checked against the real shoreline. Only waters clear enough are searched: rivers at or under 3 NTU and lakes 15 ft or clearer, plus rivers known for clear water that have no record. Listings on the water show first; tick Include near-the-water listings for the rest. Live Zillow and LandWatch links under each water show what's been listed since.",
  national:"Every qualifying lake and river ranked against each other across all states. Lakes are ranked by long-term average Secchi depth, where deeper means clearer. Rivers are ranked by median turbidity, where lower means clearer."};
 let mode="lakes";
-try{const sm=localStorage.getItem("secchi-mode");if(sm==="rivers"||sm==="national"||sm==="property"||sm==="springs"||sm==="map"||sm==="heads"||sm==="trails"||sm==="cities"||sm==="og"||sm==="rf"||sm==="ml"||sm==="oc"||sm==="up"||sm==="ds"||sm==="land"||sm==="explore")mode=sm;const sk=localStorage.getItem("secchi-kind");if(sk==="rivers")document.getElementById("kind").value="rivers"}catch(e){}
-if(location.hash==="#rivers")mode="rivers";if(location.hash==="#lakes")mode="lakes";if(location.hash==="#national")mode="national";if(location.hash==="#property")mode="property";if(location.hash==="#springs")mode="springs";if(location.hash==="#map")mode="map";if(location.hash==="#springheads")mode="heads";if(location.hash==="#trails")mode="trails";if(location.hash==="#cities")mode="cities";if(location.hash==="#oldgrowth")mode="og";if(location.hash==="#rainforest")mode="rf";if(location.hash==="#mountainlakes")mode="ml";if(location.hash==="#oceanfront")mode="oc";if(location.hash==="#upscale")mode="up";if(location.hash==="#darksky")mode="ds";if(location.hash==="#landscape")mode="land";if(location.hash==="#explore"||/^#short=/.test(location.hash))mode="explore";
+try{const sm=localStorage.getItem("secchi-mode");if(sm==="rivers"||sm==="national"||sm==="property"||sm==="springs"||sm==="map"||sm==="heads"||sm==="trails"||sm==="cities"||sm==="og"||sm==="rf"||sm==="ml"||sm==="oc"||sm==="up"||sm==="ds"||sm==="vw"||sm==="land"||sm==="explore")mode=sm;const sk=localStorage.getItem("secchi-kind");if(sk==="rivers")document.getElementById("kind").value="rivers"}catch(e){}
+if(location.hash==="#rivers")mode="rivers";if(location.hash==="#lakes")mode="lakes";if(location.hash==="#national")mode="national";if(location.hash==="#property")mode="property";if(location.hash==="#springs")mode="springs";if(location.hash==="#map")mode="map";if(location.hash==="#springheads")mode="heads";if(location.hash==="#trails")mode="trails";if(location.hash==="#cities")mode="cities";if(location.hash==="#oldgrowth")mode="og";if(location.hash==="#rainforest")mode="rf";if(location.hash==="#mountainlakes")mode="ml";if(location.hash==="#oceanfront")mode="oc";if(location.hash==="#upscale")mode="up";if(location.hash==="#darksky")mode="ds";if(location.hash==="#verified")mode="vw";if(location.hash==="#landscape")mode="land";if(location.hash==="#explore"||/^#short=/.test(location.hash))mode="explore";
 
 const pill=(st,full)=>st==="full"?`<span class="pill p-full">${full}</span>`:st==="part"?'<span class="pill p-part">Partial</span>':'<span class="pill p-none">No data</span>';
 function hit(q,name,k,items){const s=!q||name.toLowerCase().includes(q)||k.toLowerCase()===q;return s?items:items.filter(r=>r.n.toLowerCase().includes(q))}
@@ -1738,6 +1755,7 @@ function render(){
   if(mode==="oc"){renderOC();return}
   if(mode==="up"){renderUP();return}
   if(mode==="ds"){renderDS();return}
+  if(mode==="vw"){renderVW();return}
   if(mode==="land"){renderLand();return}
   if(mode==="explore"){renderExplore();return}
   if(mode==="cities"){renderCities();return}
@@ -1769,10 +1787,11 @@ function setMode(m){mode=m;
   document.getElementById("t-oc").setAttribute("aria-pressed",m==="oc");
   document.getElementById("t-up").setAttribute("aria-pressed",m==="up");
   document.getElementById("t-ds").setAttribute("aria-pressed",m==="ds");
+  document.getElementById("t-vw").setAttribute("aria-pressed",m==="vw");
   document.getElementById("t-land").setAttribute("aria-pressed",m==="land");
   document.getElementById("t-explore").setAttribute("aria-pressed",m==="explore");
   document.getElementById("t-cities").setAttribute("aria-pressed",m==="cities");
-  {const qi=document.getElementById("q"), ph=m==="explore"?"Find a town, county or state":m==="land"?"Find a town, county or state":m==="up"?"Find a lake, river, town or state":m==="ds"?"Find a town, county or state":m==="oc"?"Find a town, county or state":m==="ml"?"Find a lake, town or state":m==="rf"?"Find a town, county or state":m==="og"?"Find a forest, town or state":m==="trails"?"Find a trail, town or state":m==="cities"?"Find a city, trail or state":"Find a lake, river or state";qi.placeholder=ph;qi.setAttribute("aria-label",ph)}
+  {const qi=document.getElementById("q"), ph=m==="explore"?"Find a town, county or state":m==="land"?"Find a town, county or state":m==="up"?"Find a lake, river, town or state":m==="ds"?"Find a town, county or state":m==="vw"?"Find a lake, river, town or state":m==="oc"?"Find a town, county or state":m==="ml"?"Find a lake, town or state":m==="rf"?"Find a town, county or state":m==="og"?"Find a forest, town or state":m==="trails"?"Find a trail, town or state":m==="cities"?"Find a city, trail or state":"Find a lake, river or state";qi.placeholder=ph;qi.setAttribute("aria-label",ph)}
   document.getElementById("lede").textContent=LEDE[m];
   document.querySelectorAll("[data-mode]").forEach(el=>el.hidden=!el.dataset.mode.split(" ").includes(m));
   LIMIT=100;
@@ -1792,6 +1811,7 @@ function setMode(m){mode=m;
     document.getElementById("facts").innerHTML=`<span class="chip"><b>${A.length.toLocaleString()}</b> listings with a landscape score of 5+</span><span class="chip"><b>${nh.toLocaleString()}</b> houses · <b>${(A.length-nh).toLocaleString()}</b> land</span><span class="chip"><b>${c("creek")}</b> with a stream on the lot · <b>${c("falls")}</b> near a waterfall · <b>${c("rock")}</b> rocky</span><span class="chip"><b>${nn}</b> ${nwSince(LAND.prev)}</span><span class="chip">Checked ${fmtD(LAND.date)}</span>`;
     try{localStorage.setItem("secchi-mode",m)}catch(e){}
     render();return;}
+  if(m==="vw"){vwFacts(); try{localStorage.setItem("secchi-mode",m)}catch(e){} render(); return;}
   if(m==="ds"){dsFacts(); try{localStorage.setItem("secchi-mode",m)}catch(e){} render(); return;}
   if(m==="up"){
     const on=UP.L.filter(x=>x[18]!==1), nn=on.filter(x=>x[15]).length, c=k=>on.filter(x=>x[0]===k).length;
@@ -1851,7 +1871,7 @@ function setMode(m){mode=m;
 document.getElementById("springs").innerHTML=SPRINGS.map((r,i)=>`<li class="row"><span class="rk">${i+1}</span><div class="nm">${esc(r[0])}<small>${esc(r[1])} Co., FL · max horizontal Secchi</small></div><div class="val"><b>${r[2]}</b> <span class="u">m</span><span class="sub">${Math.round(r[2]/.3048)} ft</span></div>${r[3]?`<div class="note">${esc(r[3])}</div>`:""}</li>`).join("");
 document.getElementById("sources").innerHTML=SRC.map(s=>`<li><a href="${s[1]}" target="_blank" rel="noopener">${esc(s[0])}</a></li>`).join("");
 try{const p=localStorage.getItem("secchi-st");if(p&&NAMES[p])sel.value=p}catch(e){}
-["q","st","hide","kind","dir","ptype","haslist","newonly","incnear","showls","showwat","shmag","shprice","shlist","shrecent","showsh","trtype","trdist","trprice","trall","showtr","trwat","ctboth","showct","ogac","ogdist","ogtype","ogprice","ogall","showog","rfzone","rfac","rfwater","rftype","rfprice","showrf","mlelev","mlnamed","mltype","mlprice","mlnear","showml","octype","ocprice","showoc","fsilook","upkind","upprice","upnear","showup","upsolo","dsq","dszone","dsac","dsprice","dsbarn","showds","lfeat","lmin","lprice","lsort","showland","showsat"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{LIMIT=100;render()}));
+["q","st","hide","kind","dir","ptype","haslist","newonly","incnear","showls","showwat","shmag","shprice","shlist","shrecent","showsh","trtype","trdist","trprice","trall","showtr","trwat","ctboth","showct","ogac","ogdist","ogtype","ogprice","ogall","showog","rfzone","rfac","rfwater","rftype","rfprice","showrf","mlelev","mlnamed","mltype","mlprice","mlnear","showml","octype","ocprice","showoc","fsilook","upkind","upprice","upnear","showup","upsolo","dsq","dszone","dsac","dsprice","dsbarn","showds","vwkind","vwfr","vwty","vwprice","mapwat","lfeat","lmin","lprice","lsort","showland","showsat"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{LIMIT=100;render()}));
 document.getElementById("kind").addEventListener("input",()=>{try{localStorage.setItem("secchi-kind",document.getElementById("kind").value)}catch(e){}});
 document.getElementById("list").addEventListener("click",e=>{if(e.target.id==="more"){LIMIT+=100;render()}});
 document.getElementById("t-national").addEventListener("click",()=>setMode("national"));
@@ -1866,6 +1886,8 @@ document.getElementById("t-ml").addEventListener("click",()=>setMode("ml"));
 document.getElementById("t-oc").addEventListener("click",()=>setMode("oc"));
 document.getElementById("t-up").addEventListener("click",()=>setMode("up"));
 document.getElementById("t-ds").addEventListener("click",()=>setMode("ds"));
+document.getElementById("t-vw").addEventListener("click",()=>setMode("vw"));
+document.getElementById("mapvonly").addEventListener("click",()=>mapOnlyVerified());
 document.getElementById("t-land").addEventListener("click",()=>setMode("land"));
 document.getElementById("t-explore").addEventListener("click",()=>setMode("explore"));
 document.getElementById("t-cities").addEventListener("click",()=>setMode("cities"));
@@ -2404,7 +2426,7 @@ let dxPend=false;
 new MutationObserver(()=>{if(DX&&!dxPend){dxPend=true;requestAnimationFrame(()=>{dxPend=false;dxDecorate(document.getElementById("list"))})}}).observe(document.getElementById("list"),{childList:true,subtree:true});
 function dxLoad(){if(typeof fetch!=="function")return;
   fetch("details.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DX=d; if(document.getElementById("hidemf").checked||document.getElementById("hideflood").checked||(document.getElementById("wacc")||{}).value){mfApply(); render()}
-    else{dxDecorate(document.getElementById("list")); if(mode==="land"||mode==="explore")render()}}).catch(()=>{})}
+    else{dxDecorate(document.getElementById("list")); if(mode==="land"||mode==="explore"||mode==="vw"){if(mode==="vw")vwFacts(); render()}}}).catch(()=>{})}
 setTimeout(dxLoad,300);
 /* Landscape tab */
 const LANDF={creek:["creek","creek-h","over","creek-d"],over:["creek-h","over"],falls:["falls","falls-d"],spring:["spring","spring-d"],rock:["rock","boulders","rock-d","bluff-d","hill-d"],relief:["relief"],design:["fl-d","ct-d","ar-d","gl-d","st-d"]};
@@ -2665,7 +2687,7 @@ function waterIndex(){
   Object.keys(PR).forEach(k=>PR[k].forEach((r,wi)=>{(W[k]=W[k]||{})[wi]={n:r[1],t:r[0]==="l"?"lake":r[0]==="g"?"gl":"river",st:k,rank:r[2],v:r[3]}}));
   FSD.springs.forEach((r,i)=>{(W[r[17]]=W[r[17]]||{})[r[0]]={n:r[1],t:"spring",st:r[16],rank:i+1,fr:r}});
   (typeof FSB!=="undefined"?FSB:[]).forEach(r=>{(W[r[17]]=W[r[17]]||{})[r[0]]={n:r[1],t:"spring",st:r[16],rank:0,fsb:1,fr:r}});
-  FSD.rivers.forEach((r,i)=>{(W[r[14]]=W[r[14]]||{})[r[0]]={n:r[1],t:"spring-fed river",st:r[13],rank:i+1}});
+  FSD.rivers.forEach((r,i)=>{(W[r[14]]=W[r[14]]||{})[r[0]]={n:r[1],t:"spring-fed river",st:r[13],rank:i+1,v:r[3]+" NTU"}});
   return W;
 }
 let WIDX=null, ALLL=null;
@@ -2989,7 +3011,7 @@ function renderMap(){
   const q=document.getElementById("q").value.trim().toLowerCase(), s=sel.value, pt=document.getElementById("ptype").value,
     nw=document.getElementById("newonly").checked, near=document.getElementById("incnear").checked, sw=(!SO&&document.getElementById("showwat").checked)&&!document.getElementById("wtboth").checked;
   const LSON=document.getElementById("showls").checked;
-  const L0=allListings().filter(o=>!SO&&LSON&&(!s||o.st===s)&&(!pt||o.x[3]===pt)&&(!nw||o.x[15])&&(near||o.x[1]===0)&&wtOK(o.x[12])&&
+  const L0=allListings().filter(o=>!SO&&LSON&&(!s||o.st===s)&&(!pt||o.x[3]===pt)&&(!nw||o.x[15])&&(near||o.x[1]===0||mapWat()==="v")&&wtOK(o.x[12])&&mapListOK(o)&&
     (!q||(o.x[8]+" "+o.x[9]+" "+NAMES[o.st]+" "+o.waters.map(w=>w.n).join(" ")).toLowerCase().includes(q)||o.st.toLowerCase()===q));
   const on=tok("--lake"), nr=tok("--warn"), surf=tok("--surface"), trc=tok("--trail");
   MAPV.cluster.clearLayers();
@@ -3003,10 +3025,11 @@ function renderMap(){
       .bindPopup(()=>`<div class="pp-price">${x[1]?esc(x[1]):"Unnamed lake"}</div><div class="pp-sub">Clear by satellite · about ${x[5]}–${x[7]} ft · not measured</div><div>${x[8]?x[8].toLocaleString()+" acres · ":""}summer colour ${x[4]} nm</div><div class="pp-links"><a href="${satUrl(x[2],x[3],15)}" target="_blank" rel="noopener">Satellite view</a><a class="alt" href="${zUrl([x[2]-.025,x[2]+.025,x[3]-.035,x[3]+.035],"waterfront")}" target="_blank" rel="noopener">Zillow waterfront nearby</a></div>`,{maxWidth:280}).addTo(MAPV.waters)})}
   if(sw){const mu=tok("--muted");
     const add=(lat,lon,label)=>L.circleMarker([lat,lon],{radius:4,color:mu,weight:1.5,fillColor:surf,fillOpacity:1}).bindTooltip(label,{direction:"top"}).addTo(MAPV.waters);
-    Object.keys(PR).forEach(k=>{if(s&&s!==k)return;PR[k].forEach(r=>{const b=r[4],d=r[6];add(d?d[0]:(b[0]+b[1])/2,d?d[1]:(b[2]+b[3])/2,`${r[1]} · ${r[0]==="g"?"Great Lakes shoreline":`${r[2]?`#${r[2]} `:"known clear "}${r[0]==="l"?"lake":"river"}`} in ${NAMES[k]} · ${r[3]}`)})});
+    if(!WIDX)WIDX=waterIndex();
+    Object.keys(PR).forEach(k=>{if(s&&s!==k)return;PR[k].forEach((r,wi)=>{if(!mapWaterOK((WIDX[k]||{})[wi]))return;const b=r[4],d=r[6];add(d?d[0]:(b[0]+b[1])/2,d?d[1]:(b[2]+b[3])/2,`${r[1]} · ${r[0]==="g"?"Great Lakes shoreline":`${r[2]?`#${r[2]} `:"known clear "}${r[0]==="l"?"lake":"river"}`} in ${NAMES[k]} · ${r[3]}`)})});
     FSD.springs.forEach((r,i)=>{if(s&&s!==r[16])return;if(!fsiOKs(r))return;const b=r[12],d=r[18];add(d?d[0]:(b[1]+b[3])/2,d?d[1]:(b[0]+b[2])/2,`${r[1]} · #${i+1} spring · ${r[3]} NTU${fsiWord(fsiRow(r))}`)});
     (typeof FSB!=="undefined"?FSB:[]).forEach(r=>{if(s&&s!==r[16])return;if(!fsiOKs(r))return;add(r[18][0],r[18][1],`${r[1]} · clear blue spring (field survey)${r[3]!=null?` · ${r[3]} NTU`:""}`)});
-    FSD.rivers.forEach((r,i)=>{if(s&&s!==r[13])return;const b=r[11],d=r[15];add(d?d[0]:(b[1]+b[3])/2,d?d[1]:(b[0]+b[2])/2,`${r[1]} · #${i+1} spring-fed river · ${r[3]} NTU`)});
+    FSD.rivers.forEach((r,i)=>{if(s&&s!==r[13])return;if(mapWat()==="v"&&!(r[3]<1.5))return;const b=r[11],d=r[15];add(d?d[0]:(b[1]+b[3])/2,d?d[1]:(b[0]+b[2])/2,`${r[1]} · #${i+1} spring-fed river · ${r[3]} NTU`)});
   }
   MAPV.heads.clearLayers(); let nH=0;
   if((!SO&&document.getElementById("showsh").checked)){const sp=tok("--spring");
@@ -3079,7 +3102,7 @@ function renderMap(){
   }
   MAPV.upl.clearLayers(); let nUP=0;
   if(document.getElementById("showup").checked){const uc=tok("--up-map"), od=tok("--og-dot");
-    const UL=UP.L.filter(x=>x[16]!=null&&upOK(x,{s,nw,q}));
+    const UL=UP.L.filter(x=>x[16]!=null&&upOK(x,{s,nw,q})&&mapUpOK(x));
     nUP=UL.length;
     MAPV.upl.addLayers(UL.map(x=>L.marker([x[16],x[17]],{icon:L.divIcon({className:"",iconSize:[16,16],html:`<div style="width:12px;height:12px;margin:2px;background:${uc};border:2px solid ${od};transform:rotate(45deg);box-shadow:0 0 0 1px ${uc}"></div>`}),title:`${money(x[4])} · ${x[1]}`}).bindPopup(()=>upPopup(x),{maxWidth:300})));
     if(s)UL.forEach(x=>{const b=STBOX[s]=STBOX[s]||[90,180,-90,-180];b[0]=Math.min(b[0],x[16]);b[1]=Math.min(b[1],x[17]);b[2]=Math.max(b[2],x[16]);b[3]=Math.max(b[3],x[17])});
@@ -3306,6 +3329,72 @@ function dsFacts(){
   document.getElementById("facts").innerHTML=`<span class="chip"><b>${c(2)}</b> custom-built houses of 5+ acres under pristine to excellent skies</span><span class="chip"><b>${c(1)}</b> more well built · <b>${c(0)}</b> others</span><span class="chip"><b>${A.filter(x=>x[18]).length}</b> barndominiums and barn homes</span><span class="chip"><b>${A.filter(x=>x[0]===0).length}</b> under zone 0 skies</span>`+(DS.first?`<span class="chip">First check · new listings are flagged from the next refresh</span>`:`<span class="chip"><b>${nn}</b> ${nwSince(DS.prev)}</span>`)+`<span class="chip">Redfin, ${fmtD(DS.date)}</span>`;
   document.querySelectorAll(".dsdate").forEach(e=>e.textContent=fmtD(DS.date));
   document.querySelectorAll(".dscells").forEach(e=>e.textContent=(DS.cells||0).toLocaleString())}
+/* ---------- Verified Water tab (Dec 12, 2026): only waters whose clarity was measured on site, and only listings with a real claim
+   to the water. Waters: lakes with a measured Secchi depth of 20 ft or more, rivers (spring-fed rivers included) with a measured
+   median turbidity under 1.5 NTU. Not: lakes estimated by satellite, "known clear" waters with no measurement, the Great Lakes
+   shorelines (their clarity is the open lake's), springs (the Springs tab). Listings: every price on the Property tab and the
+   Upscale tab ($750k-$1.25M), kept when the parcel map shows frontage (confirmed or likely) or, unless the filter says otherwise,
+   when the listing sits on the shore and no parcel check exists yet; a lot the parcel map shows stopping short is left out.
+   Built in the page from the existing tables (PR, LS, FSD, UP) and details.json's frontage codes, so it needs no refresh step. */
+function vwNum(v){const m=/^([\d.]+)\s*(ft|NTU)$/.exec(String(v==null?"":v).trim()); return m?[+m[1],m[2]]:null}
+function vwWater(w){if(!w)return false;
+  if(w.t==="lake"){const m=vwNum(w.v); return w.rank!=null&&!!m&&m[1]==="ft"&&m[0]>=20}
+  if(w.t==="river"||w.t==="spring-fed river"){if(w.rank==null)return false; if(/^</.test(String(w.v)))return true; const m=vwNum(w.v); return !!m&&m[1]==="NTU"&&m[0]<1.5}
+  return false}
+let VWK=null;
+function vwKeys(){if(VWK)return VWK; if(!WIDX)WIDX=waterIndex(); VWK=new Map();
+  Object.keys(WIDX).forEach(g=>Object.entries(WIDX[g]).forEach(([i,w])=>{if(vwWater(w))VWK.set(w.st+"|"+w.n,{g,i:+i,w})})); return VWK}
+/* the listing's claim to the water: 3 frontage confirmed, 2 likely, "t" on the shore with no parcel check, 0 left out */
+function vwFront(path,tier){const p=pidOf(path), w=wfRec(p), c=w?w[0]:null, f=(document.getElementById("vwfr")||{}).value||"on";
+  if(c===1)return 0; if(c===3)return 3; if(c===2)return f==="3"?0:2;
+  if(DX&&DX.S&&DX.S[p]&&DX.S[p].ac)return 0;      /* the description says shared or deeded access, not the lot's own frontage */
+  return f==="on"&&tier===0?"t":0}
+function vwRows(){const K=vwKeys(), out=[], seen=new Set();
+  Object.keys(LS).forEach(g=>LS[g].forEach(x=>{const w=(WIDX[g]||{})[x[0]]; if(!vwWater(w))return; const f=vwFront(x[12],x[1]); if(!f)return;
+    out.push({x,w,st:w.st,price:x[2],ty:x[3],beds:x[4],baths:x[5],sqft:x[6],ac:x[7],addr:x[8],city:x[9],dom:x[10],dist:x[11],path:x[12],nw:x[15],lat:x[16],lon:x[17],f,up:0})}));
+  if(typeof UP!=="undefined"&&UP&&UP.L)UP.L.forEach(x=>{if(x[0]!=="l"&&x[0]!=="r")return; const k=K.get(x[2]+"|"+x[1]); if(!k)return; const f=vwFront(x[13],x[18]===0?0:1); if(!f)return;
+    out.push({x,w:k.w,st:x[2],price:x[4],ty:"h",beds:x[5],baths:x[6],sqft:x[7],ac:x[8],addr:x[9],city:x[10],dom:x[11],dist:x[12],path:x[13],nw:x[15],lat:x[16],lon:x[17],f,up:1})});
+  return out.filter(o=>{const k=o.w.st+"|"+o.w.n+"|"+o.path; if(seen.has(k))return false; seen.add(k); return true})}
+function vwOK(o,F){const k=document.getElementById("vwkind").value, ty=document.getElementById("vwty").value, p=document.getElementById("vwprice").value;
+  if(k==="lake"&&o.w.t!=="lake")return false; if(k==="river"&&o.w.t==="lake")return false; if(ty&&o.ty!==ty)return false;
+  if(p==="750"&&o.price>750000)return false; if(p==="up"&&o.price<=750000)return false;
+  if(F.s&&o.st!==F.s)return false; if(F.nw&&!o.nw)return false;
+  if(F.q&&!(o.addr+" "+o.city+" "+o.w.n+" "+(NAMES[o.st]||"")).toLowerCase().includes(F.q)&&o.st.toLowerCase()!==F.q)return false;
+  return true}
+const VWF={3:["wf3","Frontage ✓"],2:["wf2","Likely frontage"],t:["wf0","On the shore · no parcel map"]};
+function vwClar(w){const m=vwNum(w.v); return w.t==="lake"?`${w.v} clear (Secchi)`:m?`${w.v} turbidity`:"below the lab's reporting limit"}
+function vwItem(o){
+  const size=o.ty==="h"?[o.beds!=null?o.beds+" bd":null,o.baths!=null?o.baths+" ba":null,o.sqft?o.sqft.toLocaleString()+" sq ft":null,o.ac?o.ac+" ac":null]:["Land",o.ac?o.ac+" ac":null];
+  const zl="https://www.zillow.com/homes/"+encodeURIComponent(`${o.addr}, ${o.city}, ${o.st}`).replace(/%20/g,"-")+"_rb/", fr=VWF[o.f];
+  return `<li${o.nw?' class="is-new"':""}><span class="pr">${money(o.price)}${newB(o.nw)}</span><span class="ad">${esc(o.addr)}, ${esc(o.city)}<small>${size.filter(Boolean).join(" · ")}${o.dom!=null?` · ${o.dom} days listed`:""}</small><span class="dssub">${o.up?'<span class="tt vwup">Upscale</span>':""}${o.f==="t"&&!wfRec(pidOf(o.path))?`<span class="tt vwt" title="The listing's point is on the mapped shore; no parcel map has been checked for this lot yet.">${fr[1]}</span>`:""}</span></span><span><a href="https://www.redfin.com${esc(o.path)}" target="_blank" rel="noopener">Redfin</a> <a href="${zl}" target="_blank" rel="noopener">Zillow</a> <a href="${satUrl(o.lat,o.lon,18)}" target="_blank" rel="noopener">Satellite</a></span></li>`}
+function renderVW(){
+  const F={q:document.getElementById("q").value.trim().toLowerCase(), s:sel.value, nw:document.getElementById("newonly").checked};
+  const R=vwRows().filter(o=>vwOK(o,F)), byS=new Map();
+  R.forEach(o=>{if(!byS.has(o.st))byS.set(o.st,new Map()); const m=byS.get(o.st), k=o.w.n+"|"+o.w.t; if(!m.has(k))m.set(k,{w:o.w,L:[]}); m.get(k).L.push(o)});
+  const clar=w=>{const m=vwNum(w.v); return w.t==="lake"?-(m?m[0]:0):100+(m?m[0]:0)};
+  let html="";
+  keys.forEach(st=>{const m=byS.get(st); if(!m)return; const W=[...m.values()].sort((a,b)=>clar(a.w)-clar(b.w)), n=W.reduce((a,b)=>a+b.L.length,0);
+    const nn=W.reduce((a,b)=>a+b.L.filter(o=>o.nw).length,0);
+    html+=`<article class="state"><div class="shead"><h2>${esc(NAMES[st]||st)}<span class="ab">${st}</span></h2><span class="count">${n} listing${n===1?"":"s"} on ${W.length} verified water${W.length===1?"":"s"}${nn&&!F.nw?` · ${nn} new`:""}</span></div><ol>`;
+    W.forEach(({w,L})=>{L.sort((a,b)=>(b.f===3)-(a.f===3)||(b.f===2)-(a.f===2)||a.price-b.price);
+      const zn=L.filter(o=>o.nw).length, c3=L.filter(o=>o.f===3).length;
+      html+=`<li class="row"><span class="rk vw">${w.t==="lake"?"L":"R"}</span><div class="nm">${esc(w.n)}<small>${vwClar(w)} · ${w.t==="spring-fed river"?"spring-fed river":w.t}${w.rank?` · #${w.rank} ${w.t==="spring-fed river"?"of the clearest spring-fed rivers":w.t==="lake"?"clearest lake in "+(NAMES[w.st]||w.st):"clearest river in "+(NAMES[w.st]||w.st)}`:""}${c3?` · ${c3} with frontage confirmed`:""}</small></div><span></span>
+        <details class="lst"${F.nw||F.s?" open":""}><summary>${L.length} listing${L.length===1?"":"s"} ${zn?`<span class="cnt new">${zn} new</span>`:""}</summary><ul class="lsts">${L.map(vwItem).join("")}</ul></details></li>`});
+    html+="</ol></article>"});
+  document.getElementById("list").innerHTML=html||`<p class="empty">${F.nw?"No new listings on the verified waters match.":"No listings on the verified waters match those filters."}</p>`;
+}
+function vwFacts(){const K=vwKeys(), R=vwRows(), ws=new Set(R.map(o=>o.w.st+"|"+o.w.n)), nl=[...K.values()].filter(k=>k.w.t==="lake").length;
+  document.getElementById("facts").innerHTML=`<span class="chip"><b>${K.size}</b> waters with measured clarity: <b>${nl}</b> lakes 20 ft+, <b>${K.size-nl}</b> rivers under 1.5 NTU</span><span class="chip"><b>${ws.size}</b> of them with listings</span><span class="chip"><b>${R.length}</b> listings · <b>${R.filter(o=>o.f===3).length}</b> frontage confirmed · <b>${R.filter(o=>o.up).length}</b> upscale</span><span class="chip"><b>${R.filter(o=>o.nw).length}</b> ${nwSince(typeof RUN!=="undefined"&&RUN?RUN.prev:"")}</span>`}
+/* the map: which waters and waterfront listings it plots */
+function mapWat(){return (document.getElementById("mapwat")||{}).value||"v"}
+function mapWaterOK(w){const m=mapWat(); return m==="a"?true:m==="m"?!/satellite/.test(String(w&&w.v)):vwWater(w)}
+function mapListOK(o){const m=mapWat(); if(m==="a")return true; if(m==="m")return o.waters.some(w=>!/satellite/.test(String(w.v)));
+  return o.waters.some(w=>w.t==="spring"||(vwWater(w)&&vwFront(o.x[12],w.tier)))}
+function mapUpOK(x){if(mapWat()!=="v")return true; if(x[0]!=="l"&&x[0]!=="r")return false; return vwKeys().has(x[2]+"|"+x[1])&&!!vwFront(x[13],x[18]===0?0:1)}
+function mapOnlyVerified(){document.getElementById("mapwat").value="v";
+  ["showls","showwat","showup"].forEach(id=>{const e=document.getElementById(id); if(e)e.checked=true});
+  ["showsat","showtr","showog","showrf","showml","showoc","showland","showds","showct"].forEach(id=>{const e=document.getElementById(id); if(e)e.checked=false});
+  try{if(window.__urlWrite)__urlWrite()}catch(e){} const e=document.getElementById("mapwat"); e.dispatchEvent(new Event("input",{bubbles:true})); e.dispatchEvent(new Event("change",{bubbles:true}))}
 /* ---------- water + trails ---------- */
 const WTD=()=>{const e=document.getElementById("wtd"), b=document.getElementById("wtboth");return (e&&+e.value)||(b&&b.checked?1609:0)};
 const wtGet=path=>WT.w[path]||(mode==="map"&&document.getElementById("showct").checked?CTW[path]:null)||null;

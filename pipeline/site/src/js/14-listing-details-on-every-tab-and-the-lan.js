@@ -64,7 +64,7 @@ let dxPend=false;
 new MutationObserver(()=>{if(DX&&!dxPend){dxPend=true;requestAnimationFrame(()=>{dxPend=false;dxDecorate(document.getElementById("list"))})}}).observe(document.getElementById("list"),{childList:true,subtree:true});
 function dxLoad(){if(typeof fetch!=="function")return;
   fetch("details.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{DX=d; if(document.getElementById("hidemf").checked||document.getElementById("hideflood").checked||(document.getElementById("wacc")||{}).value){mfApply(); render()}
-    else{dxDecorate(document.getElementById("list")); if(mode==="land"||mode==="explore")render()}}).catch(()=>{})}
+    else{dxDecorate(document.getElementById("list")); if(mode==="land"||mode==="explore"||mode==="vw"){if(mode==="vw")vwFacts(); render()}}}).catch(()=>{})}
 setTimeout(dxLoad,300);
 /* Landscape tab */
 const LANDF={creek:["creek","creek-h","over","creek-d"],over:["creek-h","over"],falls:["falls","falls-d"],spring:["spring","spring-d"],rock:["rock","boulders","rock-d","bluff-d","hill-d"],relief:["relief"],design:["fl-d","ct-d","ar-d","gl-d","st-d"]};

@@ -269,7 +269,7 @@ function renderMap(){
   const q=document.getElementById("q").value.trim().toLowerCase(), s=sel.value, pt=document.getElementById("ptype").value,
     nw=document.getElementById("newonly").checked, near=document.getElementById("incnear").checked, sw=(!SO&&document.getElementById("showwat").checked)&&!document.getElementById("wtboth").checked;
   const LSON=document.getElementById("showls").checked;
-  const L0=allListings().filter(o=>!SO&&LSON&&(!s||o.st===s)&&(!pt||o.x[3]===pt)&&(!nw||o.x[15])&&(near||o.x[1]===0)&&wtOK(o.x[12])&&
+  const L0=allListings().filter(o=>!SO&&LSON&&(!s||o.st===s)&&(!pt||o.x[3]===pt)&&(!nw||o.x[15])&&(near||o.x[1]===0||mapWat()==="v")&&wtOK(o.x[12])&&mapListOK(o)&&
     (!q||(o.x[8]+" "+o.x[9]+" "+NAMES[o.st]+" "+o.waters.map(w=>w.n).join(" ")).toLowerCase().includes(q)||o.st.toLowerCase()===q));
   const on=tok("--lake"), nr=tok("--warn"), surf=tok("--surface"), trc=tok("--trail");
   MAPV.cluster.clearLayers();
@@ -283,10 +283,11 @@ function renderMap(){
       .bindPopup(()=>`<div class="pp-price">${x[1]?esc(x[1]):"Unnamed lake"}</div><div class="pp-sub">Clear by satellite · about ${x[5]}–${x[7]} ft · not measured</div><div>${x[8]?x[8].toLocaleString()+" acres · ":""}summer colour ${x[4]} nm</div><div class="pp-links"><a href="${satUrl(x[2],x[3],15)}" target="_blank" rel="noopener">Satellite view</a><a class="alt" href="${zUrl([x[2]-.025,x[2]+.025,x[3]-.035,x[3]+.035],"waterfront")}" target="_blank" rel="noopener">Zillow waterfront nearby</a></div>`,{maxWidth:280}).addTo(MAPV.waters)})}
   if(sw){const mu=tok("--muted");
     const add=(lat,lon,label)=>L.circleMarker([lat,lon],{radius:4,color:mu,weight:1.5,fillColor:surf,fillOpacity:1}).bindTooltip(label,{direction:"top"}).addTo(MAPV.waters);
-    Object.keys(PR).forEach(k=>{if(s&&s!==k)return;PR[k].forEach(r=>{const b=r[4],d=r[6];add(d?d[0]:(b[0]+b[1])/2,d?d[1]:(b[2]+b[3])/2,`${r[1]} · ${r[0]==="g"?"Great Lakes shoreline":`${r[2]?`#${r[2]} `:"known clear "}${r[0]==="l"?"lake":"river"}`} in ${NAMES[k]} · ${r[3]}`)})});
+    if(!WIDX)WIDX=waterIndex();
+    Object.keys(PR).forEach(k=>{if(s&&s!==k)return;PR[k].forEach((r,wi)=>{if(!mapWaterOK((WIDX[k]||{})[wi]))return;const b=r[4],d=r[6];add(d?d[0]:(b[0]+b[1])/2,d?d[1]:(b[2]+b[3])/2,`${r[1]} · ${r[0]==="g"?"Great Lakes shoreline":`${r[2]?`#${r[2]} `:"known clear "}${r[0]==="l"?"lake":"river"}`} in ${NAMES[k]} · ${r[3]}`)})});
     FSD.springs.forEach((r,i)=>{if(s&&s!==r[16])return;if(!fsiOKs(r))return;const b=r[12],d=r[18];add(d?d[0]:(b[1]+b[3])/2,d?d[1]:(b[0]+b[2])/2,`${r[1]} · #${i+1} spring · ${r[3]} NTU${fsiWord(fsiRow(r))}`)});
     (typeof FSB!=="undefined"?FSB:[]).forEach(r=>{if(s&&s!==r[16])return;if(!fsiOKs(r))return;add(r[18][0],r[18][1],`${r[1]} · clear blue spring (field survey)${r[3]!=null?` · ${r[3]} NTU`:""}`)});
-    FSD.rivers.forEach((r,i)=>{if(s&&s!==r[13])return;const b=r[11],d=r[15];add(d?d[0]:(b[1]+b[3])/2,d?d[1]:(b[0]+b[2])/2,`${r[1]} · #${i+1} spring-fed river · ${r[3]} NTU`)});
+    FSD.rivers.forEach((r,i)=>{if(s&&s!==r[13])return;if(mapWat()==="v"&&!(r[3]<1.5))return;const b=r[11],d=r[15];add(d?d[0]:(b[1]+b[3])/2,d?d[1]:(b[0]+b[2])/2,`${r[1]} · #${i+1} spring-fed river · ${r[3]} NTU`)});
   }
   MAPV.heads.clearLayers(); let nH=0;
   if((!SO&&document.getElementById("showsh").checked)){const sp=tok("--spring");
@@ -359,7 +360,7 @@ function renderMap(){
   }
   MAPV.upl.clearLayers(); let nUP=0;
   if(document.getElementById("showup").checked){const uc=tok("--up-map"), od=tok("--og-dot");
-    const UL=UP.L.filter(x=>x[16]!=null&&upOK(x,{s,nw,q}));
+    const UL=UP.L.filter(x=>x[16]!=null&&upOK(x,{s,nw,q})&&mapUpOK(x));
     nUP=UL.length;
     MAPV.upl.addLayers(UL.map(x=>L.marker([x[16],x[17]],{icon:L.divIcon({className:"",iconSize:[16,16],html:`<div style="width:12px;height:12px;margin:2px;background:${uc};border:2px solid ${od};transform:rotate(45deg);box-shadow:0 0 0 1px ${uc}"></div>`}),title:`${money(x[4])} · ${x[1]}`}).bindPopup(()=>upPopup(x),{maxWidth:300})));
     if(s)UL.forEach(x=>{const b=STBOX[s]=STBOX[s]||[90,180,-90,-180];b[0]=Math.min(b[0],x[16]);b[1]=Math.min(b[1],x[17]);b[2]=Math.max(b[2],x[16]);b[3]=Math.max(b[3],x[17])});
