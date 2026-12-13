@@ -1134,6 +1134,51 @@ ul.lsts li.both{border-color:var(--trail);box-shadow:inset 3px 0 0 var(--lake)}
 :root[data-theme="dark"] .tt.vwup{color:#ffd27a;background:#3a2c0c}
 #mapwat{max-width:100%}
 button.mini{font:inherit;font-size:12px;padding:3px 9px;border:1px solid var(--rule);border-radius:999px;background:var(--surface);color:var(--ink);cursor:pointer}
+/* ---- the map on phones and tablets (22-touch-map.js): a full-screen map with Filters, Layers and Key panels ---- */
+.tmshow,#mxly,#mxlay{display:none}
+html.tmmap .tmshow{display:inline} html.tmmap .tmhide{display:none} html.tmmap #mxly{display:inline-block}
+html.tmmap #mapwrap.max .mxbar{gap:6px;padding:7px 8px;background:var(--surface)}
+html.tmmap .mxbtn{font-size:15px;padding:8px 14px;border-radius:999px;min-height:38px}
+.mxbtn.dot::after{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lake);margin-left:7px;vertical-align:middle}
+html.tmmap #mapwrap.max #mxfilt,html.tmmap #mapwrap.max #mxlay,html.tmmap #mapwrap.max .mxleg{display:none;position:absolute;z-index:1300;background:var(--bg);overflow:auto;
+  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px 18px;border:1px solid var(--rule);box-shadow:0 10px 32px rgba(0,0,0,.3);gap:0}
+html.tmmap #mapwrap.max.filt #mxfilt,html.tmmap #mapwrap.max.lay #mxlay,html.tmmap #mapwrap.max.leg .mxleg{display:block}
+@media (max-width:760px){html.tmmap #mapwrap.max #mxfilt,html.tmmap #mapwrap.max #mxlay,html.tmmap #mapwrap.max .mxleg{left:0;right:0;top:auto;bottom:0;width:auto;max-height:78%;
+  border-radius:18px 18px 0 0;border-bottom:0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}}
+@media (min-width:761px){html.tmmap #mapwrap.max #mxfilt,html.tmmap #mapwrap.max #mxlay,html.tmmap #mapwrap.max .mxleg{left:0;right:auto;top:var(--mxtop,54px);bottom:0;width:min(410px,86vw);max-height:none;
+  border-radius:0 16px 16px 0;border-left:0}
+  html.tmmap #mapwrap.max .sheet{left:auto;right:12px;bottom:12px;width:min(400px,60vw);border-radius:16px;border:1px solid var(--rule)}}
+.mxhd{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:14px 0 10px;margin-bottom:2px;background:var(--bg);border-bottom:1px solid var(--rule);font-size:17px}
+.mxdone{font:600 16px var(--body);color:var(--lake);background:none;border:0;padding:6px 2px;cursor:pointer}
+.tmsec{border-bottom:1px solid var(--rule)}
+.tmsec>summary{font:600 15px var(--body);padding:14px 0;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.tmsec>summary::-webkit-details-marker{display:none} .tmsec>summary::after{content:"＋";color:var(--muted);font-weight:400} .tmsec[open]>summary::after{content:"－"}
+.tmbody{display:grid;gap:12px;padding:0 0 16px}
+.tmbody>select,.tmbody>input[type=search],.tmbody select{width:100%;max-width:none;font-size:16px;min-height:42px}
+.tmbody>input[type=search]{padding:8px 10px;box-sizing:border-box}
+.tmbody .toggle{display:flex;align-items:center;gap:10px;font-size:15px;min-height:34px;line-height:1.3}
+.tmbody .toggle[hidden]{display:none!important}
+.tmbody input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--lake)}
+.tmbody .newwin{flex-wrap:wrap} .tmbody .newseg{flex-wrap:wrap}
+.tmbody #mapwat{width:100%;font-size:15px;min-height:42px} .tmbody span.toggle{flex-wrap:wrap}
+.tmpre{display:flex;gap:8px} .tmbase{display:flex;flex-wrap:wrap;gap:8px}
+.tmbase .mini,.tmpre .mini,.tmbody #mapvonly{font-size:14px;padding:7px 14px}
+.tmbase .mini.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+html.tmmap .tmbody .geobar{display:grid;gap:10px;font-size:15px;border:0;padding:0;background:none}
+html.tmmap .tmbody .geobar>b{display:none}
+html.tmmap .tmbody .geobar label{display:flex;align-items:center;gap:10px}
+html.tmmap #mapwrap.max .mxleg .mapbar{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;font-size:14px;padding-top:12px;border:0;background:none}
+html.tmmap #mapwrap.max .mxleg .mapbar .count{grid-column:1/-1;font-size:13px;color:var(--muted)}
+html.tmmap #mapwrap.max .mxleg #mapmax{display:none}
+html.tmmap #mapwrap.max .leaflet-control-zoom,html.tmmap #mapwrap.max .mxctl,html.tmmap #mapwrap.max .leaflet-control-layers{display:none}
+html.tmmap #mapwrap.max .loc-btn{font-size:14px;padding:7px 12px;border-radius:999px}
+html.tmmap #mapwrap.filt .sheet,html.tmmap #mapwrap.lay .sheet,html.tmmap #mapwrap.leg .sheet{display:none}
+html.tmmap #mapwrap.max .leaflet-control-attribution{font-size:9px;max-width:60%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.tmmap #mapwrap.max .mxleg .mapbar .hint{grid-column:1/-1}
+html.tmmap .tmbody .newwin{display:grid;gap:8px} html.tmmap .tmbody .newwin .nwl{font-weight:600}
+html.tmmap .tmbody .newseg{display:grid;grid-template-columns:1fr 1fr;width:100%}
+html.tmmap .tmbody .newseg button{font-size:15px;min-height:40px}
+html.tmmap .tmbody .wacc{display:grid;gap:6px}
 </style>
 
 <div class="wrap">
@@ -1226,8 +1271,9 @@ button.mini{font:inherit;font-size:12px;padding:3px 9px;border:1px solid var(--r
 
 <div id="mapwrap" data-mode="map" hidden>
   <p class="privnote">Street, topo and satellite maps from OpenStreetMap, USGS and Esri: use the switcher in the map's top-right corner. Listings refresh every morning.</p>
-  <div class="mxbar"><button id="mxf" class="mxbtn" type="button" aria-expanded="false">Filters</button><button id="mxl" class="mxbtn" type="button" aria-expanded="false">Legend &amp; layers</button><span class="mxsp"></span><button id="mxx" class="mxbtn" type="button">✕ Exit full screen</button></div>
+  <div class="mxbar"><button id="mxf" class="mxbtn" type="button" aria-expanded="false">Filters</button><button id="mxly" class="mxbtn" type="button" aria-expanded="false">Layers</button><button id="mxl" class="mxbtn" type="button" aria-expanded="false"><span class="tmhide">Legend &amp; layers</span><span class="tmshow">Key</span></button><span class="mxsp"></span><button id="mxx" class="mxbtn" type="button">✕ <span class="tmhide">Exit full screen</span><span class="tmshow">Close</span></button></div>
   <div id="mxfilt" class="mxpanel"></div>
+  <div id="mxlay" class="mxpanel"></div>
   <div class="mxleg">
   <div class="mapbar"><button id="mapmax" class="mxbtn" type="button" aria-pressed="false">⤢ Full screen</button><span class="count" id="mapcount"></span><span class="lg"><i class="on"></i>On the water</span><span class="lg"><i class="near"></i>Near · MLS waterfront</span><span class="lg"><i class="land"></i>Land (hollow)</span><span class="lg"><i class="sh"></i>Springhead on the lot</span><span class="lg"><i class="tr"></i>House near a bike trail</span><span class="lg"><i class="og"></i>25+ acres near old growth</span><span class="lg"><i class="oga"></i>Old-growth forest</span><span class="lg"><i class="rf"></i>25+ acres in rainforest country</span><span class="lg"><i class="rfa"></i>Rainforest country</span><span class="lg"><i class="ml"></i>On a wild lake</span><span class="lg"><i class="mla"></i>Wild lake</span><span class="lg"><i class="oc"></i>Oceanfront</span><span class="lg"><i class="ocl"></i>Clear open-ocean coast</span><span class="lg"><i class="up"></i>Upscale house</span><span class="lg"><i class="ds"></i>Dark-sky house</span><span class="lg"><i class="land"></i>Landscape home</span><span class="lg"><i class="ct"></i>City house near a bike trail</span><span class="lg"><i class="wt"></i>Blue ring: water listing within 1 mile of a major bike trail</span><span class="lg"><i class="wat"></i>Ranked lake, river or spring</span></div>
   <div class="geobar"><b>Map detail</b><label><input id="geotr" type="checkbox" checked> Bike trails</label><label><input id="geowt" type="checkbox" checked> Water</label><label><input id="georoad" type="checkbox" checked> Roads and towns</label><label><input id="geosky" type="checkbox"> <b>Dark night skies</b></label><span class="skyleg" hidden><span class="lg"><i class="sky0"></i>Zone 0, pristine</span> <span class="lg"><i class="sky1"></i>Zone 1, near-pristine</span> <span class="lg"><i class="sky2"></i>Zone 2, excellent</span></span><span class="lg"><i class="ln"></i>Paved trail</span><span class="lg"><i class="ln g"></i>Gravel or mountain bike</span><span class="lg"><i class="band"></i>400 m each side of a trail (zoom in)</span><span class="lg"><i class="rk"></i>Ranked water</span><span class="lg"><i class="hy"></i>Other water</span><span class="lg"><i class="vent"></i>Springhead (bigger = stronger flow)</span><span class="lg"><i class="cl"></i>City limits</span></div>
@@ -1443,7 +1489,7 @@ li.lz{display:none}
    lists a page at a time as you scroll, and on phones opens on the map with a slide-up list of the listings in view, a single
    scrolling row of tabs and the introductions behind an About button. */
 (function () {
-  const DF = {"LS": "s/data/LS.bc75f424d8.json", "FSD": "s/data/FSD.c1e14554f8.json", "PR": "s/data/PR.0fd820d6d5.json", "NL": "s/data/NL.1ae254bbf4.json", "NR": "s/data/NR.9f7e65b82e.json", "SH": "s/data/SH.6f64f009f8.json", "TR": "s/data/TR.223575a794.json", "TR.L": "s/data/TR.L.8dc69cbd33.json", "WT": "s/data/WT.47a60efdda.json", "CT": "s/data/CT.a6b6fe6ac1.json", "OG": "s/data/OG.24fad1d62d.json", "RF": "s/data/RF.1aa7507289.json", "RFZ": "s/data/RFZ.d2321dbb0f.json", "ML": "s/data/ML.730d1dc4e2.json", "OC": "s/data/OC.9e02836792.json", "FSI": "s/data/FSI.66ebf78d97.json", "FSB": "s/data/FSB.78cb5d532a.json", "MOS": "s/data/MOS.bf9a6864d6.json", "UP": "s/data/UP.907636747b.json", "DS": "s/data/DS.94ba4bbce5.json", "LAND": "s/data/LAND.373352e61e.json", "SKY": "s/data/SKY.4773a235a5.json", "SAT": "s/data/SAT.cb6faea7f1.json", "EX": "s/data/EX.e1e8d2f17c.json"}, SK = {"LS":{"AL":[],"AR":[],"AZ":[],"CA":[],"CO":[],"CT":[],"DE":[],"FL":[],"GA":[],"IA":[],"ID":[],"IN":[],"KY":[],"MA":[],"MD":[],"ME":[],"MI":[],"MN":[],"MO":[],"MT":[],"NC":[],"ND":[],"NH":[],"NJ":[],"NM":[],"NY":[],"OH":[],"OR":[],"PA":[],"RI":[],"SC":[],"TN":[],"TX":[],"UT":[],"VA":[],"VT":[],"WA":[],"WI":[],"WY":[],"WV":[],"FS":[],"SP":[]},"FSD":{"springs":[],"rivers":[]},"PR":{"AK":[],"AL":[],"AR":[],"AZ":[],"CA":[],"CO":[],"CT":[],"DE":[],"FL":[],"GA":[],"IA":[],"ID":[],"IL":[],"IN":[],"KS":[],"KY":[],"LA":[],"MA":[],"MD":[],"ME":[],"MI":[],"MN":[],"MO":[],"MS":[],"MT":[],"NC":[],"ND":[],"NE":[],"NH":[],"NJ":[],"NM":[],"NV":[],"NY":[],"OH":[],"OK":[],"OR":[],"PA":[],"RI":[],"SC":[],"SD":[],"TN":[],"TX":[],"UT":[],"VA":[],"VT":[],"WA":[],"WI":[],"WY":[],"WV":[]},"NL":[],"NR":[],"SH":{"date":"2026-12-12","prev":"2026-12-05","heads":[],"L":[],"law":{},"n_states":32},"TR":{"date":"2026-12-12","prev":"2026-12-05","trails":[],"L":[]},"WT":{"w":{},"t":{},"n_in_city":26,"n_pts":2901},"CT":{"date":"2026-12-12","prev":"2026-12-05","cities":[],"L":[],"W":[]},"OG":{"date":"2026-12-12","prev":"2026-12-05","first":false,"S":[],"L":[]},"RF":{"date":"2026-12-12","prev":"2026-12-05","first":false,"kinds":[],"og":{},"L":[]},"RFZ":{"core":[],"fog":[],"inland":[],"cloud":[],"maine":[],"alaska":[]},"ML":{"date":"2026-12-12","prev":"2026-12-05","first":false,"nlakes":15422,"K":[],"L":[],"H":[]},"OC":{"date":"2026-12-12","prev":"2026-12-05","first":false,"kdmax":0.37,"k":1.7,"P":[],"M":[],"L":[],"km":{},"kmall":{}},"FSI":[],"FSB":[],"MOS":[],"UP":{"date":"2026-12-12","prev":"2026-12-05","first":false,"minp":750000,"maxp":1250000,"lake_ft":22.0,"river_ntu":1.5,"waters":251,"L":[]},"DS":{"date":"2026-12-12","prev":"2026-12-05","first":false,"minp":100000,"maxp":750000,"minac":5,"cells":1127,"L":[]},"LAND":{"date":"2026-12-12","prev":"2026-12-05","L":[]},"SKY":{"conus":{},"ak":{},"hi":{}},"SAT":{"bands":[],"n_cal":682,"L":[]},"EX":{"date":"2026-12-12","n":27787,"T":[],"sky":[],"L":[]}}, APP = "s/app.d4e111efb0.js";
+  const DF = {"LS": "s/data/LS.bc75f424d8.json", "FSD": "s/data/FSD.c1e14554f8.json", "PR": "s/data/PR.0fd820d6d5.json", "NL": "s/data/NL.1ae254bbf4.json", "NR": "s/data/NR.9f7e65b82e.json", "SH": "s/data/SH.6f64f009f8.json", "TR": "s/data/TR.223575a794.json", "TR.L": "s/data/TR.L.8dc69cbd33.json", "WT": "s/data/WT.47a60efdda.json", "CT": "s/data/CT.a6b6fe6ac1.json", "OG": "s/data/OG.24fad1d62d.json", "RF": "s/data/RF.1aa7507289.json", "RFZ": "s/data/RFZ.d2321dbb0f.json", "ML": "s/data/ML.730d1dc4e2.json", "OC": "s/data/OC.9e02836792.json", "FSI": "s/data/FSI.66ebf78d97.json", "FSB": "s/data/FSB.78cb5d532a.json", "MOS": "s/data/MOS.bf9a6864d6.json", "UP": "s/data/UP.907636747b.json", "DS": "s/data/DS.94ba4bbce5.json", "LAND": "s/data/LAND.373352e61e.json", "SKY": "s/data/SKY.4773a235a5.json", "SAT": "s/data/SAT.cb6faea7f1.json", "EX": "s/data/EX.e1e8d2f17c.json"}, SK = {"LS":{"AL":[],"AR":[],"AZ":[],"CA":[],"CO":[],"CT":[],"DE":[],"FL":[],"GA":[],"IA":[],"ID":[],"IN":[],"KY":[],"MA":[],"MD":[],"ME":[],"MI":[],"MN":[],"MO":[],"MT":[],"NC":[],"ND":[],"NH":[],"NJ":[],"NM":[],"NY":[],"OH":[],"OR":[],"PA":[],"RI":[],"SC":[],"TN":[],"TX":[],"UT":[],"VA":[],"VT":[],"WA":[],"WI":[],"WY":[],"WV":[],"FS":[],"SP":[]},"FSD":{"springs":[],"rivers":[]},"PR":{"AK":[],"AL":[],"AR":[],"AZ":[],"CA":[],"CO":[],"CT":[],"DE":[],"FL":[],"GA":[],"IA":[],"ID":[],"IL":[],"IN":[],"KS":[],"KY":[],"LA":[],"MA":[],"MD":[],"ME":[],"MI":[],"MN":[],"MO":[],"MS":[],"MT":[],"NC":[],"ND":[],"NE":[],"NH":[],"NJ":[],"NM":[],"NV":[],"NY":[],"OH":[],"OK":[],"OR":[],"PA":[],"RI":[],"SC":[],"SD":[],"TN":[],"TX":[],"UT":[],"VA":[],"VT":[],"WA":[],"WI":[],"WY":[],"WV":[]},"NL":[],"NR":[],"SH":{"date":"2026-12-12","prev":"2026-12-05","heads":[],"L":[],"law":{},"n_states":32},"TR":{"date":"2026-12-12","prev":"2026-12-05","trails":[],"L":[]},"WT":{"w":{},"t":{},"n_in_city":26,"n_pts":2901},"CT":{"date":"2026-12-12","prev":"2026-12-05","cities":[],"L":[],"W":[]},"OG":{"date":"2026-12-12","prev":"2026-12-05","first":false,"S":[],"L":[]},"RF":{"date":"2026-12-12","prev":"2026-12-05","first":false,"kinds":[],"og":{},"L":[]},"RFZ":{"core":[],"fog":[],"inland":[],"cloud":[],"maine":[],"alaska":[]},"ML":{"date":"2026-12-12","prev":"2026-12-05","first":false,"nlakes":15422,"K":[],"L":[],"H":[]},"OC":{"date":"2026-12-12","prev":"2026-12-05","first":false,"kdmax":0.37,"k":1.7,"P":[],"M":[],"L":[],"km":{},"kmall":{}},"FSI":[],"FSB":[],"MOS":[],"UP":{"date":"2026-12-12","prev":"2026-12-05","first":false,"minp":750000,"maxp":1250000,"lake_ft":22.0,"river_ntu":1.5,"waters":251,"L":[]},"DS":{"date":"2026-12-12","prev":"2026-12-05","first":false,"minp":100000,"maxp":750000,"minac":5,"cells":1127,"L":[]},"LAND":{"date":"2026-12-12","prev":"2026-12-05","L":[]},"SKY":{"conus":{},"ak":{},"hi":{}},"SAT":{"bands":[],"n_cal":682,"L":[]},"EX":{"date":"2026-12-12","n":27787,"T":[],"sky":[],"L":[]}}, APP = "s/app.f42900865f.js";
   const HAS = window.__HAS = {}, LOADING = {};
   for (const n in SK) if (!(n in window)) window[n] = JSON.parse(JSON.stringify(SK[n]));
   const phone = () => window.matchMedia("(max-width:760px)").matches;
@@ -1591,7 +1637,7 @@ li.lz{display:none}
       const m = MAPV.map;
       if (urlAt) { const a = urlAt; urlAt = null; setTimeout(() => m.setView([a[0], a[1]], a[2]), 400); setTimeout(() => m.setView([a[0], a[1]], a[2]), 1500) }
       m.on("moveend", () => { urlWrite(); sheetUpdate() });
-      if (phone()) sheetInit();
+      if (phone() || window.matchMedia("(pointer:coarse)").matches) sheetInit();
       new MutationObserver(() => sheetUpdate(true)).observe($("mapwrap"), { attributes: true, attributeFilter: ["class", "hidden"] });
     }, 200);
     /* phones: a single scrolling row of tabs, the introductions behind About, the map first and full screen */

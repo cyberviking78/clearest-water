@@ -43,6 +43,7 @@ PRIV = r"""
       try{localStorage.setItem("cw-base",name)}catch(e){}
       geoUpdate()};
     m.addLayer(layers[cur]);
+    MAPV.bases=layers; MAPV.setBase=name=>{if(!layers[name])return; Object.values(layers).forEach(l=>{if(m.hasLayer(l))m.removeLayer(l)}); m.addLayer(layers[name]); apply(cur=name)};
     L.control.layers(layers,null,{collapsed:false,position:"topright"}).addTo(m);
     m.on("baselayerchange",e=>apply(e.name));
     const _sb=styleBase; styleBase=function(){_sb(); apply(cur=Object.keys(layers).find(k=>m.hasLayer(layers[k]))||"Plain map")};

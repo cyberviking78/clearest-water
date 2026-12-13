@@ -153,7 +153,7 @@
       const m = MAPV.map;
       if (urlAt) { const a = urlAt; urlAt = null; setTimeout(() => m.setView([a[0], a[1]], a[2]), 400); setTimeout(() => m.setView([a[0], a[1]], a[2]), 1500) }
       m.on("moveend", () => { urlWrite(); sheetUpdate() });
-      if (phone()) sheetInit();
+      if (phone() || window.matchMedia("(pointer:coarse)").matches) sheetInit();
       new MutationObserver(() => sheetUpdate(true)).observe($("mapwrap"), { attributes: true, attributeFilter: ["class", "hidden"] });
     }, 200);
     /* phones: a single scrolling row of tabs, the introductions behind About, the map first and full screen */
