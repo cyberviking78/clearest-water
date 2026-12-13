@@ -1,36 +1,24 @@
-name: Frontage test
+name: Star photo scan
 on:
   push:
     branches: [ci-probe]
 permissions:
   contents: read
 jobs:
-  frontage:
+  stars:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {shard: [0, 1]}
     steps:
       - uses: actions/checkout@v5
-        with: {ref: frontage}
-      - run: pip install -q shapely
-      - run: pip install -q numpy
+        with: {ref: main, sparse-checkout: "pipeline/sky/dark.json\ndetails.json", sparse-checkout-cone-mode: false}
+      - run: pip install -q numpy pillow
       - uses: actions/checkout@v5
         with: {ref: ci-probe, path: probe-src, sparse-checkout: probe}
-      - run: python3 probe-src/probe/hrtest.py
-        timeout-minutes: 8
-      - run: python3 pipeline/frontage/frontage.py
-        env: {FR_THREADS: "16", FR_BUDGET: "2400"}
-        timeout-minutes: 58
-      - run: python3 pipeline/frontage/bywater.py
-        timeout-minutes: 25
-        continue-on-error: true
+      - run: python3 probe-src/probe/stars.py ${{ matrix.shard }} 2
+        timeout-minutes: 50
       - if: always()
         uses: actions/upload-artifact@v7
-        with: {name: frontage, path: "pipeline/frontage/*.json", retention-days: 5}
-      - run: cd pipeline && python3 ../probe-src/probe/diag.py > ../diag.txt 2>&1 || true
-        if: always()
-      - if: always()
-        uses: actions/upload-artifact@v7
-        with: {name: diag, path: "diag.txt", retention-days: 5}
-      - run: python3 -c "import json; d=json.load(open('details.json')); json.dump(dict(W=d['W'], Wsrc=d['Wsrc'], B=d.get('B')), open('w.json','w'))"
-      - uses: actions/upload-artifact@v7
-        with: {name: w, path: "w.json", retention-days: 5}
+        with: {name: "stars-${{ matrix.shard }}", path: "stars_*.json\ntop/", retention-days: 5}
