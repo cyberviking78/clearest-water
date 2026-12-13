@@ -1,282 +1,97 @@
 {
- "date": "2026-12-12",
+ "date": "2026-12-13",
  "first_run": false,
- "new_today": 346,
- "n": 12,
+ "new_today": 125,
+ "n": 4,
  "items": [
   {
-   "pid": "62810035",
-   "url": "https://www.redfin.com/TN/Knoxville/4808-Deanbrook-Rd-37920/home/62810035",
-   "price": 485000,
+   "pid": "11148031",
+   "url": "https://www.redfin.com/MD/Takoma-Park/7415-Aspen-Ave-20912/home/11148031",
+   "price": 695000,
    "type": "house",
    "beds": 4.0,
    "baths": 2.0,
-   "sqft": 1914,
-   "acres": 1.31,
-   "addr": "4808 Deanbrook Rd",
-   "city": "Knoxville",
-   "st": "TN",
-   "lat": 35.9204717,
-   "lon": -83.9468677,
+   "sqft": 2427,
+   "acres": 0.19,
+   "addr": "7415 Aspen Ave",
+   "city": "Takoma Park",
+   "st": "MD",
+   "lat": 38.980673,
+   "lon": -76.9984021,
    "why": [
-    "Landscape score 7: Spring Creek, year-round stream on the lot, 39 m from the house; rock outcrop soil within about 330 ft: Loyston-Talbott-Rock outcrop complex (22% rock outcrop); the ground rises and falls 74 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/177/mbphotov3/218/genMid.1364218_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "194971508",
-   "url": "https://www.redfin.com/CO/Canon-City/269-Canyon-Ter-81212/home/194971508",
-   "price": 635000,
-   "type": "house",
-   "beds": 5.0,
-   "baths": 2.5,
-   "sqft": 17320,
-   "acres": 35.51,
-   "addr": "269 Canyon Ter",
-   "city": "Canon City",
-   "st": "CO",
-   "lat": 38.609626,
-   "lon": -105.453982,
-   "why": [
-    "Custom-built house on 35.5 acres under a excellent night sky (barndominium)"
-   ],
-   "landscape": 6,
-   "photo": "https://ssl.cdn-redfin.com/photo/413/mbphotov3/439/genMid.7067439_0.jpg",
-   "tabs": [
-    "DS",
-    "LAND"
-   ]
-  },
-  {
-   "pid": "136376168",
-   "url": "https://www.redfin.com/MI/Owosso/634-7th-St-48867/home/136376168",
-   "price": 129900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1231,
-   "acres": 0.2,
-   "addr": "634 7th St",
-   "city": "Owosso",
-   "st": "MI",
-   "lat": 43.0048907,
-   "lon": -84.1846551,
-   "why": [
-    "On Shiawassee River: 1.82 NTU, #2 clearest river in MI"
+    "Described as Frank Lloyd Wright or organic architecture: “Rare Usonian-style rambler inspired by Frank Lloyd Wright's design principles, just steps from Sligo Creek Park in Takoma Park.”"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/604/genMid.5050225604_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/235/mbphotov3/352/genMid.MDMC2266352_0.jpg",
+   "tabs": [
+    "TR"
+   ]
+  },
+  {
+   "pid": "81615573",
+   "url": "https://www.redfin.com/IA/Spirit-Lake/16743-Shoreline-Dr-51360/home/81615573",
+   "price": 725000,
+   "type": "house",
+   "beds": 1.0,
+   "baths": 2.0,
+   "sqft": 979,
+   "acres": 0.15,
+   "addr": "16743 Shoreline Dr",
+   "city": "Spirit Lake",
+   "st": "IA",
+   "lat": 43.4047958,
+   "lon": -95.0705459,
+   "why": [
+    "On West Lake Okoboji: 17.6 ft, #1 clearest lake in IA"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/425/mbphotov3/561/genMid.261561_0.jpg",
    "tabs": [
     "LS"
    ]
   },
   {
-   "pid": "91355515",
-   "url": "https://www.redfin.com/VT/South-Royalton/291-Moses-Ln-05068/home/91355515",
-   "price": 194900,
+   "pid": "134255536",
+   "url": "https://www.redfin.com/OR/Yachats/7509-NW-Finisterre-Ave-97498/home/134255536",
+   "price": 745000,
    "type": "house",
    "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1008,
-   "acres": 2.9,
-   "addr": "291 Moses Ln",
-   "city": "South Royalton",
-   "st": "VT",
-   "lat": 43.816415,
-   "lon": -72.5118442,
+   "baths": 1.5,
+   "sqft": 1474,
+   "acres": 0.14,
+   "addr": "7509 NW Finisterre Ave",
+   "city": "Yachats",
+   "st": "OR",
+   "lat": 44.3613704,
+   "lon": -124.0935417,
    "why": [
-    "On White River: 0.60 NTU, #7 clearest river in VT"
+    "Oceanfront house on the clear open ocean"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/154/mbphotov3/354/genMid.5117354_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/433/mbphotov3/230/genMid.LC-105230_0.jpg",
    "tabs": [
-    "LS"
+    "OC"
    ]
   },
   {
-   "pid": "98233800",
-   "url": "https://www.redfin.com/MI/Roscommon/127-Laingsburg-Legion-Dr-48653/home/98233800",
-   "price": 215000,
+   "pid": "207336196",
+   "url": "https://www.redfin.com/CA/Mission-Viejo/22524-Formentor-92692/home/207336196",
+   "price": 950000,
    "type": "house",
    "beds": 2.0,
-   "baths": 1.0,
-   "sqft": 1008,
-   "acres": 0.04,
-   "addr": "127 Laingsburg Legion Dr",
-   "city": "Roscommon",
-   "st": "MI",
-   "lat": 44.508018,
-   "lon": -84.769249,
-   "why": [
-    "On Higgins Lake: 34.1 ft, #1 clearest lake in MI"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/422/mbphotov3/004/genMid.201844004_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "91243397",
-   "url": "https://www.redfin.com/VT/South-Londonderry/322-W-River-St-05155/home/91243397",
-   "price": 279000,
-   "type": "house",
-   "beds": 3.0,
    "baths": 2.0,
-   "sqft": 1188,
-   "acres": 2.0,
-   "addr": "322 W River St",
-   "city": "South Londonderry",
-   "st": "VT",
-   "lat": 43.1884102,
-   "lon": -72.8117478,
+   "sqft": 1444,
+   "acres": 4.95,
+   "addr": "22524 Formentor",
+   "city": "Mission Viejo",
+   "st": "CA",
+   "lat": 33.6362608,
+   "lon": -117.6434569,
    "why": [
-    "On West River: 0.93 NTU, #12 clearest river in VT"
+    "Upscale: on Lake Mission Viejo (25 ft visibility)"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/154/mbphotov3/716/genMid.5114716_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "97797799",
-   "url": "https://www.redfin.com/MI/Tawas-City/2207-Douglas-Dr-48763/home/97797799",
-   "price": 425000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1476,
-   "acres": 0.28,
-   "addr": "2207 Douglas Dr",
-   "city": "Tawas City",
-   "st": "MI",
-   "lat": 44.215677,
-   "lon": -83.552802,
-   "why": [
-    "On Lake Huron shoreline: about 28 ft open lake"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/924/genMid.77080075924_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "205534948",
-   "url": "https://www.redfin.com/FL/Hudson/18909-Jebert-Dr-34667/home/205534948",
-   "price": 449000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1443,
-   "acres": 1.16,
-   "addr": "18909 Jebert Dr",
-   "city": "Hudson",
-   "st": "FL",
-   "lat": 28.4324769,
-   "lon": -82.660381,
-   "why": [
-    "On Magnolia Spring: 0.15 NTU, #14 clearest spring in FL"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/319/genMid.TB8574319_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "95881657",
-   "url": "https://www.redfin.com/NM/Mountainair/216-Moho-Trl-87036/home/95881657",
-   "price": 458900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.5,
-   "sqft": 1947,
-   "acres": 20.35,
-   "addr": "216 Moho Trl",
-   "city": "Mountainair",
-   "st": "NM",
-   "lat": 34.4687957,
-   "lon": -106.2138224,
-   "why": [
-    "Custom-built house on 20.4 acres under a excellent night sky"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/167/mbphotov3/019/genMid.1099019_0.jpg",
-   "tabs": [
-    "DS"
-   ]
-  },
-  {
-   "pid": "203785621",
-   "url": "https://www.redfin.com/ME/Eustis/1-Patten-Rd-04936/home/203785621",
-   "price": 775000,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 1.0,
-   "sqft": 1728,
-   "acres": 2.0,
-   "addr": "1 Patten Rd",
-   "city": "Eustis",
-   "st": "ME",
-   "lat": 45.154847,
-   "lon": -70.430438,
-   "why": [
-    "Upscale: on Flagstaff Lake (16,803 acres, 1,047 ft up)"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/878/genMid.1689878_0.jpg",
-   "tabs": [
-    "UP"
-   ]
-  },
-  {
-   "pid": "79029621",
-   "url": "https://www.redfin.com/NH/Madison/44-Eidelweiss-Dr-03849/home/79029621",
-   "price": 800000,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 4.0,
-   "sqft": 1828,
-   "acres": 0.25,
-   "addr": "44 Eidelweiss Dr",
-   "city": "Madison",
-   "st": "NH",
-   "lat": 43.936103,
-   "lon": -71.136265,
-   "why": [
-    "Upscale: on Little Pea Porridge Pond (53 acres, 591 ft up)"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/154/mbphotov3/110/genMid.5117110_0.jpg",
-   "tabs": [
-    "UP"
-   ]
-  },
-  {
-   "pid": "104049522",
-   "url": "https://www.redfin.com/NC/Marion/968-Plantation-Dr-28752/home/104049522",
-   "price": 985000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 3.5,
-   "sqft": 2122,
-   "acres": 0.61,
-   "addr": "968 Plantation Dr",
-   "city": "Marion",
-   "st": "NC",
-   "lat": 35.7163602,
-   "lon": -81.9821004,
-   "why": [
-    "Upscale: on Lake James (5,963 acres, 1,099 ft up)"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/103/mbphotov3/254/genMid.4449254_0.jpg",
+   "photo": "",
    "tabs": [
     "UP"
    ]

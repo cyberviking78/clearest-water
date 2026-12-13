@@ -1,6 +1,6 @@
 
 var LS;
-const RUN={"date":"2026-12-12","prev":"2026-12-05","n":2982,"new":103,"gone":22};
+const RUN={"date":"2026-12-13","prev":"2026-12-06","n":2979,"new":110,"gone":16};
 var FSD;
 var PR;
 var NL;
