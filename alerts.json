@@ -1,213 +1,74 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-16",
  "first_run": false,
- "new_today": 219,
- "n": 9,
+ "new_today": 197,
+ "n": 3,
  "items": [
   {
-   "pid": "167317913",
-   "url": "https://www.redfin.com/CA/Georgetown/3234-Polly-Ln-95634/home/167317913",
-   "price": 459000,
+   "pid": "177803437",
+   "url": "https://www.redfin.com/GA/Morganton/442-N-Burgess-Gap-Rd-30560/home/177803437",
+   "price": 549900,
    "type": "house",
-   "beds": 3.0,
-   "baths": 1.0,
-   "sqft": 1120,
-   "acres": 5.0,
-   "addr": "3234 Polly Ln",
-   "city": "Georgetown",
-   "st": "CA",
-   "lat": 38.9099694,
-   "lon": -120.8461806,
+   "beds": 2.0,
+   "baths": 2.0,
+   "sqft": 1380,
+   "acres": 3.15,
+   "addr": "442 N Burgess Gap Rd",
+   "city": "Morganton",
+   "st": "GA",
+   "lat": 34.8600499,
+   "lon": -84.1639273,
    "why": [
-    "Landscape score 9: rock outcrop soil at the house: Mariposa very rocky silt loam (15% rock outcrop); seasonal stream on the lot, 10 m from the house; the description names a waterfall"
+    "Landscape score 8: Richards Branch, year-round stream on the lot, 26 m from the house; boulders, outcrops or ledges, by the description; the ground rises and falls 162 ft within 330 ft of the house"
    ],
-   "landscape": 9,
-   "photo": "https://ssl.cdn-redfin.com/photo/77/mbphotov3/488/genMid.226144488_0.jpg",
+   "landscape": 8,
+   "photo": "https://ssl.cdn-redfin.com/photo/277/mbphotov3/172/genMid.438172_0.jpg",
    "tabs": [
     "LAND"
    ]
   },
   {
-   "pid": "131399377",
-   "url": "https://www.redfin.com/CO/Delta/212-Roubideau-Canyon-Rd-81416/home/131399377",
-   "price": 450000,
+   "pid": "81139264",
+   "url": "https://www.redfin.com/AR/Marshall/244-Quail-Rd-72650/home/81139264",
+   "price": 649900,
    "type": "house",
    "beds": 3.0,
-   "baths": 1.0,
-   "sqft": 1824,
-   "acres": 40.0,
-   "addr": "212 Roubideau Canyon Rd. Cyn",
-   "city": "Delta",
-   "st": "CO",
-   "lat": 38.6608911,
-   "lon": -108.1648899,
-   "why": [
-    "Landscape score 7: Roubideau Creek, year-round stream on the lot, 43 m from the house; rock outcrop soil within about 330 ft: Lazear (30% rock outcrop); the ground rises and falls 131 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/365/mbphotov3/073/genMid.841073_0.jpg",
-   "tabs": [
-    "DS",
-    "LAND"
-   ]
-  },
-  {
-   "pid": "47771656",
-   "url": "https://www.redfin.com/FL/North-Port/2635-Shenandoah-St-34287/home/47771656",
-   "price": 197000,
-   "type": "house",
-   "beds": 2.0,
    "baths": 2.0,
-   "sqft": 998,
-   "acres": 0.23,
-   "addr": "2635 Shenandoah St",
-   "city": "North Port",
-   "st": "FL",
-   "lat": 27.0636762,
-   "lon": -82.2354794,
+   "sqft": 1890,
+   "acres": 80.0,
+   "addr": "244 Quail Rd",
+   "city": "Marshall",
+   "st": "AR",
+   "lat": 35.7739647,
+   "lon": -92.7640772,
    "why": [
-    "On Little Salt Spring: 0.69 NTU, #144 clearest spring in FL"
+    "Custom-built house on 80 acres under a excellent night sky"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/784/genMid.N6145784_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/184/mbphotov3/702/genMid.26041702_0.jpg",
    "tabs": [
-    "LS"
+    "DS"
    ]
   },
   {
-   "pid": "114306974",
-   "url": "https://www.redfin.com/FL/Gainesville/1661-NW-19th-Cir-32605/home/114306974",
-   "price": 269000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 1721,
-   "acres": 0.07,
-   "addr": "1661 NW 19th Cir",
-   "city": "Gainesville",
-   "st": "FL",
-   "lat": 29.67167,
-   "lon": -82.344821,
-   "why": [
-    "On Glen Springs: 0.27 NTU, #50 clearest spring in FL"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/257/genMid.GC545257_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "47251589",
-   "url": "https://www.redfin.com/FL/Valrico/4418-Spring-Rd-33596/home/47251589",
-   "price": 314900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 1.0,
-   "sqft": 1560,
-   "acres": 2.44,
-   "addr": "4418 Spring Rd",
-   "city": "Valrico",
-   "st": "FL",
-   "lat": 27.8728757,
-   "lon": -82.2305373,
-   "why": [
-    "On Lithia Spring: 0.17 NTU, #24 clearest spring in FL"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/865/genMid.TB8574865_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "82561156",
-   "url": "https://www.redfin.com/IN/Nineveh/7254-Halibut-Dr-46164/home/82561156",
-   "price": 699000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 2.5,
-   "sqft": 1584,
-   "acres": 0.34,
-   "addr": "7254 Halibut Dr",
-   "city": "Nineveh",
-   "st": "IN",
-   "lat": 39.3074821,
-   "lon": -86.1177776,
-   "why": [
-    "On Cordry Lake: 18.5 ft, #3 clearest lake in IN"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/147/mbphotov3/237/genMid.22110237_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "88146862",
-   "url": "https://www.redfin.com/NH/Stewartstown/19-Backiel-Dr-03576/home/88146862",
-   "price": 799000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.5,
-   "sqft": 1218,
-   "acres": 0.55,
-   "addr": "19 Backiel Dr",
-   "city": "Stewartstown",
-   "st": "NH",
-   "lat": 44.9519273,
-   "lon": -71.3171649,
-   "why": [
-    "Upscale: on Diamond Pond (181 acres, 2,060 ft up)"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/154/mbphotov3/622/genMid.5090622_0.jpg",
-   "tabs": [
-    "UP"
-   ]
-  },
-  {
-   "pid": "37500604",
-   "url": "https://www.redfin.com/NJ/Forked-River/692-Fairview-Ln-08731/home/37500604",
-   "price": 850000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.5,
-   "sqft": null,
-   "acres": 0.2,
-   "addr": "692 Fairview Ln",
-   "city": "Forked River",
-   "st": "NJ",
-   "lat": 39.8273605,
-   "lon": -74.1797197,
-   "why": [
-    "Upscale: on South Branch Forked River (1.44 NTU turbidity)"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/121/mbphotov3/729/genMid.4068729_0.jpg",
-   "tabs": [
-    "UP"
-   ]
-  },
-  {
-   "pid": "111972074",
-   "url": "https://www.redfin.com/OR/Bend/54641-Silver-Fox-Dr-97707/home/111972074",
-   "price": 1250000,
+   "pid": "90123628",
+   "url": "https://www.redfin.com/WI/Grafton/2080-Lake-Shore-Rd-53024/home/90123628",
+   "price": 1175000,
    "type": "house",
    "beds": 4.0,
-   "baths": 4.5,
-   "sqft": 5016,
-   "acres": 3.32,
-   "addr": "54641 Silver Fox Dr",
-   "city": "Bend",
-   "st": "OR",
-   "lat": 43.785795,
-   "lon": -121.513247,
+   "baths": 2.5,
+   "sqft": 3394,
+   "acres": 3.19,
+   "addr": "2080 Lake Shore Rd",
+   "city": "Grafton",
+   "st": "WI",
+   "lat": 43.3509253,
+   "lon": -87.8836125,
    "why": [
-    "Upscale: on Deschutes River (1.38 NTU turbidity)"
+    "Upscale: on Lake Michigan shoreline (about 49 ft visibility (open lake))"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/199/mbphotov3/840/genMid.220220840_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/641/mbphotov3/376/genMid.mredcs12825376_0.jpg",
    "tabs": [
     "UP"
    ]
