@@ -1,76 +1,237 @@
 {
- "date": "2026-12-16",
+ "date": "2026-12-17",
  "first_run": false,
- "new_today": 197,
- "n": 3,
+ "new_today": 220,
+ "n": 10,
  "items": [
   {
-   "pid": "177803437",
-   "url": "https://www.redfin.com/GA/Morganton/442-N-Burgess-Gap-Rd-30560/home/177803437",
-   "price": 549900,
+   "pid": "207406176",
+   "url": "https://www.redfin.com/AR/Jasper/8374-County-Road-8376-72641/home/207406176",
+   "price": 399000,
    "type": "house",
    "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 1380,
-   "acres": 3.15,
-   "addr": "442 N Burgess Gap Rd",
-   "city": "Morganton",
-   "st": "GA",
-   "lat": 34.8600499,
-   "lon": -84.1639273,
+   "baths": 1.0,
+   "sqft": 1708,
+   "acres": 84.32,
+   "addr": "8374 County Road 8376",
+   "city": "Jasper",
+   "st": "AR",
+   "lat": 35.954699,
+   "lon": -93.17256,
    "why": [
-    "Landscape score 8: Richards Branch, year-round stream on the lot, 26 m from the house; boulders, outcrops or ledges, by the description; the ground rises and falls 162 ft within 330 ft of the house"
+    "Landscape score 10: the ground rises and falls 229 ft within 330 ft of the house; seasonal stream on the lot, 32 m from the house; the description names a waterfall"
    ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/277/mbphotov3/172/genMid.438172_0.jpg",
+   "landscape": 10,
+   "photo": "https://ssl.cdn-redfin.com/photo/295/mbphotov3/497/genMid.1370497_0.jpg",
    "tabs": [
     "LAND"
    ]
   },
   {
-   "pid": "81139264",
-   "url": "https://www.redfin.com/AR/Marshall/244-Quail-Rd-72650/home/81139264",
-   "price": 649900,
+   "pid": "88804495",
+   "url": "https://www.redfin.com/WI/Coon-Valley/E5450-Cornell-Ln-54623/home/88804495",
+   "price": 595000,
    "type": "house",
    "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1890,
-   "acres": 80.0,
-   "addr": "244 Quail Rd",
-   "city": "Marshall",
-   "st": "AR",
-   "lat": 35.7739647,
-   "lon": -92.7640772,
+   "baths": 1.5,
+   "sqft": 1768,
+   "acres": 5.5,
+   "addr": "E5450 Cornell Ln",
+   "city": "Coon Valley",
+   "st": "WI",
+   "lat": 43.692558,
+   "lon": -90.983962,
    "why": [
-    "Custom-built house on 80 acres under a excellent night sky"
+    "Landscape score 7: year-round stream on the lot, 64 m from the house; the description names a waterfall; the ground rises and falls 153 ft within 330 ft of the house"
+   ],
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/128/mbphotov3/663/genMid.1979663_0.jpg",
+   "tabs": [
+    "LAND"
+   ]
+  },
+  {
+   "pid": "207407294",
+   "url": "https://www.redfin.com/MO/Saint-Catherine/32829-Kite-RD-64628/home/207407294",
+   "price": 279000,
+   "type": "house",
+   "beds": 5.0,
+   "baths": 2.0,
+   "sqft": 6640,
+   "acres": 20.0,
+   "addr": "32829 Kite Rd",
+   "city": "Saint Catherine",
+   "st": "MO",
+   "lat": 39.8914571,
+   "lon": -92.9451239,
+   "why": [
+    "Custom-built house on 20 acres under a excellent night sky (barndominium)"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/184/mbphotov3/702/genMid.26041702_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/351/mbphotov3/651/genMid.43651_0.jpg",
    "tabs": [
     "DS"
    ]
   },
   {
-   "pid": "90123628",
-   "url": "https://www.redfin.com/WI/Grafton/2080-Lake-Shore-Rd-53024/home/90123628",
-   "price": 1175000,
+   "pid": "57780329",
+   "url": "https://www.redfin.com/WI/Oconto/7610-County-Road-Y-54153/home/57780329",
+   "price": 390000,
    "type": "house",
-   "beds": 4.0,
-   "baths": 2.5,
-   "sqft": 3394,
-   "acres": 3.19,
-   "addr": "2080 Lake Shore Rd",
-   "city": "Grafton",
+   "beds": 1.0,
+   "baths": 1.0,
+   "sqft": 1312,
+   "acres": 3.66,
+   "addr": "7610 County Road Y",
+   "city": "Oconto",
    "st": "WI",
-   "lat": 43.3509253,
-   "lon": -87.8836125,
+   "lat": 44.9467301,
+   "lon": -87.8242121,
    "why": [
-    "Upscale: on Lake Michigan shoreline (about 49 ft visibility (open lake))"
+    "On Lake Michigan shoreline: about 49 ft open lake"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/641/mbphotov3/376/genMid.mredcs12825376_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/130/mbphotov3/794/genMid.50336794_0.jpg",
    "tabs": [
-    "UP"
+    "LS"
+   ]
+  },
+  {
+   "pid": "60024826",
+   "url": "https://www.redfin.com/IN/Nineveh/8031-Center-Lake-Rd-46164/home/60024826",
+   "price": 474900,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 2.0,
+   "sqft": 1414,
+   "acres": 0.81,
+   "addr": "8031 Center Lake Rd",
+   "city": "Nineveh",
+   "st": "IN",
+   "lat": 39.313239,
+   "lon": -86.1230456,
+   "why": [
+    "On Cordry Lake: 18.5 ft, #3 clearest lake in IN"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/147/mbphotov3/910/genMid.22139910_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "57418537",
+   "url": "https://www.redfin.com/WI/Washburn/74520-Lake-Shore-Dr-54891/home/57418537",
+   "price": 529000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 1.5,
+   "sqft": 1440,
+   "acres": 0.28,
+   "addr": "74520 Lakeshore Dr",
+   "city": "Washburn",
+   "st": "WI",
+   "lat": 46.6523859,
+   "lon": -90.9161299,
+   "why": [
+    "On Lake Superior shoreline: about 39 ft open lake"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/136/mbphotov3/195/genMid.6129195_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "130473253",
+   "url": "https://www.redfin.com/NY/Indian-Lake/326-Big-Brook-Rd-12842/home/130473253",
+   "price": 640000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1119,
+   "acres": 1.6,
+   "addr": "326 Big Brook Rd",
+   "city": "Indian Lake",
+   "st": "NY",
+   "lat": 43.7616155,
+   "lon": -74.2577376,
+   "why": [
+    "On Lewey Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/175/mbphotov3/521/genMid.202631521_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "77729695",
+   "url": "https://www.redfin.com/MO/La-Plata/30998-Gifford-Trl-63549/home/77729695",
+   "price": 649000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 3.0,
+   "sqft": 5900,
+   "acres": 15.0,
+   "addr": "30998 Gifford Trl",
+   "city": "La Plata",
+   "st": "MO",
+   "lat": 40.0390419,
+   "lon": -92.6659592,
+   "why": [
+    "Custom-built house on 15 acres under a excellent night sky"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/351/mbphotov3/511/genMid.47511_0.jpg",
+   "tabs": [
+    "DS"
+   ]
+  },
+  {
+   "pid": "204571615",
+   "url": "https://www.redfin.com/MT/Ennis/4501-U-S-287-59729/home/204571615",
+   "price": 699900,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.5,
+   "sqft": 2859,
+   "acres": 5.31,
+   "addr": "4501 US Highway 287 N",
+   "city": "Ennis",
+   "st": "MT",
+   "lat": 45.3040054,
+   "lon": -111.6945936,
+   "why": [
+    "Custom-built house on 5.3 acres under a excellent night sky"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/308/mbphotov3/935/genMid.413935_0.jpg",
+   "tabs": [
+    "DS"
+   ]
+  },
+  {
+   "pid": "183429514",
+   "url": "https://www.redfin.com/MI/Marquette/16100-Co-Rd-510-49855/home/183429514",
+   "price": 700000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 1.5,
+   "sqft": 2403,
+   "acres": 80.0,
+   "addr": "16100 Co Rd 510 Ave",
+   "city": "Marquette",
+   "st": "MI",
+   "lat": 46.7754212,
+   "lon": -87.7474542,
+   "why": [
+    "Custom-built house on 80 acres under a excellent night sky"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/143/mbphotov3/782/genMid.50214782_0.jpg",
+   "tabs": [
+    "DS"
    ]
   }
  ]
