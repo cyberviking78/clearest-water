@@ -1,237 +1,218 @@
 {
- "date": "2026-12-17",
+ "date": "2026-12-18",
  "first_run": false,
- "new_today": 220,
- "n": 10,
+ "new_today": 236,
+ "n": 9,
  "items": [
   {
-   "pid": "207406176",
-   "url": "https://www.redfin.com/AR/Jasper/8374-County-Road-8376-72641/home/207406176",
-   "price": 399000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.0,
-   "sqft": 1708,
-   "acres": 84.32,
-   "addr": "8374 County Road 8376",
-   "city": "Jasper",
-   "st": "AR",
-   "lat": 35.954699,
-   "lon": -93.17256,
-   "why": [
-    "Landscape score 10: the ground rises and falls 229 ft within 330 ft of the house; seasonal stream on the lot, 32 m from the house; the description names a waterfall"
-   ],
-   "landscape": 10,
-   "photo": "https://ssl.cdn-redfin.com/photo/295/mbphotov3/497/genMid.1370497_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "88804495",
-   "url": "https://www.redfin.com/WI/Coon-Valley/E5450-Cornell-Ln-54623/home/88804495",
-   "price": 595000,
+   "pid": "141420182",
+   "url": "https://www.redfin.com/NY/Penn-Yan/8585-E-Bluff-Dr-14527/home/141420182",
+   "price": 1180000,
    "type": "house",
    "beds": 3.0,
-   "baths": 1.5,
-   "sqft": 1768,
-   "acres": 5.5,
-   "addr": "E5450 Cornell Ln",
-   "city": "Coon Valley",
-   "st": "WI",
-   "lat": 43.692558,
-   "lon": -90.983962,
+   "baths": 2.0,
+   "sqft": 1739,
+   "acres": 4.12,
+   "addr": "8585 E Bluff Dr",
+   "city": "Penn Yan",
+   "st": "NY",
+   "lat": 42.5506594,
+   "lon": -77.1072086,
    "why": [
-    "Landscape score 7: year-round stream on the lot, 64 m from the house; the description names a waterfall; the ground rises and falls 153 ft within 330 ft of the house"
+    "Upscale: on Keuka Lake (22.5 ft visibility)",
+    "Landscape score 8: year-round stream on the lot, 35 m from the house; rock outcrop soil within about 330 ft: Rock outcrop-Arnot complex (55% rock outcrop); the ground rises and falls 103 ft within 330 ft of the house"
    ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/128/mbphotov3/663/genMid.1979663_0.jpg",
+   "landscape": 8,
+   "photo": "https://ssl.cdn-redfin.com/photo/190/mbphotov3/423/genMid.R1733423_0.jpg",
    "tabs": [
+    "UP",
     "LAND"
    ]
   },
   {
-   "pid": "207407294",
-   "url": "https://www.redfin.com/MO/Saint-Catherine/32829-Kite-RD-64628/home/207407294",
-   "price": 279000,
+   "pid": "116591673",
+   "url": "https://www.redfin.com/TN/Elizabethton/658-Willow-Springs-Rd-37643/home/116591673",
+   "price": 318000,
    "type": "house",
    "beds": 5.0,
-   "baths": 2.0,
-   "sqft": 6640,
-   "acres": 20.0,
-   "addr": "32829 Kite Rd",
-   "city": "Saint Catherine",
-   "st": "MO",
-   "lat": 39.8914571,
-   "lon": -92.9451239,
+   "baths": 3.0,
+   "sqft": 2432,
+   "acres": 3.67,
+   "addr": "658 Willow Springs Rd",
+   "city": "Elizabethton",
+   "st": "TN",
+   "lat": 36.3799955,
+   "lon": -82.1153024,
    "why": [
-    "Custom-built house on 20 acres under a excellent night sky (barndominium)"
+    "Landscape score 7: Possum Hollow Branch, year-round stream runs under the house (its building outline); the ground rises and falls 108 ft within 330 ft of the house"
    ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/351/mbphotov3/651/genMid.43651_0.jpg",
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/450/mbphotov3/249/genMid.10004249_0.jpg",
    "tabs": [
-    "DS"
+    "LAND"
    ]
   },
   {
-   "pid": "57780329",
-   "url": "https://www.redfin.com/WI/Oconto/7610-County-Road-Y-54153/home/57780329",
-   "price": 390000,
-   "type": "house",
-   "beds": 1.0,
-   "baths": 1.0,
-   "sqft": 1312,
-   "acres": 3.66,
-   "addr": "7610 County Road Y",
-   "city": "Oconto",
-   "st": "WI",
-   "lat": 44.9467301,
-   "lon": -87.8242121,
+   "pid": "207423000",
+   "url": "https://www.redfin.com/NC/Sugar-Grove/35-19-Rominger-Rd-28679/home/207423000",
+   "price": 349900,
+   "type": "land",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": 35.19,
+   "addr": "35.19 Rominger Rd",
+   "city": "Sugar Grove",
+   "st": "NC",
+   "lat": 36.229452,
+   "lon": -81.830613,
    "why": [
-    "On Lake Michigan shoreline: about 49 ft open lake"
+    "Landscape score 7: year-round stream on the lot, 91 m from the lot's map point; the ground rises and falls 257 ft within 330 ft of the lot's map point; bouldery or rubbly soil mapped here"
    ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/130/mbphotov3/794/genMid.50336794_0.jpg",
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/508/mbphotov3/125/genMid.260125_0.jpg",
    "tabs": [
-    "LS"
+    "LS",
+    "LAND"
    ]
   },
   {
-   "pid": "60024826",
-   "url": "https://www.redfin.com/IN/Nineveh/8031-Center-Lake-Rd-46164/home/60024826",
-   "price": 474900,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 1414,
-   "acres": 0.81,
-   "addr": "8031 Center Lake Rd",
-   "city": "Nineveh",
-   "st": "IN",
-   "lat": 39.313239,
-   "lon": -86.1230456,
-   "why": [
-    "On Cordry Lake: 18.5 ft, #3 clearest lake in IN"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/147/mbphotov3/910/genMid.22139910_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "57418537",
-   "url": "https://www.redfin.com/WI/Washburn/74520-Lake-Shore-Dr-54891/home/57418537",
-   "price": 529000,
+   "pid": "207428865",
+   "url": "https://www.redfin.com/PA/Shawnee-on-Delaware/534-River-Rd-18356/home/207428865",
+   "price": 365000,
    "type": "house",
    "beds": 3.0,
-   "baths": 1.5,
-   "sqft": 1440,
-   "acres": 0.28,
-   "addr": "74520 Lakeshore Dr",
-   "city": "Washburn",
-   "st": "WI",
-   "lat": 46.6523859,
-   "lon": -90.9161299,
+   "baths": 1.0,
+   "sqft": 1515,
+   "acres": 0.2,
+   "addr": "534 River Rd",
+   "city": "Shawnee On Delaware",
+   "st": "PA",
+   "lat": 41.011124,
+   "lon": -75.1111989,
+   "why": [
+    "Landscape score 7: rock outcrop soil within about 330 ft: Benson-Rock outcrop complex (25% rock outcrop); the ground rises and falls 103 ft within 330 ft of the house; Shawnee Creek, year-round stream 64 m away"
+   ],
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/401/mbphotov3/031/genMid.PM-147031_0.jpg",
+   "tabs": [
+    "LAND"
+   ]
+  },
+  {
+   "pid": "134276026",
+   "url": "https://www.redfin.com/OR/Siletz/64-Camp-12-Riverside-Ln-97380/home/134276026",
+   "price": 239900,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 1.0,
+   "sqft": 1157,
+   "acres": 0.47,
+   "addr": "64 Camp 12 Riverside Ln",
+   "city": "Siletz",
+   "st": "OR",
+   "lat": 44.7123237,
+   "lon": -123.9300147,
+   "why": [
+    "On Siletz River: 1 NTU, #2 clearest river in OR"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/84/mbphotov3/802/genMid.270012802_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "196014116",
+   "url": "https://www.redfin.com/MN/Grand-Marais/2817-Minnesota-61-55604/home/196014116",
+   "price": 299900,
+   "type": "house",
+   "beds": null,
+   "baths": null,
+   "sqft": 768,
+   "acres": 8.21,
+   "addr": "2817 Highway 61 E",
+   "city": "Grand Marais",
+   "st": "MN",
+   "lat": 47.7896482,
+   "lon": -90.171097,
    "why": [
     "On Lake Superior shoreline: about 39 ft open lake"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/136/mbphotov3/195/genMid.6129195_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/638/mbphotov3/210/genMid.6129210_0.jpg",
    "tabs": [
+    "DS",
     "LS"
    ]
   },
   {
-   "pid": "130473253",
-   "url": "https://www.redfin.com/NY/Indian-Lake/326-Big-Brook-Rd-12842/home/130473253",
-   "price": 640000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1119,
-   "acres": 1.6,
-   "addr": "326 Big Brook Rd",
-   "city": "Indian Lake",
-   "st": "NY",
-   "lat": 43.7616155,
-   "lon": -74.2577376,
-   "why": [
-    "On Lewey Lake: about 21–32 ft by satellite"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/175/mbphotov3/521/genMid.202631521_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "77729695",
-   "url": "https://www.redfin.com/MO/La-Plata/30998-Gifford-Trl-63549/home/77729695",
+   "pid": "86035616",
+   "url": "https://www.redfin.com/MO/Isabella/129-Remington-Ln-65676/home/86035616",
    "price": 649000,
    "type": "house",
-   "beds": 3.0,
+   "beds": 4.0,
    "baths": 3.0,
-   "sqft": 5900,
-   "acres": 15.0,
-   "addr": "30998 Gifford Trl",
-   "city": "La Plata",
+   "sqft": 3144,
+   "acres": 22.7,
+   "addr": "129 Remington Ln",
+   "city": "Isabella",
    "st": "MO",
-   "lat": 40.0390419,
-   "lon": -92.6659592,
+   "lat": 36.5924794,
+   "lon": -92.6287366,
    "why": [
-    "Custom-built house on 15 acres under a excellent night sky"
+    "On Bull Shoals Lake: 15.6 ft, #2 clearest lake in AR"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/351/mbphotov3/511/genMid.47511_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/349/mbphotov3/148/genMid.60340148_0.jpg",
    "tabs": [
-    "DS"
+    "LS"
    ]
   },
   {
-   "pid": "204571615",
-   "url": "https://www.redfin.com/MT/Ennis/4501-U-S-287-59729/home/204571615",
-   "price": 699900,
+   "pid": "15709853",
+   "url": "https://www.redfin.com/WA/Olympia/5436-Rehklau-Rd-SE-98513/home/15709853",
+   "price": 799700,
    "type": "house",
-   "beds": 2.0,
-   "baths": 1.5,
-   "sqft": 2859,
-   "acres": 5.31,
-   "addr": "4501 US Highway 287 N",
-   "city": "Ennis",
-   "st": "MT",
-   "lat": 45.3040054,
-   "lon": -111.6945936,
+   "beds": 4.0,
+   "baths": 3.5,
+   "sqft": 2788,
+   "acres": 0.21,
+   "addr": "5436 Reklau Rd SE",
+   "city": "Olympia",
+   "st": "WA",
+   "lat": 46.9986782,
+   "lon": -122.7169456,
    "why": [
-    "Custom-built house on 5.3 acres under a excellent night sky"
+    "Upscale: on Lake St Clair (278 acres, 95 ft up)"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/308/mbphotov3/935/genMid.413935_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/1/mbphotov3/245/genMid.2610245_0.jpg",
    "tabs": [
-    "DS"
+    "UP"
    ]
   },
   {
-   "pid": "183429514",
-   "url": "https://www.redfin.com/MI/Marquette/16100-Co-Rd-510-49855/home/183429514",
-   "price": 700000,
+   "pid": "194466893",
+   "url": "https://www.redfin.com/FL/Sanford/178-Wekiva-Park-Dr-32771/home/194466893",
+   "price": 4694999,
    "type": "house",
-   "beds": 3.0,
-   "baths": 1.5,
-   "sqft": 2403,
-   "acres": 80.0,
-   "addr": "16100 Co Rd 510 Ave",
-   "city": "Marquette",
-   "st": "MI",
-   "lat": 46.7754212,
-   "lon": -87.7474542,
+   "beds": 4.0,
+   "baths": 4.0,
+   "sqft": 5886,
+   "acres": 8.1,
+   "addr": "178 Wekiva Park Dr",
+   "city": "Sanford",
+   "st": "FL",
+   "lat": 28.8229623,
+   "lon": -81.4160278,
    "why": [
-    "Custom-built house on 80 acres under a excellent night sky"
+    "Springhead Island Spring (magnitude 3): vent at the lot's edge"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/143/mbphotov3/782/genMid.50214782_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/181/mbphotov3/696/genMid.1233696_0.jpg",
    "tabs": [
-    "DS"
+    "SH"
    ]
   }
  ]
