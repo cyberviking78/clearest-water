@@ -1,218 +1,102 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "first_run": false,
- "new_today": 236,
- "n": 9,
+ "new_today": 227,
+ "n": 4,
  "items": [
   {
-   "pid": "141420182",
-   "url": "https://www.redfin.com/NY/Penn-Yan/8585-E-Bluff-Dr-14527/home/141420182",
-   "price": 1180000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1739,
-   "acres": 4.12,
-   "addr": "8585 E Bluff Dr",
-   "city": "Penn Yan",
-   "st": "NY",
-   "lat": 42.5506594,
-   "lon": -77.1072086,
+   "pid": "207438673",
+   "url": "https://www.redfin.com/NC/Danbury/01-27016/home/207438673",
+   "price": 750000,
+   "type": "land",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": 87.7,
+   "addr": "01 Nc Highway 89 W",
+   "city": "Danbury",
+   "st": "NC",
+   "lat": 36.416671,
+   "lon": -80.226587,
    "why": [
-    "Upscale: on Keuka Lake (22.5 ft visibility)",
-    "Landscape score 8: year-round stream on the lot, 35 m from the house; rock outcrop soil within about 330 ft: Rock outcrop-Arnot complex (55% rock outcrop); the ground rises and falls 103 ft within 330 ft of the house"
+    "Landscape score 8: seasonal stream on the lot, 25 m from the lot's map point; rock outcrop soil within about 330 ft: Rock outcrop-Ashe complex (45% rock outcrop); the ground rises and falls 99 ft within 330 ft of the lot's map point"
    ],
    "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/190/mbphotov3/423/genMid.R1733423_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/150/mbphotov3/670/genMid.1244670_0.jpg",
+   "tabs": [
+    "ML",
+    "LAND"
+   ]
+  },
+  {
+   "pid": "119954657",
+   "url": "https://www.redfin.com/TN/Talbott/7366-Circle-Point-Dr-37877/home/119954657",
+   "price": 1200000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.5,
+   "sqft": 4166,
+   "acres": 11.37,
+   "addr": "7366 Circle Point Dr",
+   "city": "Talbott",
+   "st": "TN",
+   "lat": 36.1886525,
+   "lon": -83.4497462,
+   "why": [
+    "Upscale: on Unnamed lake (3,338 acres, 1,073 ft up)"
+   ],
+   "landscape": 6,
+   "photo": "https://ssl.cdn-redfin.com/photo/177/mbphotov3/622/genMid.1364622_0.jpg",
    "tabs": [
     "UP",
     "LAND"
    ]
   },
   {
-   "pid": "116591673",
-   "url": "https://www.redfin.com/TN/Elizabethton/658-Willow-Springs-Rd-37643/home/116591673",
-   "price": 318000,
+   "pid": "142216366",
+   "url": "https://www.redfin.com/FL/Marianna/2915-Appalachee-Trl-32446/home/142216366",
+   "price": 505730,
    "type": "house",
-   "beds": 5.0,
-   "baths": 3.0,
-   "sqft": 2432,
-   "acres": 3.67,
-   "addr": "658 Willow Springs Rd",
-   "city": "Elizabethton",
-   "st": "TN",
-   "lat": 36.3799955,
-   "lon": -82.1153024,
+   "beds": 2.0,
+   "baths": 2.0,
+   "sqft": 1690,
+   "acres": 3.0,
+   "addr": "2915 Appalachee Trl",
+   "city": "Marianna",
+   "st": "FL",
+   "lat": 30.7785917,
+   "lon": -85.1644385,
    "why": [
-    "Landscape score 7: Possum Hollow Branch, year-round stream runs under the house (its building outline); the ground rises and falls 108 ft within 330 ft of the house"
+    "On Shangri la Spring: 0.1 NTU, #2 clearest spring in FL"
    ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/450/mbphotov3/249/genMid.10004249_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "207423000",
-   "url": "https://www.redfin.com/NC/Sugar-Grove/35-19-Rominger-Rd-28679/home/207423000",
-   "price": 349900,
-   "type": "land",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": 35.19,
-   "addr": "35.19 Rominger Rd",
-   "city": "Sugar Grove",
-   "st": "NC",
-   "lat": 36.229452,
-   "lon": -81.830613,
-   "why": [
-    "Landscape score 7: year-round stream on the lot, 91 m from the lot's map point; the ground rises and falls 257 ft within 330 ft of the lot's map point; bouldery or rubbly soil mapped here"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/508/mbphotov3/125/genMid.260125_0.jpg",
+   "landscape": 5,
+   "photo": "https://ssl.cdn-redfin.com/photo/314/mbphotov3/154/genMid.799154_0.jpg",
    "tabs": [
     "LS",
     "LAND"
    ]
   },
   {
-   "pid": "207428865",
-   "url": "https://www.redfin.com/PA/Shawnee-on-Delaware/534-River-Rd-18356/home/207428865",
-   "price": 365000,
+   "pid": "161761553",
+   "url": "https://www.redfin.com/AZ/Yucca/19805-Gold-Mine-Rd-86438/home/161761553",
+   "price": 450000,
    "type": "house",
-   "beds": 3.0,
-   "baths": 1.0,
-   "sqft": 1515,
-   "acres": 0.2,
-   "addr": "534 River Rd",
-   "city": "Shawnee On Delaware",
-   "st": "PA",
-   "lat": 41.011124,
-   "lon": -75.1111989,
+   "beds": 2.0,
+   "baths": 2.0,
+   "sqft": 2483,
+   "acres": 39.9,
+   "addr": "19805 S Gold Mine Rd",
+   "city": "Yucca",
+   "st": "AZ",
+   "lat": 34.6535966,
+   "lon": -113.8854161,
    "why": [
-    "Landscape score 7: rock outcrop soil within about 330 ft: Benson-Rock outcrop complex (25% rock outcrop); the ground rises and falls 103 ft within 330 ft of the house; Shawnee Creek, year-round stream 64 m away"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/401/mbphotov3/031/genMid.PM-147031_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "134276026",
-   "url": "https://www.redfin.com/OR/Siletz/64-Camp-12-Riverside-Ln-97380/home/134276026",
-   "price": 239900,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 1.0,
-   "sqft": 1157,
-   "acres": 0.47,
-   "addr": "64 Camp 12 Riverside Ln",
-   "city": "Siletz",
-   "st": "OR",
-   "lat": 44.7123237,
-   "lon": -123.9300147,
-   "why": [
-    "On Siletz River: 1 NTU, #2 clearest river in OR"
+    "Custom-built house on 39.9 acres under a near-pristine night sky"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/84/mbphotov3/802/genMid.270012802_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/382/mbphotov3/832/genMid.1043832_0.jpg",
    "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "196014116",
-   "url": "https://www.redfin.com/MN/Grand-Marais/2817-Minnesota-61-55604/home/196014116",
-   "price": 299900,
-   "type": "house",
-   "beds": null,
-   "baths": null,
-   "sqft": 768,
-   "acres": 8.21,
-   "addr": "2817 Highway 61 E",
-   "city": "Grand Marais",
-   "st": "MN",
-   "lat": 47.7896482,
-   "lon": -90.171097,
-   "why": [
-    "On Lake Superior shoreline: about 39 ft open lake"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/638/mbphotov3/210/genMid.6129210_0.jpg",
-   "tabs": [
-    "DS",
-    "LS"
-   ]
-  },
-  {
-   "pid": "86035616",
-   "url": "https://www.redfin.com/MO/Isabella/129-Remington-Ln-65676/home/86035616",
-   "price": 649000,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 3.0,
-   "sqft": 3144,
-   "acres": 22.7,
-   "addr": "129 Remington Ln",
-   "city": "Isabella",
-   "st": "MO",
-   "lat": 36.5924794,
-   "lon": -92.6287366,
-   "why": [
-    "On Bull Shoals Lake: 15.6 ft, #2 clearest lake in AR"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/349/mbphotov3/148/genMid.60340148_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "15709853",
-   "url": "https://www.redfin.com/WA/Olympia/5436-Rehklau-Rd-SE-98513/home/15709853",
-   "price": 799700,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 3.5,
-   "sqft": 2788,
-   "acres": 0.21,
-   "addr": "5436 Reklau Rd SE",
-   "city": "Olympia",
-   "st": "WA",
-   "lat": 46.9986782,
-   "lon": -122.7169456,
-   "why": [
-    "Upscale: on Lake St Clair (278 acres, 95 ft up)"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/1/mbphotov3/245/genMid.2610245_0.jpg",
-   "tabs": [
-    "UP"
-   ]
-  },
-  {
-   "pid": "194466893",
-   "url": "https://www.redfin.com/FL/Sanford/178-Wekiva-Park-Dr-32771/home/194466893",
-   "price": 4694999,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 4.0,
-   "sqft": 5886,
-   "acres": 8.1,
-   "addr": "178 Wekiva Park Dr",
-   "city": "Sanford",
-   "st": "FL",
-   "lat": 28.8229623,
-   "lon": -81.4160278,
-   "why": [
-    "Springhead Island Spring (magnitude 3): vent at the lot's edge"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/181/mbphotov3/696/genMid.1233696_0.jpg",
-   "tabs": [
-    "SH"
+    "DS"
    ]
   }
  ]
