@@ -1,102 +1,145 @@
 {
- "date": "2026-12-19",
+ "date": "2026-12-20",
  "first_run": false,
- "new_today": 227,
- "n": 4,
+ "new_today": 88,
+ "n": 6,
  "items": [
   {
-   "pid": "207438673",
-   "url": "https://www.redfin.com/NC/Danbury/01-27016/home/207438673",
-   "price": 750000,
-   "type": "land",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": 87.7,
-   "addr": "01 Nc Highway 89 W",
-   "city": "Danbury",
-   "st": "NC",
-   "lat": 36.416671,
-   "lon": -80.226587,
-   "why": [
-    "Landscape score 8: seasonal stream on the lot, 25 m from the lot's map point; rock outcrop soil within about 330 ft: Rock outcrop-Ashe complex (45% rock outcrop); the ground rises and falls 99 ft within 330 ft of the lot's map point"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/150/mbphotov3/670/genMid.1244670_0.jpg",
-   "tabs": [
-    "ML",
-    "LAND"
-   ]
-  },
-  {
-   "pid": "119954657",
-   "url": "https://www.redfin.com/TN/Talbott/7366-Circle-Point-Dr-37877/home/119954657",
-   "price": 1200000,
+   "pid": "26537728",
+   "url": "https://www.redfin.com/OR/Corbett/48107-E-Historic-Columbia-River-Hwy-97019/home/26537728",
+   "price": 550000,
    "type": "house",
    "beds": 3.0,
-   "baths": 2.5,
-   "sqft": 4166,
-   "acres": 11.37,
-   "addr": "7366 Circle Point Dr",
-   "city": "Talbott",
-   "st": "TN",
-   "lat": 36.1886525,
-   "lon": -83.4497462,
+   "baths": 2.0,
+   "sqft": 1530,
+   "acres": 0.23,
+   "addr": "48107 E Hist Columbia River Hwy",
+   "city": "Corbett",
+   "st": "OR",
+   "lat": 45.5635826,
+   "lon": -122.1680709,
    "why": [
-    "Upscale: on Unnamed lake (3,338 acres, 1,073 ft up)"
+    "Landscape score 7: Coopey Falls 297 m away; the ground rises and falls 103 ft within 330 ft of the house; Coopey Creek, year-round stream 79 m away"
    ],
-   "landscape": 6,
-   "photo": "https://ssl.cdn-redfin.com/photo/177/mbphotov3/622/genMid.1364622_0.jpg",
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/84/mbphotov3/673/genMid.134871673_0.jpg",
    "tabs": [
-    "UP",
     "LAND"
    ]
   },
   {
-   "pid": "142216366",
-   "url": "https://www.redfin.com/FL/Marianna/2915-Appalachee-Trl-32446/home/142216366",
-   "price": 505730,
+   "pid": "207439743",
+   "url": "https://www.redfin.com/MA/Conway/309-Williamsburg-RD-01341/home/207439743",
+   "price": 779000,
    "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 1690,
-   "acres": 3.0,
-   "addr": "2915 Appalachee Trl",
-   "city": "Marianna",
-   "st": "FL",
-   "lat": 30.7785917,
-   "lon": -85.1644385,
+   "beds": 4.0,
+   "baths": 3.5,
+   "sqft": 2551,
+   "acres": 14.6,
+   "addr": "309 Williamsburg Rd",
+   "city": "Conway",
+   "st": "MA",
+   "lat": 42.455956,
+   "lon": -72.750215,
    "why": [
-    "On Shangri la Spring: 0.1 NTU, #2 clearest spring in FL"
+    "Landscape score 7: year-round stream on the lot, 112 m from the house; the description names a waterfall; the ground rises and falls 100 ft within 330 ft of the house"
    ],
-   "landscape": 5,
-   "photo": "https://ssl.cdn-redfin.com/photo/314/mbphotov3/154/genMid.799154_0.jpg",
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/52/mbphotov3/791/genMid.73610791_0.jpg",
    "tabs": [
-    "LS",
     "LAND"
    ]
   },
   {
-   "pid": "161761553",
-   "url": "https://www.redfin.com/AZ/Yucca/19805-Gold-Mine-Rd-86438/home/161761553",
-   "price": 450000,
+   "pid": "136304835",
+   "url": "https://www.redfin.com/MI/Durand/9004-S-Vernon-Rd-48429/home/136304835",
+   "price": 365000,
    "type": "house",
-   "beds": 2.0,
+   "beds": 4.0,
    "baths": 2.0,
-   "sqft": 2483,
-   "acres": 39.9,
-   "addr": "19805 S Gold Mine Rd",
-   "city": "Yucca",
-   "st": "AZ",
-   "lat": 34.6535966,
-   "lon": -113.8854161,
+   "sqft": 2181,
+   "acres": 5.11,
+   "addr": "9004 S Vernon Rd",
+   "city": "Durand",
+   "st": "MI",
+   "lat": 42.866964,
+   "lon": -84.02239,
    "why": [
-    "Custom-built house on 39.9 acres under a near-pristine night sky"
+    "On Shiawassee River: 1.82 NTU, #2 clearest river in MI"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/382/mbphotov3/832/genMid.1043832_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/865/genMid.5050229865_0.jpg",
    "tabs": [
-    "DS"
+    "LS"
+   ]
+  },
+  {
+   "pid": "117360989",
+   "url": "https://www.redfin.com/NC/Southport/1050-N-Shore-Dr-28461/home/117360989",
+   "price": 465000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1790,
+   "acres": 0.42,
+   "addr": "1050 N Shore Dr",
+   "city": "Southport",
+   "st": "NC",
+   "lat": 34.0430422,
+   "lon": -78.0495217,
+   "why": [
+    "On Unnamed lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/318/mbphotov3/159/genMid.100622159_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "60093071",
+   "url": "https://www.redfin.com/IN/Nineveh/7119-Drum-Dr-46164/home/60093071",
+   "price": 729900,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 1.5,
+   "sqft": 1728,
+   "acres": 0.26,
+   "addr": "7119 Drum Dr",
+   "city": "Nineveh",
+   "st": "IN",
+   "lat": 39.3116067,
+   "lon": -86.1199004,
+   "why": [
+    "On Cordry Lake: 18.5 ft, #3 clearest lake in IN"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/147/mbphotov3/884/genMid.22126884_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "200784696",
+   "url": "https://www.redfin.com/NY/Old-Forge/126-Ramblers-Rd-13420/home/200784696",
+   "price": 749000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.5,
+   "sqft": 1085,
+   "acres": 0.24,
+   "addr": "126 Ramblers Lodge Rd",
+   "city": "Old Forge",
+   "st": "NY",
+   "lat": 43.7536222,
+   "lon": -74.8225636,
+   "why": [
+    "On First Lake: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/189/mbphotov3/725/genMid.S1733725_0.jpg",
+   "tabs": [
+    "LS"
    ]
   }
  ]
