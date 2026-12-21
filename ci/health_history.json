@@ -245,5 +245,18 @@
 "rivers": 529,
 "property": 1241
 }
+},
+{
+"date": "2026-12-21",
+"homes": 255208,
+"photos": 0.998,
+"descriptions": 0.947,
+"prices": 1.0,
+"sizes": 0.988,
+"waters": {
+"lakes": 745,
+"rivers": 529,
+"property": 1241
+}
 }
 ]

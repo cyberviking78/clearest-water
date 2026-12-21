@@ -1,145 +1,76 @@
 {
- "date": "2026-12-20",
+ "date": "2026-12-21",
  "first_run": false,
- "new_today": 88,
- "n": 6,
+ "new_today": 50,
+ "n": 3,
  "items": [
   {
-   "pid": "26537728",
-   "url": "https://www.redfin.com/OR/Corbett/48107-E-Historic-Columbia-River-Hwy-97019/home/26537728",
-   "price": 550000,
+   "pid": "97759066",
+   "url": "https://www.redfin.com/MI/Ossineke/7688-US-Highway-23-S-49766/home/97759066",
+   "price": 269900,
    "type": "house",
    "beds": 3.0,
    "baths": 2.0,
-   "sqft": 1530,
-   "acres": 0.23,
-   "addr": "48107 E Hist Columbia River Hwy",
-   "city": "Corbett",
-   "st": "OR",
-   "lat": 45.5635826,
-   "lon": -122.1680709,
-   "why": [
-    "Landscape score 7: Coopey Falls 297 m away; the ground rises and falls 103 ft within 330 ft of the house; Coopey Creek, year-round stream 79 m away"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/84/mbphotov3/673/genMid.134871673_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "207439743",
-   "url": "https://www.redfin.com/MA/Conway/309-Williamsburg-RD-01341/home/207439743",
-   "price": 779000,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 3.5,
-   "sqft": 2551,
-   "acres": 14.6,
-   "addr": "309 Williamsburg Rd",
-   "city": "Conway",
-   "st": "MA",
-   "lat": 42.455956,
-   "lon": -72.750215,
-   "why": [
-    "Landscape score 7: year-round stream on the lot, 112 m from the house; the description names a waterfall; the ground rises and falls 100 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/52/mbphotov3/791/genMid.73610791_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "136304835",
-   "url": "https://www.redfin.com/MI/Durand/9004-S-Vernon-Rd-48429/home/136304835",
-   "price": 365000,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 2.0,
-   "sqft": 2181,
-   "acres": 5.11,
-   "addr": "9004 S Vernon Rd",
-   "city": "Durand",
+   "sqft": 1872,
+   "acres": 2.64,
+   "addr": "7688 S US Highway 23",
+   "city": "Ossineke",
    "st": "MI",
-   "lat": 42.866964,
-   "lon": -84.02239,
+   "lat": 44.965269,
+   "lon": -83.447408,
    "why": [
-    "On Shiawassee River: 1.82 NTU, #2 clearest river in MI"
+    "On Lake Huron shoreline: about 28 ft open lake"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/865/genMid.5050229865_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/422/mbphotov3/088/genMid.201843088_0.jpg",
    "tabs": [
     "LS"
    ]
   },
   {
-   "pid": "117360989",
-   "url": "https://www.redfin.com/NC/Southport/1050-N-Shore-Dr-28461/home/117360989",
-   "price": 465000,
+   "pid": "121492419",
+   "url": "https://www.redfin.com/AZ/Snowflake/5274-Hay-Hollow-Rd-85937/home/121492419",
+   "price": 598000,
    "type": "house",
    "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1790,
-   "acres": 0.42,
-   "addr": "1050 N Shore Dr",
-   "city": "Southport",
-   "st": "NC",
-   "lat": 34.0430422,
-   "lon": -78.0495217,
+   "baths": 3.0,
+   "sqft": 3009,
+   "acres": 9.62,
+   "addr": "5274 Hay Hollow Rd",
+   "city": "Snowflake",
+   "st": "AZ",
+   "lat": 34.6139618,
+   "lon": -109.9262183,
    "why": [
-    "On Unnamed lake: about 21–32 ft by satellite"
+    "Custom-built house on 9.6 acres under a near-pristine night sky"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/318/mbphotov3/159/genMid.100622159_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/312/mbphotov3/157/genMid.264157_0.jpg",
    "tabs": [
-    "LS"
+    "DS"
    ]
   },
   {
-   "pid": "60093071",
-   "url": "https://www.redfin.com/IN/Nineveh/7119-Drum-Dr-46164/home/60093071",
-   "price": 729900,
+   "pid": "67930711",
+   "url": "https://www.redfin.com/FL/Bonita-Springs/27245-Patrick-St-34135/home/67930711",
+   "price": 895000,
    "type": "house",
    "beds": 3.0,
-   "baths": 1.5,
-   "sqft": 1728,
-   "acres": 0.26,
-   "addr": "7119 Drum Dr",
-   "city": "Nineveh",
-   "st": "IN",
-   "lat": 39.3116067,
-   "lon": -86.1199004,
+   "baths": 3.0,
+   "sqft": 1521,
+   "acres": 0.23,
+   "addr": "27245 Patrick St",
+   "city": "Bonita Springs",
+   "st": "FL",
+   "lat": 26.3414203,
+   "lon": -81.7947056,
    "why": [
-    "On Cordry Lake: 18.5 ft, #3 clearest lake in IN"
+    "Upscale: on Imperial River (1.1 NTU turbidity)"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/147/mbphotov3/884/genMid.22126884_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/195/mbphotov3/381/genMid.226043381_0.jpg",
    "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "200784696",
-   "url": "https://www.redfin.com/NY/Old-Forge/126-Ramblers-Rd-13420/home/200784696",
-   "price": 749000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.5,
-   "sqft": 1085,
-   "acres": 0.24,
-   "addr": "126 Ramblers Lodge Rd",
-   "city": "Old Forge",
-   "st": "NY",
-   "lat": 43.7536222,
-   "lon": -74.8225636,
-   "why": [
-    "On First Lake: about 21–32 ft by satellite"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/189/mbphotov3/725/genMid.S1733725_0.jpg",
-   "tabs": [
-    "LS"
+    "UP"
    ]
   }
  ]
