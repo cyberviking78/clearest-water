@@ -1,76 +1,193 @@
 {
- "date": "2026-12-21",
+ "date": "2026-12-22",
  "first_run": false,
- "new_today": 50,
- "n": 3,
+ "new_today": 163,
+ "n": 8,
  "items": [
   {
-   "pid": "97759066",
-   "url": "https://www.redfin.com/MI/Ossineke/7688-US-Highway-23-S-49766/home/97759066",
-   "price": 269900,
+   "pid": "170957745",
+   "url": "https://www.redfin.com/CA/Grass-Valley/17657-Crest-Rd-95949/home/170957745",
+   "price": 575000,
    "type": "house",
    "beds": 3.0,
    "baths": 2.0,
-   "sqft": 1872,
-   "acres": 2.64,
-   "addr": "7688 S US Highway 23",
-   "city": "Ossineke",
-   "st": "MI",
-   "lat": 44.965269,
-   "lon": -83.447408,
+   "sqft": 1691,
+   "acres": 12.56,
+   "addr": "17657 Crest Rd",
+   "city": "Grass Valley",
+   "st": "CA",
+   "lat": 39.116004,
+   "lon": -121.1462373,
    "why": [
-    "On Lake Huron shoreline: about 28 ft open lake"
+    "Landscape score 7: rock outcrop soil at the house: Sierra-Rock outcrop complex (20% rock outcrop); the ground rises and falls 139 ft within 330 ft of the house; the description names a creek or stream"
    ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/422/mbphotov3/088/genMid.201843088_0.jpg",
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/77/mbphotov3/260/genMid.226145260_0.jpg",
    "tabs": [
-    "LS"
+    "LAND"
    ]
   },
   {
-   "pid": "121492419",
-   "url": "https://www.redfin.com/AZ/Snowflake/5274-Hay-Hollow-Rd-85937/home/121492419",
-   "price": 598000,
+   "pid": "111431427",
+   "url": "https://www.redfin.com/TN/Sevierville/2865-Happy-Hollow-Rd-37862/home/111431427",
+   "price": 665000,
    "type": "house",
    "beds": 3.0,
-   "baths": 3.0,
-   "sqft": 3009,
-   "acres": 9.62,
-   "addr": "5274 Hay Hollow Rd",
-   "city": "Snowflake",
-   "st": "AZ",
-   "lat": 34.6139618,
-   "lon": -109.9262183,
+   "baths": 2.0,
+   "sqft": 1320,
+   "acres": 35.15,
+   "addr": "2865 Happy Hollow Rd",
+   "city": "Sevierville",
+   "st": "TN",
+   "lat": 35.7174763,
+   "lon": -83.6788623,
    "why": [
-    "Custom-built house on 9.6 acres under a near-pristine night sky"
+    "Landscape score 7: South Prong Waldens Creek, year-round stream on the lot, 73 m from the house; rock outcrop soil within about 330 ft: Unicoi-Rock outcrop complex (35% rock outcrop); the ground rises and falls 141 ft within 330 ft of the house"
+   ],
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/145/mbphotov3/221/genMid.3650221_0.jpg",
+   "tabs": [
+    "OG",
+    "LAND"
+   ]
+  },
+  {
+   "pid": "207449835",
+   "url": "https://www.redfin.com/TX/Harper/860-Other-78631/home/207449835",
+   "price": 149900,
+   "type": "house",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": 5.0,
+   "addr": "860 Other",
+   "city": "Harper",
+   "st": "TX",
+   "lat": 30.3328407,
+   "lon": -99.3229213,
+   "why": [
+    "Custom-built house on 5 acres under a excellent night sky"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/312/mbphotov3/157/genMid.264157_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/338/mbphotov3/576/genMid.179576_0.jpg",
    "tabs": [
     "DS"
    ]
   },
   {
-   "pid": "67930711",
-   "url": "https://www.redfin.com/FL/Bonita-Springs/27245-Patrick-St-34135/home/67930711",
-   "price": 895000,
+   "pid": "89082743",
+   "url": "https://www.redfin.com/WI/Mercer/6610N-Rocky-Point-Rd-54547/home/89082743",
+   "price": 275000,
    "type": "house",
-   "beds": 3.0,
-   "baths": 3.0,
-   "sqft": 1521,
-   "acres": 0.23,
-   "addr": "27245 Patrick St",
-   "city": "Bonita Springs",
-   "st": "FL",
-   "lat": 26.3414203,
-   "lon": -81.7947056,
+   "beds": 1.0,
+   "baths": 1.0,
+   "sqft": 668,
+   "acres": 0.51,
+   "addr": "6610 N Rocky Point Rd",
+   "city": "Mercer",
+   "st": "WI",
+   "lat": 46.2161401,
+   "lon": -90.0283762,
    "why": [
-    "Upscale: on Imperial River (1.1 NTU turbidity)"
+    "On Spider Lake: about 21–32 ft by satellite"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/195/mbphotov3/381/genMid.226043381_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/498/mbphotov3/757/genMid.220757_0.jpg",
    "tabs": [
-    "UP"
+    "LS"
+   ]
+  },
+  {
+   "pid": "57670582",
+   "url": "https://www.redfin.com/WI/Wabeno/6612-Buck-Run-54566/home/57670582",
+   "price": 450000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 3548,
+   "acres": 8.39,
+   "addr": "6612 Buck Run",
+   "city": "Wabeno",
+   "st": "WI",
+   "lat": 45.4302994,
+   "lon": -88.7724596,
+   "why": [
+    "Custom-built house on 8.4 acres under a excellent night sky"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/498/mbphotov3/758/genMid.220758_0.jpg",
+   "tabs": [
+    "DS"
+   ]
+  },
+  {
+   "pid": "115134322",
+   "url": "https://www.redfin.com/FL/High-Springs/18843-NW-282nd-Dr-32643/home/115134322",
+   "price": 495000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 2.0,
+   "sqft": 1498,
+   "acres": 0.15,
+   "addr": "18843 NW 282nd Dr",
+   "city": "High Springs",
+   "st": "FL",
+   "lat": 29.826443,
+   "lon": -82.64721,
+   "why": [
+    "On Poe Spring: 0.36 NTU, #68 clearest spring in FL"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/108/genMid.GC545108_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "100119713",
+   "url": "https://www.redfin.com/ME/Wayne/234-Mount-Pisgah-Rd-04284/home/100119713",
+   "price": 579900,
+   "type": "house",
+   "beds": 4.0,
+   "baths": 2.5,
+   "sqft": 2600,
+   "acres": 2.39,
+   "addr": "234 Mount Pisgah Rd",
+   "city": "Wayne",
+   "st": "ME",
+   "lat": 44.3123855,
+   "lon": -70.0370209,
+   "why": [
+    "On Berry Pond: about 21–32 ft by satellite"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/568/genMid.1690568_0.jpg",
+   "tabs": [
+    "LS",
+    "ML"
+   ]
+  },
+  {
+   "pid": "89383456",
+   "url": "https://www.redfin.com/WI/Little-Suamico/4135-Lade-Beach-Rd-54141/home/89383456",
+   "price": 675000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1776,
+   "acres": 0.9,
+   "addr": "4135 Lade Beach Rd",
+   "city": "Little Suamico",
+   "st": "WI",
+   "lat": 44.7387779,
+   "lon": -87.9705994,
+   "why": [
+    "On Lake Michigan shoreline: about 49 ft open lake"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/130/mbphotov3/987/genMid.50333987_0.jpg",
+   "tabs": [
+    "LS"
    ]
   }
  ]
