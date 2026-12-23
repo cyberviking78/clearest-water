@@ -1,193 +1,53 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-23",
  "first_run": false,
- "new_today": 163,
- "n": 8,
+ "new_today": 143,
+ "n": 2,
  "items": [
   {
-   "pid": "170957745",
-   "url": "https://www.redfin.com/CA/Grass-Valley/17657-Crest-Rd-95949/home/170957745",
-   "price": 575000,
+   "pid": "207459437",
+   "url": "https://www.redfin.com/MN/Biwabik/5806-Pine-Marten-CIR-55708/unit-Fractional-Shares-5-6-13/home/207459437",
+   "price": 299900,
    "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1691,
-   "acres": 12.56,
-   "addr": "17657 Crest Rd",
-   "city": "Grass Valley",
-   "st": "CA",
-   "lat": 39.116004,
-   "lon": -121.1462373,
+   "beds": 5.0,
+   "baths": 5.0,
+   "sqft": 5111,
+   "acres": 1.5,
+   "addr": "5806 Pine Marten Cir Unit Fractional Shares 5,6,13",
+   "city": "Biwabik",
+   "st": "MN",
+   "lat": 47.599389,
+   "lon": -92.295722,
    "why": [
-    "Landscape score 7: rock outcrop soil at the house: Sierra-Rock outcrop complex (20% rock outcrop); the ground rises and falls 139 ft within 330 ft of the house; the description names a creek or stream"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/77/mbphotov3/260/genMid.226145260_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "111431427",
-   "url": "https://www.redfin.com/TN/Sevierville/2865-Happy-Hollow-Rd-37862/home/111431427",
-   "price": 665000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1320,
-   "acres": 35.15,
-   "addr": "2865 Happy Hollow Rd",
-   "city": "Sevierville",
-   "st": "TN",
-   "lat": 35.7174763,
-   "lon": -83.6788623,
-   "why": [
-    "Landscape score 7: South Prong Waldens Creek, year-round stream on the lot, 73 m from the house; rock outcrop soil within about 330 ft: Unicoi-Rock outcrop complex (35% rock outcrop); the ground rises and falls 141 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/145/mbphotov3/221/genMid.3650221_0.jpg",
-   "tabs": [
-    "OG",
-    "LAND"
-   ]
-  },
-  {
-   "pid": "207449835",
-   "url": "https://www.redfin.com/TX/Harper/860-Other-78631/home/207449835",
-   "price": 149900,
-   "type": "house",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": 5.0,
-   "addr": "860 Other",
-   "city": "Harper",
-   "st": "TX",
-   "lat": 30.3328407,
-   "lon": -99.3229213,
-   "why": [
-    "Custom-built house on 5 acres under a excellent night sky"
+    "On Sabin Lake: 38.5 ft, #1 clearest lake in MN"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/338/mbphotov3/576/genMid.179576_0.jpg",
-   "tabs": [
-    "DS"
-   ]
-  },
-  {
-   "pid": "89082743",
-   "url": "https://www.redfin.com/WI/Mercer/6610N-Rocky-Point-Rd-54547/home/89082743",
-   "price": 275000,
-   "type": "house",
-   "beds": 1.0,
-   "baths": 1.0,
-   "sqft": 668,
-   "acres": 0.51,
-   "addr": "6610 N Rocky Point Rd",
-   "city": "Mercer",
-   "st": "WI",
-   "lat": 46.2161401,
-   "lon": -90.0283762,
-   "why": [
-    "On Spider Lake: about 21–32 ft by satellite"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/498/mbphotov3/757/genMid.220757_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/114/mbphotov3/531/genMid.7177531_0.jpg",
    "tabs": [
     "LS"
    ]
   },
   {
-   "pid": "57670582",
-   "url": "https://www.redfin.com/WI/Wabeno/6612-Buck-Run-54566/home/57670582",
-   "price": 450000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 3548,
-   "acres": 8.39,
-   "addr": "6612 Buck Run",
-   "city": "Wabeno",
-   "st": "WI",
-   "lat": 45.4302994,
-   "lon": -88.7724596,
-   "why": [
-    "Custom-built house on 8.4 acres under a excellent night sky"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/498/mbphotov3/758/genMid.220758_0.jpg",
-   "tabs": [
-    "DS"
-   ]
-  },
-  {
-   "pid": "115134322",
-   "url": "https://www.redfin.com/FL/High-Springs/18843-NW-282nd-Dr-32643/home/115134322",
-   "price": 495000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 1498,
-   "acres": 0.15,
-   "addr": "18843 NW 282nd Dr",
-   "city": "High Springs",
-   "st": "FL",
-   "lat": 29.826443,
-   "lon": -82.64721,
-   "why": [
-    "On Poe Spring: 0.36 NTU, #68 clearest spring in FL"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/108/genMid.GC545108_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "100119713",
-   "url": "https://www.redfin.com/ME/Wayne/234-Mount-Pisgah-Rd-04284/home/100119713",
-   "price": 579900,
+   "pid": "133939879",
+   "url": "https://www.redfin.com/NC/Aberdeen/430-Lakeside-Dr-28315/home/133939879",
+   "price": 975000,
    "type": "house",
    "beds": 4.0,
-   "baths": 2.5,
-   "sqft": 2600,
-   "acres": 2.39,
-   "addr": "234 Mount Pisgah Rd",
-   "city": "Wayne",
-   "st": "ME",
-   "lat": 44.3123855,
-   "lon": -70.0370209,
+   "baths": 3.5,
+   "sqft": 2853,
+   "acres": 3.05,
+   "addr": "430 Lakeside Dr",
+   "city": "Aberdeen",
+   "st": "NC",
+   "lat": 35.1914204,
+   "lon": -79.5421005,
    "why": [
-    "On Berry Pond: about 21–32 ft by satellite"
+    "Upscale: on Unnamed lake (22 acres, 423 ft up)"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/568/genMid.1690568_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/318/mbphotov3/291/genMid.100619291_0.jpg",
    "tabs": [
-    "LS",
-    "ML"
-   ]
-  },
-  {
-   "pid": "89383456",
-   "url": "https://www.redfin.com/WI/Little-Suamico/4135-Lade-Beach-Rd-54141/home/89383456",
-   "price": 675000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1776,
-   "acres": 0.9,
-   "addr": "4135 Lade Beach Rd",
-   "city": "Little Suamico",
-   "st": "WI",
-   "lat": 44.7387779,
-   "lon": -87.9705994,
-   "why": [
-    "On Lake Michigan shoreline: about 49 ft open lake"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/130/mbphotov3/987/genMid.50333987_0.jpg",
-   "tabs": [
-    "LS"
+    "UP"
    ]
   }
  ]

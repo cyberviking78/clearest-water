@@ -1,52 +1,52 @@
 {
- "date": "2026-12-22",
- "run": "51074931633",
+ "date": "2026-12-23",
+ "run": "51349063254",
  "steps": {
   "waters": {
    "ok": true,
-   "minutes": 0.8,
+   "minutes": 0.6,
    "last": [
-    "FS: 432 listings (3s)",
+    "FS: 427 listings (2s)",
     "SP: 147 listings (1s)",
-    "DONE 2026-12-22: 2906 listings, 11 new since 2026-12-21, 22 gone"
+    "DONE 2026-12-23: 2905 listings, 12 new since 2026-12-22, 13 gone"
    ],
    "error": null
   },
   "springheads": {
    "ok": true,
-   "minutes": 17.5,
+   "minutes": 19.7,
    "last": [
     "> sh_tab.py /home/runner/work/clearest-water/clearest-water/pipeline/page.html sh.json",
     "data refreshed",
-    "HEADS DONE 2026-12-22: 22 springhead listings, 0 new since 2026-12-21"
+    "HEADS DONE 2026-12-23: 22 springhead listings, 0 new since 2026-12-22"
    ],
    "error": null
   },
   "trails": {
    "ok": true,
-   "minutes": 0.4,
+   "minutes": 0.3,
    "last": [
     "> tr_tab.py /home/runner/work/clearest-water/clearest-water/pipeline/page.html tr.json",
     "trails data refreshed",
-    "TRAILS DONE 2026-12-22: 13191 trail-side houses, 77 new since 2026-12-21, 196 gone"
+    "TRAILS DONE 2026-12-23: 13118 trail-side houses, 80 new since 2026-12-22, 194 gone"
    ],
    "error": null
   },
   "water_trails": {
    "ok": true,
-   "minutes": 0.1,
+   "minutes": 0.0,
    "last": [
-    "WT DONE: 2828 water/springhead listings; within 400 m of a trail 55, 800 m 113, 1 mile 184; 19 trail-side houses also on the water; 25 inside big cities"
+    "WT DONE: 2828 water/springhead listings; within 400 m of a trail 55, 800 m 112, 1 mile 186; 19 trail-side houses also on the water; 24 inside big cities"
    ],
    "error": null
   },
   "cities": {
    "ok": true,
-   "minutes": 0.9,
+   "minutes": 0.8,
    "last": [
     "> ct_tab.py /home/runner/work/clearest-water/clearest-water/pipeline/page.html ct.json",
     "cities data refreshed",
-    "CITIES DONE 2026-12-22: 4962 city trail-side houses, 38 new since 2026-12-21, 86 gone, 0 with water and trail access"
+    "CITIES DONE 2026-12-23: 4932 city trail-side houses, 25 new since 2026-12-22, 88 gone, 0 with water and trail access"
    ],
    "error": null
   },
@@ -55,57 +55,57 @@
    "minutes": 2.8,
    "last": [
     "1404 search cells in 42 states",
-    "OG DONE 2026-12-22: 364 listings of 25+ acres near 155 of 392 old-growth forests; 132 of 50+ acres; 17 bordering or inside; 3 new since 2026-12-21; 4 gone; size 500 KB",
+    "OG DONE 2026-12-23: 366 listings of 25+ acres near 156 of 392 old-growth forests; 132 of 50+ acres; 17 bordering or inside; 4 new since 2026-12-22; 2 gone; size 501 KB",
     "old-growth data refreshed"
    ],
    "error": null
   },
   "rainforest": {
    "ok": true,
-   "minutes": 0.9,
+   "minutes": 0.8,
    "last": [
     "1045 search cells",
-    "RAIN DONE 2026-12-22: 327 listings of 25+ acres in rainforest country; 155 of 50+ acres; 180 with a creek, 19 with a pond; by zone {'alaska': 3, 'core': 164, 'fog': 73, 'inland': 9, 'maine': 78}; 1 new since 2026-12-21; 2 gone",
+    "RAIN DONE 2026-12-23: 330 listings of 25+ acres in rainforest country; 158 of 50+ acres; 182 with a creek, 19 with a pond; by zone {'alaska': 3, 'core': 165, 'fog': 74, 'inland': 9, 'maine': 79}; 4 new since 2026-12-22; 1 gone",
     "rainforest data refreshed"
    ],
    "error": null
   },
   "wild_lakes": {
    "ok": true,
-   "minutes": 1.2,
+   "minutes": 1.0,
    "last": [
     "dropped GNIS reservoirs: ['Beaver Brook Number 2 Reservoir', 'Pacific Placer Reservoir', 'Aurora-Rampart Reservoir']",
-    "ML DONE 2026-12-22: 1615 listings (570 on the shore) at 614 of 15422 wild lakes (99 unnamed); 851 houses, 764 land; 11 new since 2026-12-21; 9 gone",
+    "ML DONE 2026-12-23: 1605 listings (567 on the shore) at 613 of 15422 wild lakes (99 unnamed); 842 houses, 763 land; 4 new since 2026-12-22; 14 gone",
     "mountain lake data refreshed"
    ],
    "error": null
   },
   "oceanfront": {
    "ok": true,
-   "minutes": 0.1,
+   "minutes": 0.0,
    "last": [
     "352 waterfront-marked listings in the cells",
-    "OC DONE 2026-12-22: 36 oceanfront listings (3 houses, 33 land) on 4808 km of clear open coast; 0 new since 2026-12-21; by state {'CA': 2, 'FL': 4, 'MA': 2, 'NC': 6, 'OR': 22}",
+    "OC DONE 2026-12-23: 36 oceanfront listings (3 houses, 33 land) on 4808 km of clear open coast; 0 new since 2026-12-22; by state {'CA': 2, 'FL': 4, 'MA': 2, 'NC': 6, 'OR': 22}",
     "oceanfront data refreshed"
    ],
    "error": null
   },
   "upscale": {
    "ok": true,
-   "minutes": 0.2,
+   "minutes": 0.1,
    "last": [
     "PREFETCH DONE 2698 of 2698 failed 0",
-    "UP DONE 2026-12-22: 454 houses at $750k-1.25M (241 on the water): lakes 46, Great Lakes 71, rivers 81, wild lakes 256; 3 new since 2026-12-21; 3 gone",
+    "UP DONE 2026-12-23: 450 houses at $750k-1.25M (240 on the water): lakes 45, Great Lakes 71, rivers 81, wild lakes 253; 3 new since 2026-12-22; 7 gone",
     "upscale data refreshed"
    ],
    "error": null
   },
   "dark_sky": {
    "ok": true,
-   "minutes": 3.8,
+   "minutes": 3.5,
    "last": [
     "1127 search cells",
-    "DARK DONE 2026-12-22: 2834 houses of 5+ acres in sky zones 0-2: 212 custom, 197 well built, 2425 other; 37 barndominiums; zone 0 4, 1 857, 2 1973; 105 manufactured or modular left out, 10326 outside the dark zones; 13 new since 2026-12-21; 19 gone",
+    "DARK DONE 2026-12-23: 2828 houses of 5+ acres in sky zones 0-2: 211 custom, 193 well built, 2424 other; 37 barndominiums; zone 0 4, 1 855, 2 1969; 103 manufactured or modular left out, 10266 outside the dark zones; 12 new since 2026-12-22; 18 gone",
     "page: DS table refreshed"
    ],
    "error": null
@@ -128,31 +128,31 @@
   },
   "landscape": {
    "ok": true,
-   "minutes": 7.0,
+   "minutes": 22.9,
    "last": [
-    "details.json: 26798 listings, 26760 with photos, 4722 with tags, 98 manufactured, 3 land with a mobile home; 2.4 MB",
-    "alerts.json: 8 standout listings of 163 first seen today",
-    "LAND DONE in 7.0 min"
+    "details.json: 26674 listings, 26635 with photos, 4706 with tags, 99 manufactured, 3 land with a mobile home; 2.4 MB",
+    "alerts.json: 2 standout listings of 143 first seen today",
+    "LAND DONE in 22.9 min"
    ],
    "error": null
   },
   "explore": {
    "ok": true,
-   "minutes": 0.7,
+   "minutes": 0.5,
    "last": [
     "old growth: 392 forests",
     "freeways: 17,522 lines",
-    "EXPLORE 2026-12-22: 26,798 listings; flood zone at the house 1,710, on part of the lot 2,065; borders public land 2,334; wildfire high or very high 1,245; freeway within 1 mile 5,706; strong on 3+ lenses 64; 8.2 MB; 39 s"
+    "EXPLORE 2026-12-23: 26,674 listings; flood zone at the house 1,722, on part of the lot 2,062; borders public land 2,328; wildfire high or very high 1,243; freeway within 1 mile 5,674; strong on 3+ lenses 62; 8.2 MB; 31 s"
    ],
    "error": null
   },
   "frontage": {
    "ok": true,
-   "minutes": 0.1,
+   "minutes": 1.5,
    "last": [
-    "by state (looked up / errors / no parcel): {'AR': (87, 0, 23), 'FL': (613, 0, 3), 'IN': (12, 0, 0), 'MA': (49, 0, 0), 'ME': (251, 0, 98), 'MN': (144, 0, 18), 'MT': (63, 0, 0), 'NH': (83, 0, 4), 'NY': (93, 0, 123), 'VT': (134, 0, 3), 'WI': (113, 6, 98)}",
+    "by state (looked up / errors / no parcel): {'AR': (87, 0, 23), 'FL': (611, 0, 3), 'IN': (12, 0, 0), 'MA': (48, 0, 0), 'ME': (252, 0, 99), 'MN': (143, 0, 18), 'MT': (63, 0, 0), 'NH': (83, 0, 4), 'NY': (94, 0, 123), 'VT': (134, 0, 3), 'WI': (115, 6, 98)}",
     "  high-resolution shore: 1,642 lots measured against it; 0 still to measure (next run)",
-    "FRONTAGE 2026-12-22: 3,223 water listings; frontage confirmed 1,144, likely 671, no frontage 254, not confirmed 1,154; lookups failed 6; failing services ['services3.arcgis.com']; 5 s"
+    "FRONTAGE 2026-12-23: 3,219 water listings; frontage confirmed 1,140, likely 667, no frontage 258, not confirmed 1,154; lookups failed 6; failing services ['services3.arcgis.com']; 87 s"
    ],
    "error": null
   },
@@ -160,17 +160,17 @@
    "ok": true,
    "minutes": 0.0,
    "last": [
-    "  network 3,750 points 1 s",
-    "  listings filed under a spring: 348; 244 reach their own spring by water",
-    "BYWATER 2026-12-22: 310 listings reach a clear spring by water within 25 km; flowline tiles failed 0; 2 s"
+    "  network 0 points 0 s",
+    "  listings filed under a spring: 344; 241 reach their own spring by water",
+    "BYWATER 2026-12-23: 307 listings reach a clear spring by water within 25 km; flowline tiles failed 0; 1 s"
    ],
    "error": null
   },
   "trail_points": {
    "ok": true,
-   "minutes": 0.6,
+   "minutes": 0.5,
    "last": [
-    "TRAIL POINTS: 18,153 of 18,153 trail-side listings (0 didn't match the tab's distance); 38 s"
+    "TRAIL POINTS: 18,050 of 18,050 trail-side listings (0 didn't match the tab's distance); 29 s"
    ],
    "error": null
   }
@@ -187,7 +187,7 @@
  },
  "maps export": {
   "ok": true,
-  "last": "maps export: 1-waters 1325, 2-springheads 1345, 3-listings 1409, 4-upscale 241, 5-spring-looks 281, 6-landscape 484, 7-satellite-lakes 709 | Earth file: 0.5 MB"
+  "last": "maps export: 1-waters 1325, 2-springheads 1345, 3-listings 1411, 4-upscale 240, 5-spring-looks 281, 6-landscape 478, 7-satellite-lakes 710 | Earth file: 0.5 MB"
  },
  "health": "HEALTH OK | 0 note(s)"
 }
