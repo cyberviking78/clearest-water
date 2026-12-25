@@ -1,401 +1,51 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "first_run": false,
- "new_today": 353,
- "n": 17,
+ "new_today": 42,
+ "n": 2,
  "items": [
   {
-   "pid": "101693116",
-   "url": "https://www.redfin.com/OK/Mannford/7394-S-337th-West-Ave-74044/home/101693116",
-   "price": 219500,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1120,
-   "acres": 10.0,
-   "addr": "7394 S 337th West Ave",
-   "city": "Mannford",
-   "st": "OK",
-   "lat": 36.057255,
-   "lon": -96.371672,
-   "why": [
-    "Landscape score 8: rock outcrop soil at the house: Niotaze-Bigheart-Rock outcrop complex (19% rock outcrop); the description names a waterfall; the description names a creek or stream"
-   ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/645/mbphotov3/001/genMid.11609001_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "105152787",
-   "url": "https://www.redfin.com/SD/Custer/211-Gordon-St-57730/home/105152787",
-   "price": 197500,
-   "type": "house",
-   "beds": 1.0,
-   "baths": 1.5,
-   "sqft": 992,
-   "acres": 0.45,
-   "addr": "211 Gordon",
-   "city": "Custer",
-   "st": "SD",
-   "lat": 43.7629613,
-   "lon": -103.6033652,
-   "why": [
-    "Landscape score 7: French Creek, year-round stream on the lot, 27 m from the house; rock outcrop soil at the house: Buska-Mocmont-Rock outcrop complex (20% rock outcrop); the ground rises and falls 97 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/376/mbphotov3/446/genMid.182446_0.jpg",
-   "tabs": [
-    "TR",
-    "LAND"
-   ]
-  },
-  {
-   "pid": "133563453",
-   "url": "https://www.redfin.com/NC/Topton/2501-Little-Choga-Rd-28781/home/133563453",
-   "price": 218800,
+   "pid": "134646070",
+   "url": "https://www.redfin.com/CO/Del-Norte/2841-County-Road-32-C-81132/home/134646070",
+   "price": 750000,
    "type": "house",
    "beds": 2.0,
    "baths": 2.0,
-   "sqft": 941,
-   "acres": 2.5,
-   "addr": "2501 Little Choga Rd",
-   "city": "Topton",
-   "st": "NC",
-   "lat": 35.1965222,
-   "lon": -83.6888054,
-   "why": [
-    "Landscape score 7: Little Choga Creek, year-round stream runs under the house (its building outline); the ground rises and falls 136 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/318/mbphotov3/585/genMid.100622585_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "126322695",
-   "url": "https://www.redfin.com/NY/Denver/914-Dimmick-Mountain-Rd-12421/home/126322695",
-   "price": 395000,
-   "type": "house",
-   "beds": 5.0,
-   "baths": 3.0,
-   "sqft": 2574,
-   "acres": 5.3,
-   "addr": "914 Dimmick Mt Rd",
-   "city": "Denver",
-   "st": "NY",
-   "lat": 42.2098486,
-   "lon": -74.5604327,
-   "why": [
-    "Landscape score 7: stream on the lot, 33 m from the house; the description names a waterfall; the ground rises and falls 111 ft within 330 ft of the house"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/646/mbphotov3/409/genMid.11694409_0.jpg",
-   "tabs": [
-    "LAND"
-   ]
-  },
-  {
-   "pid": "131979778",
-   "url": "https://www.redfin.com/NC/Tuckasegee/194-Snow-Blossom-Trl-28783/home/131979778",
-   "price": 432673,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": null,
-   "acres": 2.11,
-   "addr": "194 Snow Blossom Trl",
-   "city": "Tuckasegee",
-   "st": "NC",
-   "lat": 35.221875,
-   "lon": -82.991523,
-   "why": [
-    "Landscape score 7: rock outcrop soil at the house: Cleveland-Chestnut-Rock outcrop complex (20% rock outcrop); the ground rises and falls 250 ft within 330 ft of the house; the description names a creek or stream"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/645/mbphotov3/598/genMid.12045598_0.jpg",
-   "tabs": [
-    "LS",
-    "LAND"
-   ]
-  },
-  {
-   "pid": "207472538",
-   "url": "https://www.redfin.com/MT/Plains/230-Pats-Knob-Rd-59859/home/207472538",
-   "price": 499000,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 3.0,
-   "sqft": 2327,
-   "acres": 22.58,
-   "addr": "230 Pats Knob Rd",
-   "city": "Plains",
-   "st": "MT",
-   "lat": 47.409991,
-   "lon": -114.902118,
-   "why": [
-    "Landscape score 7: Combest Creek, year-round stream on the lot, 128 m from the house; the ground rises and falls 281 ft within 330 ft of the house; stone or timber frame, by the description"
-   ],
-   "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/645/mbphotov3/802/genMid.11742802_0.jpg",
-   "tabs": [
-    "DS",
-    "LAND"
-   ]
-  },
-  {
-   "pid": "207471949",
-   "url": "https://www.redfin.com/OK/Clayton/164705-N-4293-Rd-74536/home/207471949",
-   "price": 199900,
-   "type": "house",
-   "beds": 1.0,
-   "baths": 1.0,
-   "sqft": null,
-   "acres": 11.0,
-   "addr": "164705 4293 Rd",
-   "city": "Clayton",
-   "st": "OK",
-   "lat": 34.6331368,
-   "lon": -95.3902301,
-   "why": [
-    "Custom-built house on 11 acres under a excellent night sky"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/645/mbphotov3/479/genMid.11985479_0.jpg",
-   "tabs": [
-    "DS"
-   ]
-  },
-  {
-   "pid": "171227897",
-   "url": "https://www.redfin.com/NY/Harrisville/7601-Alpine-Rd-13648/home/171227897",
-   "price": 224900,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.0,
-   "sqft": 1219,
-   "acres": 26.3,
-   "addr": "7601 Alpine Rd",
-   "city": "Harrisville",
-   "st": "NY",
-   "lat": 44.1749499,
-   "lon": -75.3875444,
-   "why": [
-    "Custom-built house on 26.3 acres under a excellent night sky"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/646/mbphotov3/277/genMid.11985277_0.jpg",
-   "tabs": [
-    "DS"
-   ]
-  },
-  {
-   "pid": "118390167",
-   "url": "https://www.redfin.com/CA/Trona/251-Crow-Canyon-Rd-93592/home/118390167",
-   "price": 420000,
-   "type": "house",
-   "beds": 6.0,
-   "baths": 5.5,
-   "sqft": 6035,
-   "acres": 5.0,
-   "addr": "251 Crow Canyon Rd",
-   "city": "Trona",
-   "st": "CA",
-   "lat": 35.8935441,
-   "lon": -117.3868502,
-   "why": [
-    "Custom-built house on 5 acres under a excellent night sky"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/465/mbphotov3/215/genMid.2609215_0.jpg",
-   "tabs": [
-    "DS"
-   ]
-  },
-  {
-   "pid": "123335389",
-   "url": "https://www.redfin.com/MO/Protem/3060-Lazy-Acres-Rd-65733/home/123335389",
-   "price": 425000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 3.0,
-   "sqft": null,
-   "acres": 2.91,
-   "addr": "3060 Lazy Acres Rd",
-   "city": "Protem",
-   "st": "AR",
-   "lat": 36.4855864,
-   "lon": -92.8177162,
-   "why": [
-    "On Bull Shoals Lake: 15.6 ft, #2 clearest lake in AR"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/645/mbphotov3/702/genMid.11548702_0.jpg",
-   "tabs": [
-    "LS"
-   ]
-  },
-  {
-   "pid": "207471064",
-   "url": "https://www.redfin.com/OK/Nash/Grant-Rd-73761/unit-Tract-3/home/207471064",
-   "price": 445000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1840,
-   "acres": 5.0,
-   "addr": "0000 Grant Rd Unit Tract 3",
-   "city": "Nash",
-   "st": "OK",
-   "lat": 36.7392,
-   "lon": -98.0545,
-   "why": [
-    "Custom-built house on 5 acres under a excellent night sky (barndominium)"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/645/mbphotov3/256/genMid.12016256_0.jpg",
-   "tabs": [
-    "DS"
-   ]
-  },
-  {
-   "pid": "130470919",
-   "url": "https://www.redfin.com/NY/Wells/284-Pumpkin-Hollow-Rd-12190/home/130470919",
-   "price": 495000,
-   "type": "house",
-   "beds": 4.0,
-   "baths": 2.0,
-   "sqft": 3274,
-   "acres": 1.0,
-   "addr": "284 Pumpkin Hollow Rd",
-   "city": "Wells",
-   "st": "NY",
-   "lat": 43.3699079,
-   "lon": -74.2435034,
-   "why": [
-    "On Willis Lake: about 21–32 ft by satellite"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/646/mbphotov3/372/genMid.11985372_0.jpg",
-   "tabs": [
-    "LS",
-    "TR"
-   ]
-  },
-  {
-   "pid": "85807664",
-   "url": "https://www.redfin.com/ME/Greenville/51-Birch-Point-Rd-04441/home/85807664",
-   "price": 549000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 1.0,
-   "sqft": 986,
-   "acres": 1.4,
-   "addr": "51 Birch Point Rd",
-   "city": "Greenville",
-   "st": "ME",
-   "lat": 45.4729275,
-   "lon": -69.5951821,
-   "why": [
-    "On Frog Pond: about 21–32 ft by satellite"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/685/genMid.1690685_0.jpg",
-   "tabs": [
-    "LS",
-    "ML"
-   ]
-  },
-  {
-   "pid": "200326770",
-   "url": "https://www.redfin.com/CO/Otis/45780-County-Road-43-80743/home/200326770",
-   "price": 549500,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.5,
-   "sqft": 1600,
-   "acres": 10.0,
-   "addr": "45780 County Road 43",
-   "city": "Otis",
+   "sqft": 2512,
+   "acres": 40.0,
+   "addr": "2841 County Road 32 C",
+   "city": "Del Norte",
    "st": "CO",
-   "lat": 40.192515,
-   "lon": -102.838009,
+   "lat": 37.7869322,
+   "lon": -106.4389383,
    "why": [
-    "Custom-built house on 10 acres under a excellent night sky (barndominium)"
+    "Custom-built house on 40 acres under a near-pristine night sky"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/645/mbphotov3/354/genMid.11931354_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/365/mbphotov3/621/genMid.840621_0.jpg",
    "tabs": [
     "DS"
    ]
   },
   {
-   "pid": "161833866",
-   "url": "https://www.redfin.com/TX/Annona/632-FM-1701-75550/home/161833866",
-   "price": 550000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 3.0,
-   "sqft": 2278,
-   "acres": 22.44,
-   "addr": "632 FM 1701",
-   "city": "Annona",
-   "st": "TX",
-   "lat": 33.529994,
-   "lon": -94.884463,
-   "why": [
-    "Custom-built house on 22.4 acres under a excellent night sky"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/645/mbphotov3/265/genMid.12007265_0.jpg",
-   "tabs": [
-    "DS"
-   ]
-  },
-  {
-   "pid": "207471306",
-   "url": "https://www.redfin.com/OK/Nash/Grant-Rd-73761/unit-Tract-1/home/207471306",
-   "price": 625000,
+   "pid": "84307577",
+   "url": "https://www.redfin.com/ME/Eddington/34-Horse-Farm-Rd-04428/home/84307577",
+   "price": 795000,
    "type": "house",
    "beds": 3.0,
    "baths": 2.0,
-   "sqft": 1840,
-   "acres": 80.0,
-   "addr": "00 Grant Rd Unit Tract 1",
-   "city": "Nash",
-   "st": "OK",
-   "lat": 36.742,
-   "lon": -98.0538,
+   "sqft": 2200,
+   "acres": 37.0,
+   "addr": "28-34 Horse Farm Rd",
+   "city": "Eddington",
+   "st": "ME",
+   "lat": 44.80682,
+   "lon": -68.55592,
    "why": [
-    "Custom-built house on 80 acres under a excellent night sky (barndominium)"
+    "Upscale: on Chemo Pond (1,197 acres, 128 ft up)"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/645/mbphotov3/243/genMid.12016243_0.jpg",
-   "tabs": [
-    "DS"
-   ]
-  },
-  {
-   "pid": "207472877",
-   "url": "https://www.redfin.com/NC/Rockingham/TBD-Poe-Rd-28379/home/207472877",
-   "price": 1100000,
-   "type": "house",
-   "beds": 1.0,
-   "baths": 1.0,
-   "sqft": null,
-   "acres": 213.66,
-   "addr": "TBD Poe Rd",
-   "city": "Rockingham",
-   "st": "NC",
-   "lat": 34.98493,
-   "lon": -79.648809,
-   "why": [
-    "Upscale: on Unnamed lake (6.1 acres, 285 ft up)"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/645/mbphotov3/831/genMid.12049831_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/895/genMid.1680895_0.jpg",
    "tabs": [
     "UP"
    ]
