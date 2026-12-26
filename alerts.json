@@ -1,53 +1,79 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-26",
  "first_run": false,
- "new_today": 42,
- "n": 2,
+ "new_today": 30,
+ "n": 3,
  "items": [
   {
-   "pid": "134646070",
-   "url": "https://www.redfin.com/CO/Del-Norte/2841-County-Road-32-C-81132/home/134646070",
-   "price": 750000,
-   "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 2512,
-   "acres": 40.0,
-   "addr": "2841 County Road 32 C",
-   "city": "Del Norte",
-   "st": "CO",
-   "lat": 37.7869322,
-   "lon": -106.4389383,
+   "pid": "207479400",
+   "url": "https://www.redfin.com/NC/Robbinsville/4354-Yellow-Creek-Rd-28771/home/207479400",
+   "price": 229900,
+   "type": "land",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": 29.56,
+   "addr": "4354 Yellow Creek Rd",
+   "city": "Robbinsville",
+   "st": "NC",
+   "lat": 35.4141671,
+   "lon": -83.8409383,
    "why": [
-    "Custom-built house on 40 acres under a near-pristine night sky"
+    "Landscape score 9: year-round stream on the lot, 170 m from the lot's map point; the ground rises and falls 222 ft within 330 ft of the lot's map point; rock outcrop soil within about 330 ft: Ditney-Unicoi-Rock outcrop complex (21% rock outcrop)"
    ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/365/mbphotov3/621/genMid.840621_0.jpg",
+   "landscape": 9,
+   "photo": "https://ssl.cdn-redfin.com/photo/562/mbphotov3/172/genMid.26048172_0.jpg",
    "tabs": [
-    "DS"
+    "OG",
+    "LAND"
    ]
   },
   {
-   "pid": "84307577",
-   "url": "https://www.redfin.com/ME/Eddington/34-Horse-Farm-Rd-04428/home/84307577",
-   "price": 795000,
+   "pid": "203147495",
+   "url": "https://www.redfin.com/AR/Deer/4876-NC-7460-72628/home/203147495",
+   "price": 459000,
    "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 2200,
-   "acres": 37.0,
-   "addr": "28-34 Horse Farm Rd",
-   "city": "Eddington",
-   "st": "ME",
-   "lat": 44.80682,
-   "lon": -68.55592,
+   "beds": 2.0,
+   "baths": 1.0,
+   "sqft": 1000,
+   "acres": 38.19,
+   "addr": "4876 Nc 7460",
+   "city": "Deer",
+   "st": "AR",
+   "lat": 35.7861192,
+   "lon": -93.2766607,
    "why": [
-    "Upscale: on Chemo Pond (1,197 acres, 128 ft up)"
+    "Landscape score 8: rock outcrop soil at the house: Eden-Newnata complex (15% rock outcrop); seasonal stream on the lot, 37 m from the house; the ground rises and falls 138 ft within 330 ft of the house"
+   ],
+   "landscape": 8,
+   "photo": "https://ssl.cdn-redfin.com/photo/295/mbphotov3/151/genMid.1371151_0.jpg",
+   "tabs": [
+    "DS",
+    "LAND"
+   ]
+  },
+  {
+   "pid": "64535161",
+   "url": "https://www.redfin.com/FL/Debary/349-Magnolia-Pl-32713/home/64535161",
+   "price": 650000,
+   "type": "house",
+   "beds": 4.0,
+   "baths": 3.0,
+   "sqft": 2587,
+   "acres": 1.38,
+   "addr": "349 Magnolia Pl",
+   "city": "Debary",
+   "st": "FL",
+   "lat": 28.870005,
+   "lon": -81.2825348,
+   "why": [
+    "On Gemini Springs: 0.53 NTU, #130 clearest spring in FL"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/895/genMid.1680895_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/866/genMid.V4951866_0.jpg",
    "tabs": [
-    "UP"
+    "LS",
+    "TR"
    ]
   }
  ]
