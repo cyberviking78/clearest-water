@@ -1,79 +1,122 @@
 {
- "date": "2026-12-26",
+ "date": "2026-12-27",
  "first_run": false,
- "new_today": 30,
- "n": 3,
+ "new_today": 56,
+ "n": 5,
  "items": [
   {
-   "pid": "207479400",
-   "url": "https://www.redfin.com/NC/Robbinsville/4354-Yellow-Creek-Rd-28771/home/207479400",
-   "price": 229900,
-   "type": "land",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": 29.56,
-   "addr": "4354 Yellow Creek Rd",
-   "city": "Robbinsville",
-   "st": "NC",
-   "lat": 35.4141671,
-   "lon": -83.8409383,
+   "pid": "138186139",
+   "url": "https://www.redfin.com/PA/Bushkill/3132-Bear-Rd-18324/home/138186139",
+   "price": 293500,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 3.0,
+   "sqft": 1894,
+   "acres": 0.78,
+   "addr": "3132 Bear Rd",
+   "city": "Bushkill",
+   "st": "PA",
+   "lat": 41.1455614,
+   "lon": -74.9685379,
    "why": [
-    "Landscape score 9: year-round stream on the lot, 170 m from the lot's map point; the ground rises and falls 222 ft within 330 ft of the lot's map point; rock outcrop soil within about 330 ft: Ditney-Unicoi-Rock outcrop complex (21% rock outcrop)"
+    "Landscape score 10: year-round stream on the lot, 27 m from the house; the description names a waterfall; rock outcrop soil within about 330 ft: Manlius-Arnot-Rock outcrop complex (19% rock outcrop)"
    ],
-   "landscape": 9,
-   "photo": "https://ssl.cdn-redfin.com/photo/562/mbphotov3/172/genMid.26048172_0.jpg",
+   "landscape": 10,
+   "photo": "https://ssl.cdn-redfin.com/photo/290/mbphotov3/033/genMid.SC265033_0.jpg",
    "tabs": [
-    "OG",
     "LAND"
    ]
   },
   {
-   "pid": "203147495",
-   "url": "https://www.redfin.com/AR/Deer/4876-NC-7460-72628/home/203147495",
-   "price": 459000,
+   "pid": "102775339",
+   "url": "https://www.redfin.com/MI/Linden/15140-West-Dr-48451/home/102775339",
+   "price": 249900,
+   "type": "house",
+   "beds": 1.0,
+   "baths": 2.0,
+   "sqft": 1545,
+   "acres": 1.74,
+   "addr": "15140 West Dr",
+   "city": "Linden",
+   "st": "MI",
+   "lat": 42.8074306,
+   "lon": -83.8627152,
+   "why": [
+    "On Shiawassee River: 1.82 NTU, #2 clearest river in MI"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/917/genMid.20261099917_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "137980132",
+   "url": "https://www.redfin.com/NM/Santa-Fe/17-Picaflor-Path-87506/home/137980132",
+   "price": 350000,
    "type": "house",
    "beds": 2.0,
    "baths": 1.0,
-   "sqft": 1000,
-   "acres": 38.19,
-   "addr": "4876 Nc 7460",
-   "city": "Deer",
-   "st": "AR",
-   "lat": 35.7861192,
-   "lon": -93.2766607,
+   "sqft": 1508,
+   "acres": 1.25,
+   "addr": "17 Picaflor",
+   "city": "Santa Fe",
+   "st": "NM",
+   "lat": 35.8219227,
+   "lon": -105.919011,
    "why": [
-    "Landscape score 8: rock outcrop soil at the house: Eden-Newnata complex (15% rock outcrop); seasonal stream on the lot, 37 m from the house; the ground rises and falls 138 ft within 330 ft of the house"
+    "On Rio Chupadero: 1.7 NTU, #2 clearest river in NM"
    ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/295/mbphotov3/151/genMid.1371151_0.jpg",
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/215/mbphotov3/170/genMid.202605170_0.jpg",
    "tabs": [
-    "DS",
-    "LAND"
+    "LS"
    ]
   },
   {
-   "pid": "64535161",
-   "url": "https://www.redfin.com/FL/Debary/349-Magnolia-Pl-32713/home/64535161",
-   "price": 650000,
+   "pid": "47320186",
+   "url": "https://www.redfin.com/FL/Tampa/8001-N-Highland-Ave-33604/home/47320186",
+   "price": 625000,
    "type": "house",
-   "beds": 4.0,
-   "baths": 3.0,
-   "sqft": 2587,
-   "acres": 1.38,
-   "addr": "349 Magnolia Pl",
-   "city": "Debary",
+   "beds": 3.0,
+   "baths": 1.0,
+   "sqft": 1044,
+   "acres": 0.24,
+   "addr": "8001 N Highland Ave",
+   "city": "Tampa",
    "st": "FL",
-   "lat": 28.870005,
-   "lon": -81.2825348,
+   "lat": 28.0209784,
+   "lon": -82.4614669,
    "why": [
-    "On Gemini Springs: 0.53 NTU, #130 clearest spring in FL"
+    "On Purity Spring: 0.15 NTU, #11 clearest spring in FL"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/866/genMid.V4951866_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/274/genMid.TB8572274_0.jpg",
    "tabs": [
-    "LS",
-    "TR"
+    "LS"
+   ]
+  },
+  {
+   "pid": "90831478",
+   "url": "https://www.redfin.com/MI/Au-Gres/4440-E-Michigan-Ave-48703/home/90831478",
+   "price": 720000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 3.0,
+   "sqft": 1720,
+   "acres": 0.88,
+   "addr": "4440 E Michigan Ave",
+   "city": "Au Gres",
+   "st": "MI",
+   "lat": 44.0560223,
+   "lon": -83.62804,
+   "why": [
+    "On Lake Huron shoreline: about 28 ft open lake"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/103/genMid.77080076103_0.jpg",
+   "tabs": [
+    "LS"
    ]
   }
  ]
