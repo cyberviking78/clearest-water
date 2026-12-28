@@ -1,11 +1,11 @@
 {
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "ok": true,
  "problems": [],
  "notes": [],
  "metrics": {
-  "date": "2026-12-27",
-  "homes": 251030,
+  "date": "2026-12-28",
+  "homes": 250051,
   "searches": 28509,
   "rows_without_details": 0,
   "photos": 0.998,
@@ -14,13 +14,13 @@
   "sizes": 0.987,
   "landscape": 1929,
   "checks_pending": {
-   "n": 0,
+   "n": 1,
    "r": 0,
    "e": 0,
    "f": 0,
    "p": 0,
    "w": 0,
-   "b": 0
+   "b": 1
   },
   "waters": {
    "lakes": 745,
