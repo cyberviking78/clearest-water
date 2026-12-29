@@ -1,7 +1,78 @@
 {
- "date": "2026-12-28",
+ "date": "2026-12-29",
  "first_run": false,
- "new_today": 49,
- "n": 0,
- "items": []
+ "new_today": 98,
+ "n": 3,
+ "items": [
+  {
+   "pid": "34821463",
+   "url": "https://www.redfin.com/CO/Glen-Haven/189-Fishermans-Ln-80532/home/34821463",
+   "price": 620000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 2350,
+   "acres": 7.36,
+   "addr": "189 Fishermans Ln",
+   "city": "Glen Haven",
+   "st": "CO",
+   "lat": 40.4725795,
+   "lon": -105.4350099,
+   "why": [
+    "Landscape score 8: Miller Fork, year-round stream on the lot, 14 m from the house; the ground rises and falls 250 ft within 330 ft of the house; rock outcrop soil within about 330 ft: Ratake-Cathedral families-Rock outcrop complex (15% rock outcrop)"
+   ],
+   "landscape": 8,
+   "photo": "https://ssl.cdn-redfin.com/photo/91/mbphotov3/559/genMid.1069559_0.jpg",
+   "tabs": [
+    "LAND"
+   ]
+  },
+  {
+   "pid": "207493578",
+   "url": "https://www.redfin.com/ME/Casco/0-Raymond-Cape-Rd-04015/home/207493578",
+   "price": 519000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1282,
+   "acres": 4.96,
+   "addr": "0 Raymond Cape Rd",
+   "city": "Casco",
+   "st": "ME",
+   "lat": 43.9079969,
+   "lon": -70.5133047,
+   "why": [
+    "On Sebago Lake: 32.9 ft, #4 clearest lake in ME"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/849/genMid.1686849_0.jpg",
+   "tabs": [
+    "LS",
+    "ML"
+   ]
+  },
+  {
+   "pid": "99406666",
+   "url": "https://www.redfin.com/MI/Burtchville/8700-Lakeshore-Rd-48059/home/99406666",
+   "price": 675000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 1.5,
+   "sqft": 1849,
+   "acres": 0.6,
+   "addr": "8700 Lakeshore Rd",
+   "city": "Burtchville",
+   "st": "MI",
+   "lat": 43.1600715,
+   "lon": -82.5017337,
+   "why": [
+    "On Lake Huron shoreline: about 28 ft open lake"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/909/genMid.20261099909_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  }
+ ]
 }
