@@ -1,77 +1,100 @@
 {
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "first_run": false,
- "new_today": 98,
- "n": 3,
+ "new_today": 188,
+ "n": 4,
  "items": [
   {
-   "pid": "34821463",
-   "url": "https://www.redfin.com/CO/Glen-Haven/189-Fishermans-Ln-80532/home/34821463",
-   "price": 620000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 2350,
-   "acres": 7.36,
-   "addr": "189 Fishermans Ln",
-   "city": "Glen Haven",
-   "st": "CO",
-   "lat": 40.4725795,
-   "lon": -105.4350099,
+   "pid": "197780727",
+   "url": "https://www.redfin.com/CA/Glen-Ellen/4420-Cavedale-Rd-95442/home/197780727",
+   "price": 695000,
+   "type": "land",
+   "beds": null,
+   "baths": null,
+   "sqft": null,
+   "acres": 100.0,
+   "addr": "4420 Cavedale Rd",
+   "city": "Glen Ellen",
+   "st": "CA",
+   "lat": 38.3753989,
+   "lon": -122.460566,
    "why": [
-    "Landscape score 8: Miller Fork, year-round stream on the lot, 14 m from the house; the ground rises and falls 250 ft within 330 ft of the house; rock outcrop soil within about 330 ft: Ratake-Cathedral families-Rock outcrop complex (15% rock outcrop)"
+    "Landscape score 9: Hooker Creek, seasonal stream at the lot's map point (10 m); rock outcrop soil at the lot's map point: Rock land (85% rock outcrop); the ground rises and falls 133 ft within 330 ft of the lot's map point"
    ],
-   "landscape": 8,
-   "photo": "https://ssl.cdn-redfin.com/photo/91/mbphotov3/559/genMid.1069559_0.jpg",
+   "landscape": 9,
+   "photo": "https://ssl.cdn-redfin.com/photo/27/mbphotov3/365/genMid.326099365_0.jpg",
+   "tabs": [
+    "RF",
+    "LAND"
+   ]
+  },
+  {
+   "pid": "181420492",
+   "url": "https://www.redfin.com/PA/ALBRIGHTSVLLE/614-Graystones-Jeras-Rd-18210/home/181420492",
+   "price": 595000,
+   "type": "house",
+   "beds": 4.0,
+   "baths": 4.5,
+   "sqft": 3669,
+   "acres": null,
+   "addr": "614 Graystones Jeras Rd Lot R-6",
+   "city": "Albrightsvlle",
+   "st": "PA",
+   "lat": 41.00132,
+   "lon": -75.68151,
+   "why": [
+    "Landscape score 7: the ground rises and falls 178 ft within 330 ft of the house; the description names a waterfall; Mud Run, year-round stream 55 m away"
+   ],
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/235/mbphotov3/468/genMid.PACC2008468_0.jpg",
    "tabs": [
     "LAND"
    ]
   },
   {
-   "pid": "207493578",
-   "url": "https://www.redfin.com/ME/Casco/0-Raymond-Cape-Rd-04015/home/207493578",
-   "price": 519000,
-   "type": "house",
-   "beds": 3.0,
-   "baths": 2.0,
-   "sqft": 1282,
-   "acres": 4.96,
-   "addr": "0 Raymond Cape Rd",
-   "city": "Casco",
-   "st": "ME",
-   "lat": 43.9079969,
-   "lon": -70.5133047,
-   "why": [
-    "On Sebago Lake: 32.9 ft, #4 clearest lake in ME"
-   ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/180/mbphotov3/849/genMid.1686849_0.jpg",
-   "tabs": [
-    "LS",
-    "ML"
-   ]
-  },
-  {
-   "pid": "99406666",
-   "url": "https://www.redfin.com/MI/Burtchville/8700-Lakeshore-Rd-48059/home/99406666",
-   "price": 675000,
+   "pid": "207218842",
+   "url": "https://www.redfin.com/MI/De-Tour-Village/20082-Michigan-134-49725/home/207218842",
+   "price": 300000,
    "type": "house",
    "beds": 2.0,
-   "baths": 1.5,
-   "sqft": 1849,
-   "acres": 0.6,
-   "addr": "8700 Lakeshore Rd",
-   "city": "Burtchville",
+   "baths": 2.0,
+   "sqft": 1680,
+   "acres": 1.5,
+   "addr": "20082 Michigan 134",
+   "city": "De Tour Village",
    "st": "MI",
-   "lat": 43.1600715,
-   "lon": -82.5017337,
+   "lat": 45.9699703,
+   "lon": -83.9570086,
    "why": [
     "On Lake Huron shoreline: about 28 ft open lake"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/909/genMid.20261099909_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/557/mbphotov3/228/genMid.26-1228_0.jpg",
    "tabs": [
     "LS"
+   ]
+  },
+  {
+   "pid": "138761427",
+   "url": "https://www.redfin.com/FL/Weeki-Wachee/5326-Tuscawilla-Ct-34607/home/138761427",
+   "price": 1200000,
+   "type": "house",
+   "beds": 1.0,
+   "baths": 2.0,
+   "sqft": 440,
+   "acres": 0.25,
+   "addr": "5326 Tuscawilla Ct",
+   "city": "Weeki Wachee",
+   "st": "FL",
+   "lat": 28.534638,
+   "lon": -82.6294064,
+   "why": [
+    "Upscale: on Weeki Wachee River (0.22 NTU turbidity)"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/005/genMid.W7892005_0.jpg",
+   "tabs": [
+    "UP"
    ]
   }
  ]
