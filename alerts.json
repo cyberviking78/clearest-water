@@ -1,98 +1,122 @@
 {
- "date": "2026-12-30",
+ "date": "2026-12-31",
  "first_run": false,
- "new_today": 188,
- "n": 4,
+ "new_today": 168,
+ "n": 5,
  "items": [
   {
-   "pid": "197780727",
-   "url": "https://www.redfin.com/CA/Glen-Ellen/4420-Cavedale-Rd-95442/home/197780727",
-   "price": 695000,
-   "type": "land",
-   "beds": null,
-   "baths": null,
-   "sqft": null,
-   "acres": 100.0,
-   "addr": "4420 Cavedale Rd",
-   "city": "Glen Ellen",
-   "st": "CA",
-   "lat": 38.3753989,
-   "lon": -122.460566,
-   "why": [
-    "Landscape score 9: Hooker Creek, seasonal stream at the lot's map point (10 m); rock outcrop soil at the lot's map point: Rock land (85% rock outcrop); the ground rises and falls 133 ft within 330 ft of the lot's map point"
-   ],
-   "landscape": 9,
-   "photo": "https://ssl.cdn-redfin.com/photo/27/mbphotov3/365/genMid.326099365_0.jpg",
-   "tabs": [
-    "RF",
-    "LAND"
-   ]
-  },
-  {
-   "pid": "181420492",
-   "url": "https://www.redfin.com/PA/ALBRIGHTSVLLE/614-Graystones-Jeras-Rd-18210/home/181420492",
-   "price": 595000,
+   "pid": "104692625",
+   "url": "https://www.redfin.com/MT/Whitehall/555-Cedar-Hills-Rd-59759/home/104692625",
+   "price": 610000,
    "type": "house",
    "beds": 4.0,
-   "baths": 4.5,
-   "sqft": 3669,
-   "acres": null,
-   "addr": "614 Graystones Jeras Rd Lot R-6",
-   "city": "Albrightsvlle",
-   "st": "PA",
-   "lat": 41.00132,
-   "lon": -75.68151,
+   "baths": 2.0,
+   "sqft": 1920,
+   "acres": 35.84,
+   "addr": "555 Cedar Hills Rd",
+   "city": "Whitehall",
+   "st": "MT",
+   "lat": 45.8075538,
+   "lon": -112.2785683,
    "why": [
-    "Landscape score 7: the ground rises and falls 178 ft within 330 ft of the house; the description names a waterfall; Mud Run, year-round stream 55 m away"
+    "Landscape score 9: rock outcrop soil at the house: Kounter (25% rock outcrop); seasonal stream on the lot, 102 m from the house; the ground rises and falls 114 ft within 330 ft of the house"
+   ],
+   "landscape": 9,
+   "photo": "https://ssl.cdn-redfin.com/photo/308/mbphotov3/734/genMid.416734_0.jpg",
+   "tabs": [
+    "DS",
+    "LAND"
+   ]
+  },
+  {
+   "pid": "172974888",
+   "url": "https://www.redfin.com/WA/Dayton/Payne-Hollow-Rd-99328/home/172974888",
+   "price": 285000,
+   "type": "house",
+   "beds": 1.0,
+   "baths": 1.0,
+   "sqft": 364,
+   "acres": 38.2,
+   "addr": "0 Payne Holw",
+   "city": "Dayton",
+   "st": "WA",
+   "lat": 46.206231,
+   "lon": -117.966696,
+   "why": [
+    "Landscape score 7: the ground rises and falls 326 ft within 330 ft of the house; seasonal stream on the lot, 154 m from the house; rock outcrop soil within about 330 ft: Gwin extremely rocky silt loam (20% rock outcrop)"
    ],
    "landscape": 7,
-   "photo": "https://ssl.cdn-redfin.com/photo/235/mbphotov3/468/genMid.PACC2008468_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/1/mbphotov3/511/genMid.2611511_0.jpg",
+   "tabs": [
+    "DS",
+    "LAND"
+   ]
+  },
+  {
+   "pid": "133801991",
+   "url": "https://www.redfin.com/MO/Springfield/5014-N-Farm-Road-125-65803/home/133801991",
+   "price": 549900,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 2070,
+   "acres": 20.0,
+   "addr": "5014 N Farm Road 125",
+   "city": "Springfield",
+   "st": "MO",
+   "lat": 37.2920756,
+   "lon": -93.3603119,
+   "why": [
+    "Landscape score 7: rock outcrop soil at the house: Gasconade-Gatewood-Rock outcrop complex (20% rock outcrop); spring-fed, by the description; a pond, by the description"
+   ],
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/349/mbphotov3/640/genMid.60340640_0.jpg",
    "tabs": [
     "LAND"
    ]
   },
   {
-   "pid": "207218842",
-   "url": "https://www.redfin.com/MI/De-Tour-Village/20082-Michigan-134-49725/home/207218842",
-   "price": 300000,
+   "pid": "146106786",
+   "url": "https://www.redfin.com/MI/Irons/9643-W-10-Mile-Rd-49644/home/146106786",
+   "price": 390000,
    "type": "house",
-   "beds": 2.0,
-   "baths": 2.0,
-   "sqft": 1680,
-   "acres": 1.5,
-   "addr": "20082 Michigan 134",
-   "city": "De Tour Village",
+   "beds": 1.0,
+   "baths": 1.0,
+   "sqft": 1800,
+   "acres": 8.5,
+   "addr": "9643 W 10 Mile Rd",
+   "city": "Irons",
    "st": "MI",
-   "lat": 45.9699703,
-   "lon": -83.9570086,
+   "lat": 44.127621,
+   "lon": -85.994403,
    "why": [
-    "On Lake Huron shoreline: about 28 ft open lake"
+    "Custom-built house on 8.5 acres under a excellent night sky (barndominium)"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/557/mbphotov3/228/genMid.26-1228_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/173/mbphotov3/048/genMid.26065048_0.jpg",
    "tabs": [
-    "LS"
+    "DS"
    ]
   },
   {
-   "pid": "138761427",
-   "url": "https://www.redfin.com/FL/Weeki-Wachee/5326-Tuscawilla-Ct-34607/home/138761427",
-   "price": 1200000,
+   "pid": "97823329",
+   "url": "https://www.redfin.com/MI/Caseville/5892-Port-Austin-Rd-48725/home/97823329",
+   "price": 874900,
    "type": "house",
-   "beds": 1.0,
-   "baths": 2.0,
-   "sqft": 440,
-   "acres": 0.25,
-   "addr": "5326 Tuscawilla Ct",
-   "city": "Weeki Wachee",
-   "st": "FL",
-   "lat": 28.534638,
-   "lon": -82.6294064,
+   "beds": 6.0,
+   "baths": 3.0,
+   "sqft": 2900,
+   "acres": 0.24,
+   "addr": "5892 Port Austin Rd",
+   "city": "Caseville",
+   "st": "MI",
+   "lat": 43.9700115,
+   "lon": -83.2604698,
    "why": [
-    "Upscale: on Weeki Wachee River (0.22 NTU turbidity)"
+    "Upscale: on Lake Huron shoreline (about 28 ft visibility (open lake))"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/005/genMid.W7892005_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/144/mbphotov3/594/genMid.20261100594_0.jpg",
    "tabs": [
     "UP"
    ]
