@@ -316,7 +316,8 @@ function renderLegend(){
   if(S.on.water)rows.push(`<div class="r">${mini("w1")}Pristine ${mini("w2")}Clear ${mini("w3")}Wild</div>`);
   act.filter(s=>s.k!=="water").forEach(s=>rows.push(`<div class="r">${mini(iconKey({w:[1]},s.k))}${esc(s.name)}</div>`));
   if(S.ov.tr&&(S.on.trail||MAP&&MAP.getZoom()>=9))rows.push(`<div class="r">${Object.values(SURF).slice(0,3).map(([c,l],i)=>`<span class="ln${i===2?" d":""}" style="border-color:${c}"></span>${l}`).join(" ")}</div>`);
-  $("legend").innerHTML=rows.join("")||`<div class="r">Tap a setting above to choose what to show</div>`}
+  $("legend").innerHTML=`<button class="lh" aria-expanded="${!S.legMin}">Key <span>${S.legMin?"▸":"▾"}</span></button>`+(S.legMin?"":rows.join("")||`<div class="r">Tap a setting above to choose what to show</div>`)}
+$("legend").addEventListener("click",e=>{if(e.target.closest(".lh")){S.legMin=!S.legMin; save(); renderLegend()}});
 $("layersbtn").onclick=()=>{const L_=$("layers"),o=L_.hidden; L_.hidden=!o; $("layersbtn").setAttribute("aria-expanded",String(o))};
 $("layers").addEventListener("click",e=>{const b=e.target.closest("[data-base]"); if(b)setBase(b.dataset.base)});
 $("layers").addEventListener("change",e=>{const k=e.target.dataset.ov; if(k){S.ov[k]=e.target.checked; save(); drawOverlays(true); renderLegend()}});
@@ -466,8 +467,8 @@ function renderGuide(){
      ${L_.length?`<div class="rowx">${L_.slice(0,14).map(h=>`<article class="gcard" data-gid="${h.id}"><div class="ph"><img loading="lazy" alt="" src="${thumb(h,480,300)}" onerror="this.remove()">${mkHTML(iconKey(h,primary(h,SETS.filter(s=>c.preset.on&&c.preset.on[s.k]))),h.w&&h.w[1]===3)}</div><div class="cb"><div class="pr"><b>${money(h.p)}</b>${h.nw?'<span class="nwb">New</span>':""}<button class="sv" data-save="${h.id}" aria-pressed="${SAVED.has(h.id)}" aria-label="Save">${svg("heart")}</button></div><div class="fx">${facts(h)}</div><div class="ad">${esc(h.c)}, ${esc(h.st)}</div><div class="why">${c.why(h)}</div></div></article>`).join("")}</div>`:`<div class="gempty">None with the current price, home and More filters.</div>`}</section>`}).join("")}</div>`}
 $("v-guide").addEventListener("click",e=>{
   if(e.target.closest("[data-save]"))return;
-  const b=e.target.closest("[data-coll]"); if(b){const c=COLLS.find(x=>x.id===b.dataset.coll); applyPreset(c.preset); setView("map"); fitHomes(CUR.slice(0,3000)); return}
-  const g=e.target.closest("[data-gid]"); if(g){const h=BYID.get(g.dataset.gid); setView("map"); MAP.setView([h.la,h.lo],15); setTimeout(()=>select(h.id,false),200)}});
+  const b=e.target.closest("[data-coll]"); if(b){const c=COLLS.find(x=>x.id===b.dataset.coll); applyPreset(c.preset); setView("map"); afterShow(()=>fitHomes(CUR.slice(0,3000))); return}
+  const g=e.target.closest("[data-gid]"); if(g){const h=BYID.get(g.dataset.gid); setView("map"); afterShow(()=>{MAP.setView([h.la,h.lo],15); setTimeout(()=>select(h.id,false),200)})}});
 function applyPreset(p){WF=null; Object.keys(S.on).forEach(k=>S.on[k]=false); Object.assign(S.on,p.on||{});
   if(p.tier)Object.entries(p.tier).forEach(([k,v])=>Object.assign(S.tier[k],v)); if(p.newd!=null)S.newd=p.newd; if(p.up)S.up=true; S.match="any"; apply()}
 
@@ -488,7 +489,9 @@ function renderWaters(){
   $("v-waters")._rows=rows}
 $("v-waters").addEventListener("change",e=>{if(e.target.id==="wst")WST=e.target.value; if(e.target.id==="wkind")WKIND=e.target.value; if(e.target.id==="wtier")WTIER=e.target.value; renderWaters()});
 $("v-waters").addEventListener("click",e=>{const tr=e.target.closest("[data-w]"); if(!tr)return; const r=$("v-waters")._rows[+tr.dataset.w];
-  WF={n:r[0],st:r[1]}; setView("map"); apply(); fitHomes(CUR)});
+  WF={n:r[0],st:r[1]}; setView("map"); apply(); afterShow(()=>fitHomes(CUR))});
+// the map was hidden while another view was open: let it measure itself before framing homes
+function afterShow(f){setTimeout(()=>{MAP.invalidateSize(); f()},80)}
 
 /* ---------- start ---------- */
 (async function start(){

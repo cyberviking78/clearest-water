@@ -107,6 +107,8 @@ a{color:var(--teal)}
 .layers .bases button[aria-pressed=true]{border-color:var(--teal);background:#123e40;color:#dffbfb}
 .layers label{display:flex;align-items:center;gap:8px;padding:5px 0;font-size:13px}
 .legend{position:absolute;z-index:500;left:12px;bottom:22px;background:rgba(17,26,29,.94);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:12px;display:flex;flex-direction:column;gap:5px;max-width:260px}
+.legend .lh{border:0;background:none;color:var(--sub);font:700 11px/1 inherit;letter-spacing:.06em;text-transform:uppercase;text-align:left;padding:2px 0;cursor:pointer}
+.legend .lh span{margin-left:4px}
 .legend .r{display:flex;align-items:center;gap:8px}
 .legend .ln{width:22px;border-top:3.5px solid;border-radius:2px}
 .legend .ln.d{border-top-style:dashed}
@@ -233,3 +235,7 @@ a{color:var(--teal)}
   .pop{left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto;max-width:none;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
   .wtab .hide-s{display:none}
 }
+
+/* dark scrollbars on the Guide rows */
+.rowx{scrollbar-color:#2c3e42 transparent}
+.rowx::-webkit-scrollbar{height:8px}.rowx::-webkit-scrollbar-thumb{background:#2c3e42;border-radius:8px}.rowx::-webkit-scrollbar-track{background:transparent}
