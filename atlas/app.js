@@ -420,10 +420,12 @@ const SKYZN=["0","1a","1b","2a","2b","3a","3b","4a","4b","5a","5b","6a","6b","7a
   SKYZM=["darker than 21.99","21.93–21.99","21.89–21.93","21.81–21.89","21.69–21.81","21.51–21.69","21.25–21.51","20.91–21.25","20.49–20.91","20.02–20.49","19.50–20.02","18.95–19.50","18.38–18.95","17.80–18.38","brighter than 17.80"];
 function skyAt(D,lat,lon){const g=skyGrid(D,lat,lon); if(!g)return null; const v=g.z[Math.floor((g.n-lat)*g.res)*g.cols+Math.floor((lon-g.w)*g.res)]; return v<15?v:null}
 function skyLine(p,h){if(!SKYURL)return;
-  skyData().then(D=>{const el=p.getElement(), cb=el&&el.querySelector(".cb"); if(!D||!cb||cb.querySelector(".skyln"))return;
+  skyData().then(D=>{if(!D||!p.isOpen())return; const c=p.getContent(); if(typeof c!=="string"||c.includes("skyln"))return;
     const v=skyAt(D,h.la,h.lo); if(v==null)return;
     const html=`<div class="skyln"><span class="skd" style="background:${v<5?"#8a63ff":v<7?"#5b7fd6":v<9?"#5a6770":"#ff9a3c"}"></span>Night sky: <b>zone ${SKYZN[v]}</b>, ${SKYZW[v]} · ${SKYZM[v]} mag/arcsec²</div>`;
-    const a=cb.querySelector(".acts"); a?a.insertAdjacentHTML("beforebegin",html):cb.insertAdjacentHTML("beforeend",html); p.update()}).catch(()=>{})}
+    // into the pop-up's own content (Leaflet redraws a pop-up from its content, so a line added to the page alone is lost)
+    const i=c.indexOf('<div class="acts">'), k=i>=0?i:c.lastIndexOf("</div></div>");
+    p.setContent(c.slice(0,k)+html+c.slice(k))}).catch(e=>console.warn("night sky line:",e))}
 function drawSky(){
   if(!MAP)return;
   if(!skyOn()){if(SKYL){MAP.removeLayer(SKYL);SKYL=null} return}
