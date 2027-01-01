@@ -363,7 +363,7 @@ function select(id,fromMap){
   document.querySelectorAll(".card.sel").forEach(c=>c.classList.remove("sel"));
   const c=document.querySelector(`.card[data-id="${id}"]`); if(c){c.classList.add("sel"); if(fromMap&&!mobile())c.scrollIntoView({block:"nearest",behavior:"smooth"})}
   const m=MK.get(id); if(!m)return;
-  const open=()=>{L.popup({maxWidth:320,minWidth:300,autoPanPadding:[30,80],offset:[0,-10]}).setLatLng([h.la,h.lo]).setContent(`<div class="card">${cardHTML(h,{pw:600,ph:280})}</div>`).openOn(MAP)};
+  const open=()=>{const p=L.popup({maxWidth:320,minWidth:300,autoPanPadding:[30,80],offset:[0,-10]}).setLatLng([h.la,h.lo]).setContent(`<div class="card">${cardHTML(h,{pw:600,ph:280})}</div>`).openOn(MAP); skyLine(p,h)};
   if(fromMap)open(); else{GRP.zoomToShowLayer(m,()=>{open()})}}
 $("cards").addEventListener("click",e=>{
   if(e.target.closest("a,button"))return; const c=e.target.closest(".card"); if(!c)return;
@@ -414,6 +414,16 @@ function skyRGBA(g,lat,lon,out){const c=(lon-g.w)*g.res-.5, r=(g.n-lat)*g.res-.5
     const k=SKYC[g.z[rr*g.cols+cc]], w=(i?fx:1-fx)*(j?fy:1-fy)*k[3]; R+=k[0]*w; G+=k[1]*w; B+=k[2]*w; A+=w}
   if(A>0){out[0]=R/A;out[1]=G/A;out[2]=B/A} out[3]=A*255}
 const skyFade=z=>z<=6?1:z>=13?.45:1-(z-6)*.55/7;
+// the night sky at the listing, as the classic site showed it: the atlas zone, what it means, and the modelled sky brightness
+const SKYZN=["0","1a","1b","2a","2b","3a","3b","4a","4b","5a","5b","6a","6b","7a","7b"],
+  SKYZW=["pristine","near-pristine","near-pristine","excellent","excellent","rural, some glow","rural, some glow","rural-suburban","rural-suburban","suburban","suburban","bright suburban","bright suburban","city","city"],
+  SKYZM=["darker than 21.99","21.93–21.99","21.89–21.93","21.81–21.89","21.69–21.81","21.51–21.69","21.25–21.51","20.91–21.25","20.49–20.91","20.02–20.49","19.50–20.02","18.95–19.50","18.38–18.95","17.80–18.38","brighter than 17.80"];
+function skyAt(D,lat,lon){const g=skyGrid(D,lat,lon); if(!g)return null; const v=g.z[Math.floor((g.n-lat)*g.res)*g.cols+Math.floor((lon-g.w)*g.res)]; return v<15?v:null}
+function skyLine(p,h){if(!SKYURL)return;
+  skyData().then(D=>{const el=p.getElement(), cb=el&&el.querySelector(".cb"); if(!D||!cb||cb.querySelector(".skyln"))return;
+    const v=skyAt(D,h.la,h.lo); if(v==null)return;
+    const html=`<div class="skyln"><span class="skd" style="background:${v<5?"#8a63ff":v<7?"#5b7fd6":v<9?"#5a6770":"#ff9a3c"}"></span>Night sky: <b>zone ${SKYZN[v]}</b>, ${SKYZW[v]} · ${SKYZM[v]} mag/arcsec²</div>`;
+    const a=cb.querySelector(".acts"); a?a.insertAdjacentHTML("beforebegin",html):cb.insertAdjacentHTML("beforeend",html); p.update()}).catch(()=>{})}
 function drawSky(){
   if(!MAP)return;
   if(!skyOn()){if(SKYL){MAP.removeLayer(SKYL);SKYL=null} return}
