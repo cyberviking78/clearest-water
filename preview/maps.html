@@ -152,9 +152,9 @@ const BASES=[
  {id:"mapbox-dark",name:"Mapbox Dark",dark:1,make:()=>[mbx("dark-v11")]},
  {id:"carto-voyager",name:"CARTO Voyager",make:()=>[carto("rastertiles/voyager_nolabels"),cartoLabels("rastertiles/voyager_only_labels")]},
  {id:"carto-positron",name:"CARTO Positron",make:()=>[carto("light_nolabels"),cartoLabels("light_only_labels")]},
- {id:"sat",name:"Satellite",dark:1,make:()=>[esriSat(),esriRef()]},
- {id:"sat-dim",name:"Satellite, dimmed",dark:1,dim:1,make:()=>[esriSat(),cartoLabels("dark_only_labels")]},
- {id:"mapbox-sat",name:"Mapbox satellite",dark:1,make:()=>[mbx("satellite-streets-v12")]},
+ {id:"sat",name:"Satellite",dark:1,sat:1,make:()=>[esriSat(),esriRef()]},
+ {id:"sat-dim",name:"Satellite, dimmed",dark:1,dim:1,sat:1,make:()=>[esriSat(),cartoLabels("dark_only_labels")]},
+ {id:"mapbox-sat",name:"Mapbox satellite",dark:1,sat:1,make:()=>[mbx("satellite-streets-v12")]},
  {id:"osm",name:"Streets (today)",make:()=>[L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:OSM})]},
  {id:"topo",name:"USGS Topo",make:()=>[L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:16,maxZoom:19,attribution:"USGS The National Map"})]}
 ];
@@ -214,9 +214,9 @@ function popup(l){
   const tags=l.cats.map(c=>`<span style="color:${c==="water"?TIERC[l.wt]||COL.water:COL[c]}">${NAME[c]}${c==="water"&&l.wt?" · "+l.wt:""}</span>`).join("")+(l.fr?'<span style="color:#fff">Frontage ✓</span>':"");
   return `<div class="pp"><div class="pr">$${(+l.p).toLocaleString()}</div><div class="f">${esc(f||(l.k==="l"?"Land":""))}</div><div class="ad">${esc(l.a)}, ${esc(l.c)}, ${esc(l.st)}</div>${l.wtxt?`<div class="w">${esc(l.wtxt)}</div>`:""}<div class="tg">${tags}</div><a href="https://www.redfin.com${esc(l.u)}" target="_blank" rel="noopener">Open on Redfin</a></div>`}
 
-function addData(m,dark){
+function addData(m,dark,sat){
   const d=DATA;
-  d.waters.forEach(w=>{const st={color:"#2fe0e3",weight:1.5,fillColor:"#2fe0e3",fillOpacity:dark?.2:.22,interactive:true};
+  d.waters.forEach(w=>{const st={color:"#2fe0e3",fillColor:"#2fe0e3",fillOpacity:sat?0:dark?.2:.22,weight:sat?2:1.5,interactive:true};
     (w.r?L.polygon(w.r,st):L.polyline(w.l,{...st,weight:3})).bindTooltip(esc(w.n)).addTo(m)});
   const order=["other","paved","gravel","mtb"];
   order.forEach(s=>(d.trails[s]||[]).forEach(ll=>{
@@ -249,7 +249,7 @@ function build(){
     if(m.zoomControl)m.zoomControl.setPosition("topright");
     m.createPane("labels");m.getPane("labels").style.zIndex=450;m.getPane("labels").style.pointerEvents="none";
     b.make().forEach(t=>t.addTo(m));
-    addData(m,!!b.dark); maps.push(m)});
+    addData(m,!!b.dark,!!b.sat); maps.push(m)});
   if(maps.length>1){let lock=false;maps.forEach(a=>a.on("move",()=>{if(lock)return;lock=true;maps.forEach(b=>{if(b!==a)b.setView(a.getCenter(),a.getZoom(),{animate:false})});lock=false}))}
 }
 }
