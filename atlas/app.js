@@ -390,7 +390,7 @@ function drawOverlays(force){
   if(!force&&key===OVKEY)return; OVKEY=key;
   Promise.all(sts.map(loadState)).then(ds=>{if(OVKEY!==key)return; OV.clearLayers(); const dark=!!BASES[S.base].dark, sat=!!BASES[S.base].sat, w=z>=12?3.6:2.6;
     ds.forEach(d=>{if(!d)return;
-      if(S.ov.wt)d.wt.forEach(([nm,rings])=>L.polygon(rings,{renderer:REND,color:"#2fe0e3",weight:sat?2:1.4,fillColor:"#2fe0e3",fillOpacity:sat?0:dark?.2:.22,interactive:true}).bindTooltip(esc(nm),{sticky:true}).addTo(OV));
+      if(S.ov.wt)d.wt.forEach(([nm,rings])=>L.polygon(rings,{renderer:REND,color:"#2fe0e3",weight:sat?2:1.4,fillColor:"#2fe0e3",fillOpacity:sat?0:dark?.1:.14,interactive:true}).bindTooltip(esc(nm),{sticky:true}).addTo(OV));
       if(S.ov.tr){["u","p","g","m"].forEach(ty=>d.tr.forEach(([t,ll])=>{if(t!==ty)return;
         L.polyline(ll,{renderer:REND,color:dark?"#05090a":"#ffffff",weight:w+3,opacity:dark?.7:.9,interactive:false}).addTo(OV);
         L.polyline(ll,{renderer:REND,color:(SURF[t]||SURF.u)[0],weight:w,opacity:t==="u"?.7:1,dashArray:t==="m"?"5 6":null,lineCap:"round"}).bindTooltip((SURF[t]||SURF.u)[1]+" trail",{sticky:true}).addTo(OV)}))}

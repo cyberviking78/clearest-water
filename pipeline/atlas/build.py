@@ -84,6 +84,10 @@ for x in EX["L"]:
                    sc=[x[17], x[19], x[22], x[24], x[26], x[28]], wl=x[18] or "", fl=x[23] or "", ll=x[25] or "",
                    fz=[x[30], x[31]], wh=x[33], mf=x[34], sky=x[36])
 lost = []
+for h in H.values():          # the spring groups (FS, SP) stand in for a state on those rows: take the state from the Redfin path
+    m = re.match(r"^/([A-Z]{2})/", h.get("u") or "")
+    if m and h.get("st") != m.group(1):
+        h["st"] = m.group(1)
 
 
 def rec(path):
