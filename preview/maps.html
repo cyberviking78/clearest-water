@@ -39,7 +39,7 @@ header>*{pointer-events:auto}
 .dim .leaflet-tile-pane{filter:brightness(.72) saturate(.9)}
 
 /* key */
-#key{position:absolute;z-index:1000;left:12px;bottom:12px;width:300px;max-height:calc(100% - 150px);overflow:auto;background:rgba(18,27,30,.96);border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px}
+#key{position:absolute;z-index:1000;left:12px;top:124px;bottom:12px;width:300px;overflow:auto;background:rgba(18,27,30,.96);border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px}
 #key h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:12px 0 8px;font-weight:600}
 #key h2:first-child{margin-top:0}
 #key .row{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:13px}
@@ -102,7 +102,6 @@ header>*{pointer-events:auto}
   <div class="brand">Map looks <small>preview · not linked from the site</small></div>
   <div class="box" role="group" aria-label="Area"><label for="area" class="seg" style="cursor:default;padding-right:0">Area</label><select id="area"></select></div>
   <div class="box" id="bases" role="group" aria-label="Base map"></div>
-  <div class="box"><button class="seg" id="cmp" aria-pressed="false">Compare four</button></div>
 </header>
 <div id="maps"></div>
 <aside id="key" aria-label="Key"><button class="hide" id="keyx" aria-label="Hide key">×</button><div id="keybody"></div></aside>
@@ -192,7 +191,7 @@ ck.addEventListener("change",()=>{CKEY=ck.value.trim();store.set("cartoKey",CKEY
 let DATA=null, view={center:null,zoom:null}, maps=[], sel=null;
 let compare=false, baseId=store.get("mapLook")||(CKEY?"carto-dark":"mapbox-dark");
 const basesEl=document.getElementById("bases");
-basesEl.innerHTML=BASES.map(b=>`<button class="seg" data-b="${b.id}" aria-pressed="${b.id===baseId}">${b.name}</button>`).join("");
+basesEl.innerHTML=`<button class="seg" id="cmp" aria-pressed="false" style="border:1px solid #2f4144">Compare four</button>`+BASES.map(b=>`<button class="seg" data-b="${b.id}" aria-pressed="${b.id===baseId}">${b.name}</button>`).join("");
 basesEl.addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;baseId=b.dataset.b;store.set("mapLook",baseId);compare=false;build()});
 const cmp=document.getElementById("cmp");
 cmp.onclick=()=>{compare=!compare;build()};
@@ -239,7 +238,7 @@ function refreshIcons(){maps.forEach(m=>m._setIcons&&m._setIcons())}
 function build(){
   if(!DATA)return;
   maps.forEach(m=>{view={center:m.getCenter(),zoom:m.getZoom()};m.remove()}); maps=[];
-  [...basesEl.children].forEach(b=>b.setAttribute("aria-pressed",String(!compare&&b.dataset.b===baseId)));
+  [...basesEl.querySelectorAll('[data-b]')].forEach(b=>b.setAttribute("aria-pressed",String(!compare&&b.dataset.b===baseId)));
   cmp.setAttribute("aria-pressed",String(compare));
   const el=document.getElementById("maps"); el.className=compare?"compare":""; el.innerHTML="";
   const ids=compare?COMPARE:[baseId];
