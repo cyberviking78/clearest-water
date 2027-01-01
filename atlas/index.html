@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="app.css?v=9">
+<link rel="stylesheet" href="app.css?v=10">
 </head>
 <body>
 <header id="top">
@@ -43,6 +43,7 @@
         <button id="sheetbtn" class="sheetbtn" type="button" aria-label="Show or hide the list"><span></span></button>
         <div><h1 id="count">Loading homes…</h1><p id="countsub"></p></div>
         <label class="sort"><span class="sr">Sort</span><select id="sort"><option value="best">Best match</option><option value="new">Newest</option><option value="plo">Price, low to high</option><option value="phi">Price, high to low</option><option value="ac">Most land</option></select></label>
+        <button id="listhide" class="listhide" type="button" aria-label="Hide the list" title="Hide the list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <div id="wfilter" class="wfilter" hidden></div>
       <ol id="cards" class="cards"></ol>
@@ -50,6 +51,7 @@
     </aside>
     <div id="mapbox">
       <div id="map" aria-label="Map"></div>
+      <button id="listopen" class="listopen" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>List</span> <b id="listn"></b></button>
       <label class="moveck"><input type="checkbox" id="moveck" checked> Search as I move the map</label>
       <div class="mapbtns">
         <button id="layersbtn" class="mbtn" type="button" aria-label="Map style and layers" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
@@ -67,9 +69,9 @@
 <div id="pop" class="pop" role="dialog" aria-modal="false" hidden></div>
 <div id="loading" class="loading"><div class="lbar"><i id="lprog"></i></div><span id="ltext">Loading 24,000+ homes…</span></div>
 
-<script src="../map-config.js?v=9"></script>
+<script src="../map-config.js?v=10"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

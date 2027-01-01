@@ -53,7 +53,7 @@ const TEST={
  land:(h,t)=>!!h.l&&h.l[0]>=t.m
 };
 const DEF={on:{water:true,spring:true},tier:Object.fromEntries(SETS.map(s=>[s.k,{...s.def}])),match:"any",pmin:0,pmax:0,home:"both",acmin:0,
-  newd:0,st:"",mf:false,fl:false,cu:false,bn:false,up:false,sort:"best",base:"dark",move:true,ov:{tr:true,wt:true,sp:true},view:"map"};
+  newd:0,st:"",mf:false,fl:false,cu:false,bn:false,up:false,sort:"best",base:"dark",move:true,ov:{tr:true,wt:true,sp:true,sky:true},view:"map",listMin:false};
 let S=Object.assign(JSON.parse(JSON.stringify(DEF)),store.get("atlas.state",{}));
 S.tier=Object.assign(JSON.parse(JSON.stringify(DEF.tier)),S.tier||{}); S.ov=Object.assign({...DEF.ov},S.ov||{});
 let WF=null, SAVEDONLY=false, Q="";
@@ -187,6 +187,7 @@ function updateList(){
   $("count").textContent=`${n.toLocaleString()} home${n===1?"":"s"}${S.move&&MAP&&n!==tot?" in view":""}`;
   const act=activeSets(), fr=LISTED.filter(h=>h.w&&h.w[1]===3).length;
   $("countsub").textContent=WF?`On ${WF.n}`:(act.length?act.map(s=>chipLabel(s)).join(S.match==="all"?" and ":" or "):"Every setting, nothing filtered")+(S.move&&MAP&&n!==tot?` · ${tot.toLocaleString()} in all`:"")+(fr?` · ${fr.toLocaleString()} with frontage ✓`:"");
+  $("listn").textContent=n.toLocaleString();
   renderList(true)}
 
 /* ---------- chips and popovers ---------- */
@@ -275,7 +276,7 @@ $("bar").addEventListener("click",e=>{
   const c=e.target.closest("[data-set]"); if(c){const k=c.dataset.set; if(!S.on[k]&&!mobile()){S.on[k]=true; WF=null; apply()} openPop(k,document.querySelector(`[data-set="${k}"]`)||c); return}
   const m=e.target.closest("[data-match]"); if(m){S.match=m.dataset.match; apply(); return}
   const p=e.target.closest("[data-pop]"); if(p){openPop(p.dataset.pop,p); return}
-  if(e.target.closest("#reset")){const keep={base:S.base,ov:S.ov,view:S.view,move:S.move};S=Object.assign(JSON.parse(JSON.stringify(DEF)),keep);WF=null;SAVEDONLY=false;$("q").value="";Q="";QST="";apply()}});
+  if(e.target.closest("#reset")){const keep={base:S.base,ov:S.ov,view:S.view,move:S.move,listMin:S.listMin};S=Object.assign(JSON.parse(JSON.stringify(DEF)),keep);WF=null;SAVEDONLY=false;$("q").value="";Q="";QST="";apply()}});
 $("newtoday").onclick=()=>{S.newd=S.newd===1?0:1; if(S.newd===1)Object.keys(S.on).forEach(k=>S.on[k]=false); apply()};
 $("saved").onclick=()=>{SAVEDONLY=!SAVEDONLY; apply()};
 $("sort").onchange=()=>{S.sort=$("sort").value; apply()};
@@ -305,10 +306,10 @@ function setBase(id){
   if(id==="topo")BASE=[L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:16,maxZoom:19,attribution:"USGS The National Map"})];
   if(id==="sat"){const m=mbx("satellite-streets-v12"); let bad=0;
     m.on("tileerror",()=>{if(++bad===6&&S.base==="sat"){MAP.removeLayer(m); BASE=[esriSat(),esriRef()]; BASE.forEach(l=>l.addTo(MAP))}}); BASE=[m]}
-  BASE.forEach(l=>l.addTo(MAP)); drawOverlays(true); renderLayers()}
+  BASE.forEach(l=>l.addTo(MAP)); drawOverlays(true); drawSky(); renderLayers()}
 function renderLayers(){
   $("layers").innerHTML=`<h3>Map</h3><div class="bases">${Object.entries(BASES).map(([k,b])=>`<button data-base="${k}" aria-pressed="${k===S.base}">${b.name}</button>`).join("")}</div>
-   <h3>Show</h3><label><input type="checkbox" data-ov="tr"${S.ov.tr?" checked":""}> Bike trails, by surface</label><label><input type="checkbox" data-ov="wt"${S.ov.wt?" checked":""}> Ranked clear water</label><label><input type="checkbox" data-ov="sp"${S.ov.sp?" checked":""}> Springs</label>`;
+   <h3>Show</h3><label><input type="checkbox" data-ov="tr"${S.ov.tr?" checked":""}> Bike trails, by surface</label><label><input type="checkbox" data-ov="wt"${S.ov.wt?" checked":""}> Ranked clear water</label><label><input type="checkbox" data-ov="sp"${S.ov.sp?" checked":""}> Springs</label><label title="${S.base==="dark"?"":"Shown on the dark map only"}"${S.base==="dark"?"":' class="off"'}><input type="checkbox" data-ov="sky"${S.ov.sky?" checked":""}${S.base==="dark"?"":" disabled"}> Dark sky shading${S.base==="dark"?"":" <small>(dark map)</small>"}</label>`;
   renderLegend()}
 function renderLegend(){
   const act=activeSets(), rows=[];
@@ -316,11 +317,12 @@ function renderLegend(){
   if(S.on.water)rows.push(`<div class="r">${mini("w1")}Pristine ${mini("w2")}Clear ${mini("w3")}Wild</div>`);
   act.filter(s=>s.k!=="water").forEach(s=>rows.push(`<div class="r">${mini(iconKey({w:[1]},s.k))}${esc(s.name)}</div>`));
   if(S.ov.tr&&(S.on.trail||MAP&&MAP.getZoom()>=9))rows.push(`<div class="r">${Object.values(SURF).slice(0,3).map(([c,l],i)=>`<span class="ln${i===2?" d":""}" style="border-color:${c}"></span>${l}`).join(" ")}</div>`);
+  if(skyOn())rows.push(`<div class="r sk"><span class="skbar"></span><span class="skl"><i>Darkest sky</i><i>City glow</i></span></div>`);
   $("legend").innerHTML=`<button class="lh" aria-expanded="${!S.legMin}">Key <span>${S.legMin?"▸":"▾"}</span></button>`+(S.legMin?"":rows.join("")||`<div class="r">Tap a setting above to choose what to show</div>`)}
 $("legend").addEventListener("click",e=>{if(e.target.closest(".lh")){S.legMin=!S.legMin; save(); renderLegend()}});
 $("layersbtn").onclick=()=>{const L_=$("layers"),o=L_.hidden; L_.hidden=!o; $("layersbtn").setAttribute("aria-expanded",String(o))};
 $("layers").addEventListener("click",e=>{const b=e.target.closest("[data-base]"); if(b)setBase(b.dataset.base)});
-$("layers").addEventListener("change",e=>{const k=e.target.dataset.ov; if(k){S.ov[k]=e.target.checked; save(); drawOverlays(true); renderLegend()}});
+$("layers").addEventListener("change",e=>{const k=e.target.dataset.ov; if(k){S.ov[k]=e.target.checked; save(); if(k==="sky")drawSky(); else drawOverlays(true); renderLegend()}});
 $("moveck").checked=!!S.move; $("moveck").onchange=()=>{S.move=$("moveck").checked; save(); updateList()};
 $("locbtn").onclick=()=>{if(!navigator.geolocation)return; navigator.geolocation.getCurrentPosition(p=>{MAP.setView([p.coords.latitude,p.coords.longitude],10)},()=>{},{timeout:8000})};
 
@@ -367,6 +369,8 @@ $("cards").addEventListener("click",e=>{
   const h=BYID.get(c.dataset.id); if(mobile())$("list").className="peek";
     addEventListener("resize",()=>{const l=$("list"); if(mobile()&&!l.className)l.className="peek"; if(!mobile())l.className=""; MAP&&MAP.invalidateSize()}); if(MAP.getZoom()<13)MAP.setView([h.la,h.lo],14); select(c.dataset.id,false)});
 $("cards").addEventListener("scroll",()=>{const el=$("cards"); if(el.scrollTop+el.clientHeight>el.scrollHeight-400&&SHOWN<LISTED.length)renderList(false)});
+function setListMin(v){S.listMin=v; save(); $("v-map").classList.toggle("nolist",v); $("listopen").hidden=!v; if(MAP)setTimeout(()=>MAP.invalidateSize({pan:false}),260)}
+$("listhide").onclick=()=>setListMin(true); $("listopen").onclick=()=>setListMin(false);
 $("sheetbtn").onclick=()=>{const l=$("list"); l.className=l.classList.contains("peek")?"":l.classList.contains("full")?"peek":"full"};
 document.addEventListener("click",e=>{
   const sv=e.target.closest("[data-save]"); if(sv){e.preventDefault(); const id=sv.dataset.save; SAVED.has(id)?SAVED.delete(id):SAVED.add(id); store.set("atlas.saved",[...SAVED]);
@@ -385,6 +389,39 @@ function loadState(st){if(STC[st])return STC[st];
     return o}).catch(()=>null);
   return STC[st]}
 let OVKEY="";
+
+/* ---------- dark sky shading: David Lorenz's Light Pollution Atlas 2025 (the Dark Sky tab's grid, 1/60 degree,
+   zones 0 = pristine … 14 = brightest city, 15 = outside the US). Drawn on the dark map only: the darkest skies get a
+   violet wash, rural skies fade to nothing, and suburbs and cities a faint amber glow. Approximate by design: each
+   tile is painted from a coarse grid and smoothed, so zone edges blur the way sky brightness does. */
+let SKYURL="", SKYG=null, SKYL=null;
+const skyOn=()=>S.ov.sky&&S.base==="dark"&&!!SKYURL;
+const SKYC=[[130,95,255,.40],[125,98,255,.36],[120,102,255,.32],[108,112,255,.26],[98,120,250,.20],[90,128,235,.12],[86,130,225,.06],
+  [0,0,0,0],[0,0,0,0],[255,176,70,.06],[255,170,64,.10],[255,160,58,.14],[255,150,52,.18],[255,140,48,.22],[255,132,44,.26],[0,0,0,0]];
+function skyData(){
+  if(!SKYG)SKYG=fetch(SKYURL).then(r=>r.json()).then(async d=>{const o={};
+    for(const [k,g] of Object.entries(d)){const bin=atob(g.b), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+      o[k]=Object.assign({},g,{z:new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer())})}
+    return o}).catch(()=>null);
+  return SKYG}
+function skyZone(D,lat,lon){for(const g of Object.values(D)){const c=Math.floor((lon-g.w)*g.res), r=Math.floor((g.n-lat)*g.res);
+  if(c>=0&&r>=0&&c<g.cols&&r<g.rows){const z=g.z[r*g.cols+c]; if(z!==15)return z}} return 15}
+function drawSky(){
+  if(!MAP)return;
+  if(!skyOn()){if(SKYL){MAP.removeLayer(SKYL);SKYL=null} return}
+  if(SKYL)return;
+  if(!MAP.getPane("sky")){const p=MAP.createPane("sky"); p.style.zIndex=350; p.style.pointerEvents="none"}
+  skyData().then(D=>{if(!D||!skyOn()||SKYL)return;
+    const Sky=L.GridLayer.extend({createTile(co){
+      const N=64, t=document.createElement("canvas"); t.width=t.height=256;
+      const sm=document.createElement("canvas"); sm.width=sm.height=N; const cx=sm.getContext("2d"), im=cx.createImageData(N,N);
+      const n=2**co.z, lon=x=>(co.x+x/N)/n*360-180, lat=y=>{const m=Math.PI*(1-2*(co.y+y/N)/n); return Math.atan(Math.sinh(m))*180/Math.PI};
+      for(let y=0;y<N;y++){const la=lat(y+.5); for(let x=0;x<N;x++){const c=SKYC[skyZone(D,la,lon(x+.5))], i=(y*N+x)*4;
+        im.data[i]=c[0];im.data[i+1]=c[1];im.data[i+2]=c[2];im.data[i+3]=Math.round(c[3]*255)}}
+      cx.putImageData(im,0,0); const tc=t.getContext("2d"); tc.imageSmoothingEnabled=true; tc.imageSmoothingQuality="high"; tc.drawImage(sm,0,0,256,256);
+      return t}});
+    SKYL=new Sky({pane:"sky",minZoom:3,maxNativeZoom:11,maxZoom:20,opacity:1,attribution:'Sky: <a href="https://djlorenz.github.io/astronomy/lp/" target="_blank" rel="noopener">Light Pollution Atlas 2025, D. Lorenz</a>'}).addTo(MAP);
+    renderLegend()})}
 function drawOverlays(force){
   if(!MAP)return; const z=MAP.getZoom(), b=MAP.getBounds();
   if(z<9){if(OVKEY){OV.clearLayers();OVKEY=""}return}
@@ -498,11 +535,11 @@ function afterShow(f){setTimeout(()=>{MAP.invalidateSize(); f()},80)}
 (async function start(){
   try{
     const m=await fetch("../s/atlas/meta.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
-    const B=encodeURIComponent(m.built||Date.now());   // a new daily build gets new URLs, so no browser keeps yesterday's data
+    const B=encodeURIComponent(m.built||Date.now()); SKYURL=m.sky?`../s/${m.sky}`:"";   // a new daily build gets new URLs, so no browser keeps yesterday's data
     const d=await fetchJSON(`../s/atlas/homes.json?b=${B}`,n=>{$("lprog").style.width=Math.min(100,n/72000)+"%"; $("ltext").textContent=`Loading homes… ${(n/1e6).toFixed(1)} MB`});
     decode(d);
     getJSON(`../s/atlas/waters.json?b=${B}`).then(w=>{WAT=w.rows||[]; if(S.view==="waters")renderWaters()});
-    initMap(); $("sort").value=S.sort; apply(); setView(S.view||"map");
+    initMap(); drawSky(); if(!mobile()&&S.listMin)setListMin(true); $("sort").value=S.sort; apply(); setView(S.view||"map");
     if(mobile())$("list").className="peek";
     $("loading").remove();
   }catch(e){$("ltext").textContent="Couldn't load the homes. Reload the page to try again."; console.error(e)}

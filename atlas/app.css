@@ -54,6 +54,8 @@ a{color:var(--teal)}
 .view{position:absolute;inset:0;display:none}
 .view.on{display:block}
 #v-map.on{display:grid;grid-template-columns:minmax(360px,440px) 1fr}
+#v-map.on.nolist{grid-template-columns:0 1fr}
+#v-map.nolist #list{visibility:hidden;border-right:0}
 #list{display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel);overflow:hidden}
 .lhead{display:flex;align-items:flex-start;gap:10px;padding:14px 16px 10px}
 .lhead>div{flex:1}
@@ -241,3 +243,17 @@ a{color:var(--teal)}
 .rowx::-webkit-scrollbar{height:8px}.rowx::-webkit-scrollbar-thumb{background:#2c3e42;border-radius:8px}.rowx::-webkit-scrollbar-track{background:transparent}
 
 @media (max-width:900px){.leaflet-control-zoom{display:none}}
+
+/* hide / show the list (desktop) */
+.listhide{flex:none;width:34px;height:34px;margin-left:2px;border-radius:10px;border:1px solid var(--line);background:#0f191b;display:flex;align-items:center;justify-content:center;color:#c9d6d4}
+.listhide:hover{border-color:var(--teal);color:#fff}.listhide svg{width:18px;height:18px}
+.listopen{position:absolute;z-index:520;top:12px;left:12px;display:flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 11px;border-radius:999px;border:1px solid var(--line);background:rgba(17,26,29,.95);font-weight:700;font-size:13px;color:#e8f1ef;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.listopen svg{width:18px;height:18px}.listopen b{color:var(--teal);font-weight:700}
+.listopen:hover{border-color:var(--teal)}
+#v-map.nolist .moveck{left:calc(50% + 0px)}
+/* dark sky legend */
+.legend .sk{flex-direction:column;align-items:stretch;gap:3px}
+.legend .skbar{display:block;height:8px;border-radius:5px;background:linear-gradient(90deg,#8a63ff 0%,#6f78ff 30%,#1a2326 55%,#1a2326 62%,#c98a3c 85%,#ff9a3c 100%)}
+.legend .skl{display:flex;justify-content:space-between;color:var(--sub);font-size:11px}.legend .skl i{font-style:normal}
+.layers label.off{color:var(--sub)}.layers label small{color:var(--sub);font-size:11px}
+@media (max-width:900px){.listhide,.listopen{display:none!important}}

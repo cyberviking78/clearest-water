@@ -262,7 +262,9 @@ rows = [[h.get(c) for c in COLS] for h in H.values()]
 date = EX.get("date")
 json.dump({"date": date, "cols": COLS, "rows": rows, "trails": [[t[0], t[2], t[5] or t[4]] for t in trails]},
           open(os.path.join(OUT, "homes.json"), "w"), separators=(",", ":"), ensure_ascii=False)
-meta = {"date": date, "n": len(H), "counts": counts, "tiers": tiers, "no_setting": len(none), "unmatched_rows": len(set(lost)),
+import glob
+sky = sorted(glob.glob(os.path.join(REPO, "s", "data", "SKY.*.json")), key=os.path.getmtime)
+meta = {"date": date, "sky": ("data/" + os.path.basename(sky[-1])) if sky else None, "n": len(H), "counts": counts, "tiers": tiers, "no_setting": len(none), "unmatched_rows": len(set(lost)),
         "built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 json.dump(meta, open(os.path.join(OUT, "meta.json"), "w"), indent=1)
 print(f"atlas: {len(H):,} homes ·", counts, "·", tiers, f"· no setting {len(none)} · tab rows not in Explore {len(set(lost))}")
