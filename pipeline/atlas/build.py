@@ -284,7 +284,8 @@ wl = []
 for o in WT.values():
     o["la"] = round(o["la"] / o["h"], 4); o["lo"] = round(o["lo"] / o["h"], 4)
     wl.append([o["n"], o["st"], o["ty"], o["ti"], o["v"], o["r"], o["h"], o["fr"], o["la"], o["lo"]])
-wl.sort(key=lambda r: (r[3] if r[3] else 0, r[5] if r[5] is not None else 9999, -r[6]))
+# pristine first (by rank), then springs, then clear, then wild; most homes first within each
+wl.sort(key=lambda r: (1.5 if r[2] == "spring" else r[3], r[5] if r[5] else 9999, -r[6]))
 json.dump({"date": date, "cols": ["n", "st", "ty", "ti", "v", "r", "h", "fr", "la", "lo"], "rows": wl},
           open(os.path.join(OUT, "waters.json"), "w"), separators=(",", ":"), ensure_ascii=False)
 print(f"atlas: {len(wl):,} waters and springs with homes")

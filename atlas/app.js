@@ -493,9 +493,11 @@ $("v-waters").addEventListener("click",e=>{const tr=e.target.closest("[data-w]")
 /* ---------- start ---------- */
 (async function start(){
   try{
-    const d=await fetchJSON("../s/atlas/homes.json",n=>{$("lprog").style.width=Math.min(100,n/72000)+"%"; $("ltext").textContent=`Loading homes… ${(n/1e6).toFixed(1)} MB`});
+    const m=await fetch("../s/atlas/meta.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+    const B=encodeURIComponent(m.built||Date.now());   // a new daily build gets new URLs, so no browser keeps yesterday's data
+    const d=await fetchJSON(`../s/atlas/homes.json?b=${B}`,n=>{$("lprog").style.width=Math.min(100,n/72000)+"%"; $("ltext").textContent=`Loading homes… ${(n/1e6).toFixed(1)} MB`});
     decode(d);
-    getJSON("../s/atlas/waters.json").then(w=>{WAT=w.rows||[]; if(S.view==="waters")renderWaters()});
+    getJSON(`../s/atlas/waters.json?b=${B}`).then(w=>{WAT=w.rows||[]; if(S.view==="waters")renderWaters()});
     initMap(); $("sort").value=S.sort; apply(); setView(S.view||"map");
     if(mobile())$("list").className="peek";
     $("loading").remove();
