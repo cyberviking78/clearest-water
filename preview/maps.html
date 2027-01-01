@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Map looks: preview</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1315;--panel:#121b1e;--line:#22312f;--ink:#e6eeed;--sub:#8aa09d;--teal:#3fc1c3;
+--water-p:#2fe0e3;--water-c:#3aa6a8;--water-w:#2a6e70;--spring:#4d9bff;--trail:#6d7b80;--forest:#4fb35e;--sky:#9b7cff;--ocean:#22b8d8;--land:#c88a52;
+--paved:#6f9bff;--gravel:#e0a040;--mtb:#5cc46c;--other:#8d9a98}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Inter Tight",Inter,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+button,select,input{font:inherit;color:inherit}
+header{position:absolute;z-index:1000;left:12px;right:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;pointer-events:none}
+header>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;background:rgba(18,27,30,.94);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:700;font-size:15px}
+.brand small{font-weight:500;color:var(--sub);font-size:12px}
+.box{background:rgba(18,27,30,.94);border:1px solid var(--line);border-radius:14px;padding:5px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.box select{background:transparent;border:0;padding:7px 8px;border-radius:10px;min-height:36px}
+.box select option{background:#121b1e}
+.seg{border:0;background:transparent;padding:7px 11px;border-radius:10px;min-height:36px;cursor:pointer;color:#c9d6d4;font-weight:600;font-size:13px;white-space:nowrap}
+.seg:hover{background:#1a2729}
+.seg[aria-pressed=true]{background:var(--ink);color:#0c1315}
+.seg:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+#maps{position:absolute;inset:0;display:grid;grid-template-columns:1fr;gap:2px;background:#000}
+#maps.compare{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.mapwrap{position:relative;min-width:0;min-height:0}
+.mapwrap .m{position:absolute;inset:0;background:#0f1719}
+.tag{position:absolute;z-index:500;left:10px;bottom:22px;background:rgba(12,19,21,.88);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:600;display:none}
+#maps.compare .tag{display:block}
+#maps.compare .mapwrap:nth-child(1) .tag,#maps.compare .mapwrap:nth-child(2) .tag{bottom:auto;top:118px}
+.dim .leaflet-tile-pane{filter:brightness(.72) saturate(.9)}
+
+/* key */
+#key{position:absolute;z-index:1000;left:12px;bottom:12px;width:292px;max-height:calc(100% - 140px);overflow:auto;background:rgba(18,27,30,.96);border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px}
+#key h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--sub);margin:12px 0 8px;font-weight:600}
+#key h2:first-child{margin-top:0}
+#key .row{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:13px}
+#key .row .sw{width:34px;display:flex;justify-content:center;flex:none}
+#key .row small{color:var(--sub)}
+#key .hide{position:absolute;right:8px;top:8px;border:0;background:#1a2729;border-radius:8px;width:28px;height:28px;cursor:pointer}
+#keybtn{display:none;position:absolute;z-index:1000;left:12px;bottom:12px}
+.line{width:30px;height:0;border-top:4px solid;border-radius:2px}
+.line.dash{border-top-style:dashed}
+
+/* markers */
+.mk{position:relative;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.55),0 3px 8px rgba(0,0,0,.45);color:#fff}
+.mk svg{width:15px;height:15px}
+.mk.water.pristine{background:var(--water-p);color:#04292a;border-color:#eafeff}
+.mk.water.clear{background:var(--water-c)}
+.mk.water.wild{background:var(--water-w)}
+.mk.spring{background:var(--spring)}
+.mk.trail{background:var(--trail)}
+.mk.forest{background:var(--forest)}
+.mk.sky{background:var(--sky)}
+.mk.ocean{background:var(--ocean)}
+.mk.land{background:var(--land)}
+.mk .ck{position:absolute;right:-6px;top:-6px;width:15px;height:15px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #0c1315;display:flex;align-items:center;justify-content:center}
+.mk .ck svg{width:10px;height:10px}
+.mk.sel{transform:scale(1.25);box-shadow:0 0 0 3px #fff,0 0 0 7px rgba(63,193,195,.45),0 4px 10px rgba(0,0,0,.5)}
+.pill{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:3px 9px 3px 4px;border-radius:999px;background:#0c1315;color:#fff;font-weight:700;font-size:12px;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 2px 8px rgba(0,0,0,.5);transform:translate(-50%,-50%);position:absolute;left:50%;top:50%}
+.pill i{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal}
+.pill i svg{width:11px;height:11px}
+.pill.fr::after{content:"";width:6px;height:6px;border-radius:50%;background:#fff;margin-left:1px}
+.pill.sel{background:#fff;color:#0c1315}
+.cl{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;background:rgba(12,19,21,.92);box-shadow:0 0 0 4px var(--ring,#3fc1c3),0 3px 10px rgba(0,0,0,.5)}
+.sp{width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--spring);box-shadow:0 0 0 2px rgba(0,0,0,.5)}
+.leaflet-div-icon{background:none;border:0}
+
+/* popup */
+.leaflet-popup-content-wrapper{background:#121b1e;color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.leaflet-popup-tip{background:#121b1e}
+.leaflet-popup-content{margin:14px 16px;min-width:230px}
+.pp .pr{font-size:20px;font-weight:700}
+.pp .f{color:#c9d6d4;margin:2px 0}
+.pp .ad{color:var(--sub);font-size:13px}
+.pp .tg{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.pp .tg span{font-size:11px;font-weight:600;padding:3px 7px;border-radius:7px;background:#1a2729}
+.pp .w{font-size:12px;color:#7fe3e4;margin-top:4px}
+.pp a{color:var(--teal);font-weight:600}
+.leaflet-container a.leaflet-popup-close-button{color:#8aa09d}
+.leaflet-control-attribution{background:rgba(12,19,21,.75)!important;color:#8aa09d!important;font-size:10px}
+.leaflet-control-attribution a{color:#a9bfbc!important}
+.leaflet-bar a{background:#121b1e;color:var(--ink);border-color:var(--line)}
+#note{position:absolute;z-index:1000;right:12px;bottom:24px;max-width:340px;background:rgba(18,27,30,.96);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:12px;color:#c9d6d4}
+#note b{color:var(--ink)}
+#note input{width:100%;margin-top:6px;background:#0c1416;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:16px}
+#note .x{float:right;border:0;background:none;color:var(--sub);cursor:pointer}
+#load{position:absolute;z-index:2000;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(18,27,30,.96);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+@media (max-width:760px){#key{display:none}#keybtn{display:block}#key.open{display:block;width:auto;right:12px}#note{left:12px;right:12px;max-width:none;bottom:70px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Map looks <small>preview · not linked from the site</small></div>
+  <div class="box" role="group" aria-label="Area"><label for="area" class="seg" style="cursor:default;padding-right:0">Area</label><select id="area"></select></div>
+  <div class="box" id="bases" role="group" aria-label="Base map"></div>
+  <div class="box"><button class="seg" id="cmp" aria-pressed="false">Compare four</button></div>
+</header>
+<div id="maps"></div>
+<aside id="key" aria-label="Key"><button class="hide" id="keyx" aria-label="Hide key">×</button><div id="keybody"></div></aside>
+<button class="seg box" id="keybtn" aria-expanded="false">Key</button>
+<div id="note"><button class="x" id="notex" aria-label="Close">×</button><b>CARTO needs a free key.</b> Without one its maps carry an "API key required" mark. A key is free for non-commercial use, needs no account and comes by email from carto.com/basemaps/apikey. Paste it here to try it; it stays in this browser only.<input id="ckey" placeholder="CARTO key (optional)" autocomplete="off" spellcheck="false" aria-label="CARTO key"></div>
+<div id="load">Loading listings…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script>
+{
+const MBX="pk.eyJ1IjoiY2hhZC1jb25uZWxsIiwiYSI6ImNteGdrNWZyeDA1dW8zMG9kNDZ5c2xneXAifQ.qD_5RDf72z7uBKsmJGrmQw";
+const OSM='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let CKEY=store.get("cartoKey")||"";
+
+const G={
+ water:'<path d="M3 9.5c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M3 15c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+ spring:'<path d="M12 2.8c3.3 4.2 6.2 7.6 6.2 11.2a6.2 6.2 0 0 1-12.4 0c0-3.6 2.9-7 6.2-11.2z" fill="currentColor"/><path d="M9.3 14.6a2.8 2.8 0 0 0 2.7 2.8" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round"/>',
+ trail:'<circle cx="6" cy="16" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="18" cy="16" r="3.6" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M6 16l4.2-7h6M10.2 9l2.6 7M15 9l3 7M13.5 6h3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+ forest:'<path d="M12 2.5l5.2 7.2h-3l4.3 6.3H5.5l4.3-6.3h-3z" fill="currentColor"/><path d="M12 15.5V21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+ sky:'<path d="M16.2 3.6a8 8 0 1 0 4.4 12.3 6.6 6.6 0 0 1-4.4-12.3z" fill="currentColor"/><path d="M6.5 3.2l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z" fill="currentColor"/>',
+ ocean:'<path d="M2.5 17c2.4 0 2.6-1.8 5-1.8s2.6 1.8 5 1.8 2.6-1.8 5-1.8 2.6 1.8 4 1.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 12.5c1.6-5.6 9.4-7.4 12.6-2.2-2.4-.9-4.9.2-5.2 2.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+ land:'<path d="M2.5 19.5l6.2-10.2 4 6.3 2.4-3.6 6.4 7.5z" fill="currentColor"/><circle cx="17.5" cy="6" r="2.2" fill="currentColor"/>',
+ check:'<path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#0c1315" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>'
+};
+const svg=(k)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${G[k]}</svg>`;
+const NAME={water:"Water",spring:"Springs",trail:"Trails",forest:"Forest",sky:"Dark sky",ocean:"Ocean",land:"Landscape"};
+const COL={water:"#2fe0e3",spring:"#4d9bff",trail:"#6d7b80",forest:"#4fb35e",sky:"#9b7cff",ocean:"#22b8d8",land:"#c88a52"};
+const SURFC={paved:"#6f9bff",gravel:"#e0a040",mtb:"#5cc46c",other:"#8d9a98"};
+const TIERC={pristine:"#2fe0e3",clear:"#3aa6a8",wild:"#2a6e70"};
+const ORDER=["water","spring","ocean","forest","sky","land","trail"];
+const prim=l=>ORDER.find(c=>l.cats.includes(c))||"trail";
+const mkHTML=(c,tier,fr,sel)=>`<div class="mk ${c} ${tier||""}${sel?" sel":""}">${svg(c)}${fr?`<span class="ck">${svg("check")}</span>`:""}</div>`;
+const money=p=>p>=1e6?"$"+(p/1e6).toFixed(p%1e6?2:0).replace(/0$/,"")+"M":"$"+Math.round(p/1e3)+"k";
+const pillHTML=(l,sel)=>{const c=prim(l),bg=c==="water"?TIERC[l.wt]||COL.water:COL[c],fg=c==="water"&&l.wt==="pristine"?"#04292a":"#fff";
+  return `<span class="pill${l.fr?" fr":""}${sel?" sel":""}"><i style="background:${bg};color:${fg}">${svg(c)}</i>${money(l.p)}</span>`};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+const carto=(style)=>L.tileLayer(`https://basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png${CKEY?`?key=${encodeURIComponent(CKEY)}`:""}`,{maxZoom:20,attribution:`${OSM}, © <a href="https://carto.com/attributions">CARTO</a>`});
+const cartoLabels=(style)=>L.tileLayer(`https://basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png${CKEY?`?key=${encodeURIComponent(CKEY)}`:""}`,{maxZoom:20,pane:"labels"});
+const mbx=(id)=>L.tileLayer(`https://api.mapbox.com/styles/v1/mapbox/${id}/tiles/512/{z}/{x}/{y}@2x?access_token=${MBX}`,{tileSize:512,zoomOffset:-1,maxZoom:20,attribution:'© <a href="https://www.mapbox.com/about/maps/">Mapbox</a> '+OSM});
+const esriSat=()=>L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Imagery: Esri, Maxar, Earthstar Geographics"});
+const esriRef=()=>L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,pane:"labels",opacity:.9});
+const BASES=[
+ {id:"carto-dark",name:"CARTO Dark Matter",dark:1,make:()=>[carto("dark_nolabels"),cartoLabels("dark_only_labels")]},
+ {id:"mapbox-dark",name:"Mapbox Dark",dark:1,make:()=>[mbx("dark-v11")]},
+ {id:"carto-voyager",name:"CARTO Voyager",make:()=>[carto("rastertiles/voyager_nolabels"),cartoLabels("rastertiles/voyager_only_labels")]},
+ {id:"carto-positron",name:"CARTO Positron",make:()=>[carto("light_nolabels"),cartoLabels("light_only_labels")]},
+ {id:"sat",name:"Satellite",dark:1,make:()=>[esriSat(),esriRef()]},
+ {id:"sat-dim",name:"Satellite, dimmed",dark:1,dim:1,make:()=>[esriSat(),cartoLabels("dark_only_labels")]},
+ {id:"mapbox-sat",name:"Mapbox satellite",dark:1,make:()=>[mbx("satellite-streets-v12")]},
+ {id:"osm",name:"Streets (today)",make:()=>[L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:OSM})]},
+ {id:"topo",name:"USGS Topo",make:()=>[L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:16,maxZoom:19,attribution:"USGS The National Map"})]}
+];
+const COMPARE=["carto-dark","mapbox-dark","sat-dim","carto-voyager"];
+
+// key
+const keyRows=[
+ ["h","Each home is one marker"],
+ ...["water","spring","trail","forest","sky","ocean","land"].map(c=>["r",mkHTML(c,c==="water"?"pristine":"",false),NAME[c],c==="water"?"colour shows clarity, below":""]),
+ ["h","Water clarity"],
+ ["r",mkHTML("water","pristine"),"Pristine","measured lakes 20 ft+, rivers under 1.5 NTU"],
+ ["r",mkHTML("water","clear"),"Clear","lakes 15–20 ft, rivers to 3 NTU, Great Lakes"],
+ ["r",mkHTML("water","wild"),"Wild","blue by satellite, alpine, unnamed"],
+ ["r",mkHTML("water","pristine",true),"Frontage confirmed","the lot reaches the water"],
+ ["h","Zoomed in, markers carry the price"],
+ ["r",pillHTML({cats:["water"],wt:"pristine",fr:true,p:739000}).replace('class="pill','style="position:static;transform:none" class="pill'),"Price tag","the white dot means frontage ✓"],
+ ["r",`<div class="cl" style="--ring:#2fe0e3;width:30px;height:30px;font-size:11px">24</div>`,"Group","24 homes here; ring shows the most common kind"],
+ ["h","Lines and places"],
+ ["r",'<span class="line" style="border-color:var(--paved)"></span>',"Paved trail",""],
+ ["r",'<span class="line" style="border-color:var(--gravel)"></span>',"Gravel trail",""],
+ ["r",'<span class="line dash" style="border-color:var(--mtb)"></span>',"Mountain bike trail",""],
+ ["r",'<span class="line" style="border-color:var(--other);opacity:.8"></span>',"Trail, surface not recorded",""],
+ ["r",'<span class="sp"></span>',"Spring",""],
+ ["r",'<span style="width:28px;height:16px;border-radius:5px;background:rgba(47,224,227,.35);border:1.5px solid #2fe0e3"></span>',"Ranked clear water","a lake, river or spring that made the list"]
+];
+document.getElementById("keybody").innerHTML=keyRows.map(r=>r[0]==="h"?`<h2>${r[1]}</h2>`:`<div class="row"><span class="sw">${r[1]}</span><span>${r[2]}${r[3]?`<br><small>${r[3]}</small>`:""}</span></div>`).join("");
+const keyEl=document.getElementById("key"),keyBtn=document.getElementById("keybtn");
+document.getElementById("keyx").onclick=()=>{keyEl.style.display="none";keyEl.classList.remove("open");keyBtn.style.display="block";keyBtn.setAttribute("aria-expanded","false")};
+keyBtn.onclick=()=>{const o=keyEl.style.display!=="none"&&(keyEl.classList.contains("open")||innerWidth>760);if(o){keyEl.style.display="none";keyEl.classList.remove("open")}else{keyEl.style.display="block";keyEl.classList.add("open")}keyBtn.setAttribute("aria-expanded",String(!o))};
+document.getElementById("notex").onclick=()=>document.getElementById("note").remove();
+const ck=document.getElementById("ckey"); ck.value=CKEY;
+ck.addEventListener("change",()=>{CKEY=ck.value.trim();store.set("cartoKey",CKEY);build()});
+
+// state
+let DATA=null, view={center:null,zoom:null}, maps=[], sel=null;
+let compare=false, baseId=store.get("mapLook")||"carto-dark";
+const basesEl=document.getElementById("bases");
+basesEl.innerHTML=BASES.map(b=>`<button class="seg" data-b="${b.id}" aria-pressed="${b.id===baseId}">${b.name}</button>`).join("");
+basesEl.addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(!b)return;baseId=b.dataset.b;store.set("mapLook",baseId);compare=false;build()});
+const cmp=document.getElementById("cmp");
+cmp.onclick=()=>{compare=!compare;build()};
+
+const areaEl=document.getElementById("area");
+fetch("data/index.json").then(r=>r.json()).then(ix=>{
+  areaEl.innerHTML=ix.map(a=>`<option value="${esc(a.id)}">${esc(a.name)}</option>`).join("");
+  const h=location.hash.slice(1); if(ix.some(a=>a.id===h))areaEl.value=h;
+  loadArea(areaEl.value)});
+areaEl.onchange=()=>{location.hash=areaEl.value;loadArea(areaEl.value)};
+
+function loadArea(id){
+  document.getElementById("load").style.display="block";
+  fetch(`data/${id}.json`).then(r=>r.json()).then(d=>{DATA=d;view={center:d.center,zoom:d.zoom};sel=null;document.getElementById("load").style.display="none";build()})
+   .catch(()=>{document.getElementById("load").textContent="Couldn't load this area."})}
+
+function popup(l){
+  const f=[l.bd&&l.bd+" bd",l.ba&&l.ba+" ba",l.sf&&l.sf.toLocaleString()+" sq ft",l.ac&&(+l.ac).toLocaleString()+" ac"].filter(Boolean).join(" · ");
+  const tags=l.cats.map(c=>`<span style="color:${c==="water"?TIERC[l.wt]||COL.water:COL[c]}">${NAME[c]}${c==="water"&&l.wt?" · "+l.wt:""}</span>`).join("")+(l.fr?'<span style="color:#fff">Frontage ✓</span>':"");
+  return `<div class="pp"><div class="pr">$${(+l.p).toLocaleString()}</div><div class="f">${esc(f||(l.k==="l"?"Land":""))}</div><div class="ad">${esc(l.a)}, ${esc(l.c)}, ${esc(l.st)}</div>${l.wtxt?`<div class="w">${esc(l.wtxt)}</div>`:""}<div class="tg">${tags}</div><a href="https://www.redfin.com${esc(l.u)}" target="_blank" rel="noopener">Open on Redfin</a></div>`}
+
+function addData(m,dark){
+  const d=DATA;
+  d.waters.forEach(w=>{const st={color:"#2fe0e3",weight:1.5,fillColor:"#2fe0e3",fillOpacity:dark?.32:.28,interactive:true};
+    (w.r?L.polygon(w.r,st):L.polyline(w.l,{...st,weight:3})).bindTooltip(esc(w.n)).addTo(m)});
+  const order=["other","paved","gravel","mtb"];
+  order.forEach(s=>(d.trails[s]||[]).forEach(ll=>{
+    L.polyline(ll,{color:dark?"#05090a":"#ffffff",weight:6.5,opacity:dark?.75:.9,interactive:false}).addTo(m);
+    L.polyline(ll,{color:SURFC[s],weight:3.4,opacity:s==="other"?.75:1,dashArray:s==="mtb"?"5 6":null,lineCap:"round"}).bindTooltip({paved:"Paved trail",gravel:"Gravel trail",mtb:"Mountain bike trail",other:"Trail, surface not recorded"}[s],{sticky:true}).addTo(m)}));
+  d.springs.forEach(s=>L.marker([s[0],s[1]],{icon:L.divIcon({className:"",html:'<div class="sp"></div>',iconSize:[12,12]}),keyboard:false}).bindTooltip(esc(s[2])).addTo(m));
+  const grp=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:z=>z<12?46:30,disableClusteringAtZoom:14,spiderfyOnMaxZoom:true,
+    iconCreateFunction:c=>{const ms=c.getAllChildMarkers(),cnt={};ms.forEach(x=>{const k=x.options.kind;cnt[k]=(cnt[k]||0)+1});
+      const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0];const ring=top.startsWith("water")?TIERC[top.split(":")[1]]||COL.water:COL[top];
+      const n=ms.length,s=n<10?34:n<50?40:46;return L.divIcon({className:"",html:`<div class="cl" style="--ring:${ring};width:${s}px;height:${s}px">${n}</div>`,iconSize:[s,s]})}});
+  const markers=d.listings.map(l=>{const c=prim(l);const mk=L.marker([l.lat,l.lon],{kind:c==="water"?"water:"+(l.wt||"clear"):c,title:`$${(+l.p).toLocaleString()}, ${l.a}`,riseOnHover:true});
+    mk.l=l; mk.bindPopup(()=>popup(l),{maxWidth:300}); mk.on("click",()=>{sel=l.id;refreshIcons()}); return mk});
+  grp.addLayers(markers); grp.addTo(m); m._mk=markers;
+  const setIcons=()=>{const z=m.getZoom();markers.forEach(mk=>{const l=mk.l,isSel=sel===l.id;
+    mk.setIcon(z>=13?L.divIcon({className:"",html:pillHTML(l,isSel),iconSize:[0,0]}):L.divIcon({className:"",html:mkHTML(prim(l),l.wt,l.fr,isSel),iconSize:[28,28]}))})};
+  m._setIcons=setIcons; setIcons(); m.on("zoomend",setIcons);
+}
+function refreshIcons(){maps.forEach(m=>m._setIcons&&m._setIcons())}
+
+function build(){
+  if(!DATA)return;
+  maps.forEach(m=>{view={center:m.getCenter(),zoom:m.getZoom()};m.remove()}); maps=[];
+  [...basesEl.children].forEach(b=>b.setAttribute("aria-pressed",String(!compare&&b.dataset.b===baseId)));
+  cmp.setAttribute("aria-pressed",String(compare));
+  const el=document.getElementById("maps"); el.className=compare?"compare":""; el.innerHTML="";
+  const ids=compare?COMPARE:[baseId];
+  ids.forEach((id,i)=>{const b=BASES.find(x=>x.id===id);
+    const w=document.createElement("div");w.className="mapwrap"+(b.dim?" dim":"");w.innerHTML=`<div class="m"></div><div class="tag">${esc(b.name)}</div>`;el.appendChild(w);
+    const m=L.map(w.firstChild,{zoomControl:!compare||i===1,attributionControl:true,preferCanvas:false,zoomSnap:.5}).setView(view.center,view.zoom);
+    if(m.zoomControl)m.zoomControl.setPosition("topright");
+    m.createPane("labels");m.getPane("labels").style.zIndex=450;m.getPane("labels").style.pointerEvents="none";
+    b.make().forEach(t=>t.addTo(m));
+    addData(m,!!b.dark); maps.push(m)});
+  if(maps.length>1){let lock=false;maps.forEach(a=>a.on("move",()=>{if(lock)return;lock=true;maps.forEach(b=>{if(b!==a)b.setView(a.getCenter(),a.getZoom(),{animate:false})});lock=false}))}
+}
+}
+</script>
+</body>
+</html>
