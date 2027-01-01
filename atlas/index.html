@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clearest Water</title>
+<meta name="description" content="Homes on the clearest lakes, rivers and springs, by bike trails, old forest and dark skies.">
+<meta name="theme-color" content="#0c1315">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header id="top">
+  <a class="logo" href="./" aria-label="Clearest Water, home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 12.5c2.3-2 4.7-2 7 0s4.7 2 7 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Clearest Water</span></a>
+  <nav class="views" role="tablist" aria-label="View">
+    <button role="tab" data-view="map" aria-selected="true">Map</button>
+    <button role="tab" data-view="guide" aria-selected="false">Guide</button>
+    <button role="tab" data-view="waters" aria-selected="false">Waters</button>
+  </nav>
+  <label class="search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Town, state, lake, river, spring or trail" autocomplete="off" aria-label="Search"></label>
+  <button id="newtoday" class="newtoday" type="button"><i></i><span>New today</span></button>
+  <button id="saved" class="iconbtn" type="button" aria-label="Saved homes" title="Saved homes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><b id="savedn"></b></button>
+</header>
+
+<div id="bar" role="toolbar" aria-label="Filters">
+  <div id="chips" class="chips"></div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="seg2" role="group" aria-label="Match"><button data-match="any" aria-pressed="true">Any</button><button data-match="all" aria-pressed="false">All</button></div>
+  <button class="fbtn" data-pop="price" id="b-price">Price</button>
+  <button class="fbtn" data-pop="home" id="b-home">Home</button>
+  <button class="fbtn" data-pop="new" id="b-new">New</button>
+  <button class="fbtn" data-pop="more" id="b-more">More</button>
+  <button class="fbtn reset" id="reset" type="button">Reset</button>
+</div>
+
+<main id="main">
+  <section id="v-map" class="view on">
+    <aside id="list" aria-label="Homes">
+      <div class="lhead">
+        <button id="sheetbtn" class="sheetbtn" type="button" aria-label="Show or hide the list"><span></span></button>
+        <div><h1 id="count">Loading homes…</h1><p id="countsub"></p></div>
+        <label class="sort"><span class="sr">Sort</span><select id="sort"><option value="best">Best match</option><option value="new">Newest</option><option value="plo">Price, low to high</option><option value="phi">Price, high to low</option><option value="ac">Most land</option></select></label>
+      </div>
+      <div id="wfilter" class="wfilter" hidden></div>
+      <ol id="cards" class="cards"></ol>
+      <div id="more" class="moreline"></div>
+    </aside>
+    <div id="mapbox">
+      <div id="map" aria-label="Map"></div>
+      <label class="moveck"><input type="checkbox" id="moveck" checked> Search as I move the map</label>
+      <div class="mapbtns">
+        <button id="layersbtn" class="mbtn" type="button" aria-label="Map style and layers" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+        <button id="locbtn" class="mbtn" type="button" aria-label="Show my location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      </div>
+      <div id="layers" class="layers" hidden></div>
+      <div id="legend" class="legend"></div>
+      <div id="route" class="routecard" hidden></div>
+    </div>
+  </section>
+  <section id="v-guide" class="view" aria-label="Field Guide"></section>
+  <section id="v-waters" class="view" aria-label="Waters"></section>
+</main>
+
+<div id="pop" class="pop" role="dialog" aria-modal="false" hidden></div>
+<div id="loading" class="loading"><div class="lbar"><i id="lprog"></i></div><span id="ltext">Loading 24,000+ homes…</span></div>
+
+<script src="../map-config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
