@@ -364,7 +364,8 @@ function select(id,fromMap){
   if(fromMap)open(); else{GRP.zoomToShowLayer(m,()=>{open()})}}
 $("cards").addEventListener("click",e=>{
   if(e.target.closest("a,button"))return; const c=e.target.closest(".card"); if(!c)return;
-  const h=BYID.get(c.dataset.id); if(mobile())$("list").className="peek"; if(MAP.getZoom()<13)MAP.setView([h.la,h.lo],14); select(c.dataset.id,false)});
+  const h=BYID.get(c.dataset.id); if(mobile())$("list").className="peek";
+    addEventListener("resize",()=>{const l=$("list"); if(mobile()&&!l.className)l.className="peek"; if(!mobile())l.className=""; MAP&&MAP.invalidateSize()}); if(MAP.getZoom()<13)MAP.setView([h.la,h.lo],14); select(c.dataset.id,false)});
 $("cards").addEventListener("scroll",()=>{const el=$("cards"); if(el.scrollTop+el.clientHeight>el.scrollHeight-400&&SHOWN<LISTED.length)renderList(false)});
 $("sheetbtn").onclick=()=>{const l=$("list"); l.className=l.classList.contains("peek")?"":l.classList.contains("full")?"peek":"full"};
 document.addEventListener("click",e=>{

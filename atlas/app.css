@@ -239,3 +239,5 @@ a{color:var(--teal)}
 /* dark scrollbars on the Guide rows */
 .rowx{scrollbar-color:#2c3e42 transparent}
 .rowx::-webkit-scrollbar{height:8px}.rowx::-webkit-scrollbar-thumb{background:#2c3e42;border-radius:8px}.rowx::-webkit-scrollbar-track{background:transparent}
+
+@media (max-width:900px){.leaflet-control-zoom{display:none}}
