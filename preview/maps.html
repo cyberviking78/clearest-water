@@ -22,7 +22,7 @@ header>*{pointer-events:auto}
 .brand{display:flex;align-items:center;gap:10px;background:rgba(18,27,30,.94);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:700;font-size:15px}
 .brand small{font-weight:500;color:var(--sub);font-size:12px}
 .box{background:rgba(18,27,30,.94);border:1px solid var(--line);border-radius:14px;padding:5px;display:flex;gap:4px;align-items:center;flex-wrap:wrap}
-#bases{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:thin}
+#bases{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}#bases::-webkit-scrollbar{display:none}
 .box select{background:transparent;border:0;padding:7px 8px;border-radius:10px;min-height:36px}
 .box select option{background:#121b1e}
 .seg{border:0;background:transparent;padding:7px 11px;border-radius:10px;min-height:36px;cursor:pointer;color:#c9d6d4;font-weight:600;font-size:13px;white-space:nowrap}
@@ -216,14 +216,14 @@ function popup(l){
 
 function addData(m,dark){
   const d=DATA;
-  d.waters.forEach(w=>{const st={color:"#2fe0e3",weight:1.5,fillColor:"#2fe0e3",fillOpacity:dark?.32:.28,interactive:true};
+  d.waters.forEach(w=>{const st={color:"#2fe0e3",weight:1.5,fillColor:"#2fe0e3",fillOpacity:dark?.2:.22,interactive:true};
     (w.r?L.polygon(w.r,st):L.polyline(w.l,{...st,weight:3})).bindTooltip(esc(w.n)).addTo(m)});
   const order=["other","paved","gravel","mtb"];
   order.forEach(s=>(d.trails[s]||[]).forEach(ll=>{
     L.polyline(ll,{color:dark?"#05090a":"#ffffff",weight:6.5,opacity:dark?.75:.9,interactive:false}).addTo(m);
     L.polyline(ll,{color:SURFC[s],weight:3.4,opacity:s==="other"?.75:1,dashArray:s==="mtb"?"5 6":null,lineCap:"round"}).bindTooltip({paved:"Paved trail",gravel:"Gravel trail",mtb:"Mountain bike trail",other:"Trail, surface not recorded"}[s],{sticky:true}).addTo(m)}));
   d.springs.forEach(s=>L.marker([s[0],s[1]],{icon:L.divIcon({className:"",html:'<div class="sp"></div>',iconSize:[12,12]}),keyboard:false}).bindTooltip(esc(s[2])).addTo(m));
-  const grp=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:z=>z<12?46:30,disableClusteringAtZoom:14,spiderfyOnMaxZoom:true,
+  const grp=L.markerClusterGroup({showCoverageOnHover:false,maxClusterRadius:z=>z<12?46:z<13?34:70,disableClusteringAtZoom:17,spiderfyOnMaxZoom:true,
     iconCreateFunction:c=>{const ms=c.getAllChildMarkers(),cnt={};ms.forEach(x=>{const k=x.options.kind;cnt[k]=(cnt[k]||0)+1});
       const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0][0];const ring=top.startsWith("water")?TIERC[top.split(":")[1]]||COL.water:COL[top];
       const n=ms.length,s=n<10?34:n<50?40:46;return L.divIcon({className:"",html:`<div class="cl" style="--ring:${ring};width:${s}px;height:${s}px">${n}</div>`,iconSize:[s,s]})}});
