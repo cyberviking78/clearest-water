@@ -338,6 +338,7 @@ function drawMarkers(){
   GRP.clearLayers(); const ms=CUR.map(h=>{const m=marker(h); m.setIcon(iconFor(h,z,h.id===SELID)); return m}); GRP.addLayers(ms); renderLegend()}
 function refreshIcons(){const z=MAP.getZoom(), pill=z>=13; if(pill===ZL)return; ZL=pill; CUR.forEach(h=>{const m=MK.get(h.id); if(m)m.setIcon(iconFor(h,z,h.id===SELID))})}
 function initMap(){
+  setTimeout(()=>{MAP.on("popupopen",()=>$("mapbox").classList.add("popopen")); MAP.on("popupclose",()=>$("mapbox").classList.remove("popopen"))},0);
   MAP=L.map("map",{zoomControl:false,preferCanvas:false,zoomSnap:.5,worldCopyJump:true,minZoom:3,maxZoom:20}).setView(store.get("atlas.view",[39.5,-96,4.5]).slice(0,2),store.get("atlas.view",[39.5,-96,4.5])[2]);
   L.control.zoom({position:"bottomright"}).addTo(MAP);
   MAP.createPane("labels"); MAP.getPane("labels").style.zIndex=450; MAP.getPane("labels").style.pointerEvents="none";
