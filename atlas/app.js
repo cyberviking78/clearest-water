@@ -11,6 +11,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const mobile=()=>matchMedia("(max-width:900px)").matches;
 const mi=m=>m==null?"":m<400?Math.round(m*3.281/10)*10+" ft":(m/1609.344).toFixed(m<16093?1:0)+" mi";
+const dl=m=>m===400?"¼ mi":m===100||m===200?m+" m":mi(m);
 const money=p=>p==null?"":"$"+Math.round(p).toLocaleString();
 const moneyK=p=>p>=1e6?"$"+(p/1e6).toFixed(2).replace(/\.?0+$/,"")+"M":"$"+Math.round(p/1e3)+"k";
 const NAMES={AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming"};
@@ -193,13 +194,13 @@ function chipLabel(s){const t=S.tier[s.k];
   switch(s.k){
    case "water":return `Water ${["","pristine","clear+","any clarity"][t.c]}${t.a===3?", frontage ✓":t.a===2?", on it":""}`;
    case "spring":return t.k===2?"Spring on the lot":"Springs";
-   case "trail":return `Trail within ${mi(t.d)}${t.c===1?", cities":t.c===2?", outside cities":""}`;
+   case "trail":return `Trail within ${dl(t.d)}${t.c===1?", cities":t.c===2?", outside cities":""}`;
    case "forest":return t.d<=400?"Bordering old growth":`Old growth within ${mi(t.d)}${t.rf?" or rainforest":""}`;
    case "sky":return `Sky zone 0${t.z?"–"+SKYN[t.z]:""}${t.q?", "+QW[t.q].toLowerCase()+"+":""}`;
    case "ocean":return "Oceanfront";
    case "land":return `Landscape ${t.m}+`}}
 function chipSub(s){const t=S.tier[s.k];
-  return {water:["","Pristine","Clear+","Any"][t.c],spring:t.k===2?"On the lot":"By water",trail:mi(t.d),forest:t.d<=400?"Bordering":mi(t.d),
+  return {water:["","Pristine","Clear+","Any"][t.c],spring:t.k===2?"On the lot":"By water",trail:dl(t.d),forest:t.d<=400?"Bordering":mi(t.d),
     sky:"0–"+SKYN[t.z],ocean:"",land:t.m+"+"}[s.k]}
 function renderChips(){
   const base=H.filter(baseOK);
@@ -258,7 +259,7 @@ $("pop").addEventListener("click",e=>{
   const b=e.target.closest("button"); if(!b)return; const s=SETS.find(x=>x.k===POP);
   if(b.dataset.k!=null){const k=b.dataset.k, v=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;
     if(s){S.tier[POP][k]=v; S.on[POP]=true} else S[k]=v;
-    apply(); $("pop").innerHTML=popHTML(POP); return}
+    apply(); $("pop").innerHTML=popHTML(POP); const nb=document.querySelector(`[data-set="${POP}"]`); if(nb)POPBTN=nb; return}
   const a=b.dataset.act;
   if(a==="toggle"){if(s)S.on[POP]=false; apply(); closePop()}
   if(a==="on"){if(s)S.on[POP]=true; apply(); closePop()}
@@ -271,7 +272,7 @@ $("pop").addEventListener("change",e=>{const t=e.target;
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("pop").hidden)closePop()});
 document.addEventListener("pointerdown",e=>{if(!$("pop").hidden&&!e.target.closest("#pop")&&!e.target.closest("[data-pop],[data-set]"))closePop()});
 $("bar").addEventListener("click",e=>{
-  const c=e.target.closest("[data-set]"); if(c){const k=c.dataset.set; if(!S.on[k]&&!mobile()){S.on[k]=true; WF=null; apply()} openPop(k,c); return}
+  const c=e.target.closest("[data-set]"); if(c){const k=c.dataset.set; if(!S.on[k]&&!mobile()){S.on[k]=true; WF=null; apply()} openPop(k,document.querySelector(`[data-set="${k}"]`)||c); return}
   const m=e.target.closest("[data-match]"); if(m){S.match=m.dataset.match; apply(); return}
   const p=e.target.closest("[data-pop]"); if(p){openPop(p.dataset.pop,p); return}
   if(e.target.closest("#reset")){const keep={base:S.base,ov:S.ov,view:S.view,move:S.move};S=Object.assign(JSON.parse(JSON.stringify(DEF)),keep);WF=null;SAVEDONLY=false;$("q").value="";Q="";QST="";apply()}});
@@ -285,7 +286,7 @@ $("q").addEventListener("input",()=>{clearTimeout(qT); qT=setTimeout(()=>{
   apply(); if(Q&&!QST&&CUR.length&&CUR.length<800&&MAP)fitHomes(CUR)},250)});
 
 /* ---------- apply ---------- */
-function apply(){save(); compute(); renderChips(); if(MAP)drawMarkers(); updateList(); if(S.view==="guide")renderGuide(); $("sort").value=S.sort;
+function apply(){save(); compute(); renderChips(); if(MAP)drawMarkers(); if(MAP&&Q&&CUR.length&&CUR.length<3000&&S.move&&!CUR.some(h=>MAP.getBounds().contains([h.la,h.lo])))fitHomes(CUR); updateList(); if(S.view==="guide")renderGuide(); $("sort").value=S.sort;
   const wf=$("wfilter"); if(WF){wf.hidden=false; wf.innerHTML=`On ${esc(WF.n)}, ${esc(NAMES[WF.st]||WF.st)} <button aria-label="Clear">×</button>`} else wf.hidden=true}
 $("wfilter").addEventListener("click",e=>{if(e.target.closest("button")){WF=null;apply()}});
 
@@ -400,8 +401,8 @@ function drawOverlays(force){
 let RT=null, TP=null, RL=null;
 const getJSON=(u)=>fetch(u).then(r=>r.ok?r.json():{}).catch(()=>({}));
 function lenOf(cs){let m=0;for(let i=1;i<cs.length;i++){const a=cs[i-1],b=cs[i],k=Math.cos((a[1]+b[1])/2*Math.PI/180)*111320;m+=Math.hypot((a[0]-b[0])*k,(a[1]-b[1])*110540)}return m}
-function routeCard(html){const c=$("route"); c.innerHTML=`<button class="x" aria-label="Close">×</button>${html}`; c.hidden=false}
-$("route").addEventListener("click",e=>{if(e.target.closest(".x")){$("route").hidden=true; if(RL){MAP.removeLayer(RL);RL=null}}
+function routeCard(html){const c=$("route"); c.innerHTML=`<button class="x" aria-label="Close">×</button>${html}`; c.hidden=false; $("legend").style.visibility="hidden"}
+$("route").addEventListener("click",e=>{if(e.target.closest(".x")){$("route").hidden=true; $("legend").style.visibility=""; if(RL){MAP.removeLayer(RL);RL=null}}
   const o=e.target.closest("[data-other]"); if(o)paddle(o.dataset.pid,o.dataset.other)});
 function showMapView(){if(S.view!=="map")setView("map"); if(mobile())$("list").className="peek"}
 async function paddle(pid,which){
