@@ -396,16 +396,23 @@ let OVKEY="";
    tile is painted from a coarse grid and smoothed, so zone edges blur the way sky brightness does. */
 let SKYURL="", SKYG=null, SKYL=null;
 const skyOn=()=>S.ov.sky&&S.base==="dark"&&!!SKYURL;
-const SKYC=[[130,95,255,.40],[125,98,255,.36],[120,102,255,.32],[108,112,255,.26],[98,120,250,.20],[90,128,235,.12],[86,130,225,.06],
-  [0,0,0,0],[0,0,0,0],[255,176,70,.06],[255,170,64,.10],[255,160,58,.14],[255,150,52,.18],[255,140,48,.22],[255,132,44,.26],[0,0,0,0]];
+const SKYC=[[132,96,255,.30],[127,99,255,.27],[122,103,255,.24],[110,112,255,.19],[100,120,250,.14],[92,128,236,.08],[88,130,226,.04],
+  [0,0,0,0],[0,0,0,0],[255,176,70,.05],[255,170,64,.08],[255,160,58,.11],[255,150,52,.14],[255,140,48,.17],[255,132,44,.20],[0,0,0,0]];
 function skyData(){
   if(!SKYG)SKYG=fetch(SKYURL).then(r=>r.json()).then(async d=>{const o={};
     for(const [k,g] of Object.entries(d)){const bin=atob(g.b), u=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
       o[k]=Object.assign({},g,{z:new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer())})}
     return o}).catch(()=>null);
   return SKYG}
-function skyZone(D,lat,lon){for(const g of Object.values(D)){const c=Math.floor((lon-g.w)*g.res), r=Math.floor((g.n-lat)*g.res);
-  if(c>=0&&r>=0&&c<g.cols&&r<g.rows){const z=g.z[r*g.cols+c]; if(z!==15)return z}} return 15}
+function skyGrid(D,lat,lon){for(const g of Object.values(D)){const c=(lon-g.w)*g.res, r=(g.n-lat)*g.res;
+  if(c>=0&&r>=0&&c<g.cols&&r<g.rows)return g} return null}
+// bilinear blend of the four nearest cells' colours, so the wash is a smooth gradient rather than grid squares
+function skyRGBA(g,lat,lon,out){const c=(lon-g.w)*g.res-.5, r=(g.n-lat)*g.res-.5, c0=Math.floor(c), r0=Math.floor(r), fx=c-c0, fy=r-r0;
+  let R=0,G=0,B=0,A=0;
+  for(let j=0;j<2;j++)for(let i=0;i<2;i++){const cc=Math.min(g.cols-1,Math.max(0,c0+i)), rr=Math.min(g.rows-1,Math.max(0,r0+j));
+    const k=SKYC[g.z[rr*g.cols+cc]], w=(i?fx:1-fx)*(j?fy:1-fy)*k[3]; R+=k[0]*w; G+=k[1]*w; B+=k[2]*w; A+=w}
+  if(A>0){out[0]=R/A;out[1]=G/A;out[2]=B/A} out[3]=A*255}
+const skyFade=z=>z<=6?1:z>=13?.45:1-(z-6)*.55/7;
 function drawSky(){
   if(!MAP)return;
   if(!skyOn()){if(SKYL){MAP.removeLayer(SKYL);SKYL=null} return}
@@ -413,14 +420,15 @@ function drawSky(){
   if(!MAP.getPane("sky")){const p=MAP.createPane("sky"); p.style.zIndex=350; p.style.pointerEvents="none"}
   skyData().then(D=>{if(!D||!skyOn()||SKYL)return;
     const Sky=L.GridLayer.extend({createTile(co){
-      const N=64, t=document.createElement("canvas"); t.width=t.height=256;
+      const N=co.z>=9?128:64, t=document.createElement("canvas"); t.width=t.height=256;
       const sm=document.createElement("canvas"); sm.width=sm.height=N; const cx=sm.getContext("2d"), im=cx.createImageData(N,N);
       const n=2**co.z, lon=x=>(co.x+x/N)/n*360-180, lat=y=>{const m=Math.PI*(1-2*(co.y+y/N)/n); return Math.atan(Math.sinh(m))*180/Math.PI};
-      for(let y=0;y<N;y++){const la=lat(y+.5); for(let x=0;x<N;x++){const c=SKYC[skyZone(D,la,lon(x+.5))], i=(y*N+x)*4;
-        im.data[i]=c[0];im.data[i+1]=c[1];im.data[i+2]=c[2];im.data[i+3]=Math.round(c[3]*255)}}
+      const px=[0,0,0,0], f=skyFade(co.z);
+      for(let y=0;y<N;y++){const la=lat(y+.5); for(let x=0;x<N;x++){const lo=lon(x+.5), g=skyGrid(D,la,lo); if(!g)continue; skyRGBA(g,la,lo,px); const i=(y*N+x)*4;
+        im.data[i]=px[0];im.data[i+1]=px[1];im.data[i+2]=px[2];im.data[i+3]=Math.round(px[3]*f)}}
       cx.putImageData(im,0,0); const tc=t.getContext("2d"); tc.imageSmoothingEnabled=true; tc.imageSmoothingQuality="high"; tc.drawImage(sm,0,0,256,256);
       return t}});
-    SKYL=new Sky({pane:"sky",minZoom:3,maxNativeZoom:11,maxZoom:20,opacity:1,attribution:'Sky: <a href="https://djlorenz.github.io/astronomy/lp/" target="_blank" rel="noopener">Light Pollution Atlas 2025, D. Lorenz</a>'}).addTo(MAP);
+    SKYL=new Sky({pane:"sky",minZoom:3,maxNativeZoom:12,maxZoom:20,opacity:1,attribution:'Sky: <a href="https://djlorenz.github.io/astronomy/lp/" target="_blank" rel="noopener">Light Pollution Atlas 2025, D. Lorenz</a>'}).addTo(MAP);
     renderLegend()})}
 function drawOverlays(force){
   if(!MAP)return; const z=MAP.getZoom(), b=MAP.getBounds();
