@@ -109,6 +109,7 @@ header>*{pointer-events:auto}
 <div id="note"><button class="x" id="notex" aria-label="Close">×</button><b>CARTO needs a free key.</b> Without one its maps carry an "API key required" mark. A key is free for non-commercial use, needs no account and comes by email from carto.com/basemaps/apikey. Paste it here to try it; it stays in this browser only.<input id="ckey" placeholder="CARTO key (optional)" autocomplete="off" spellcheck="false" aria-label="CARTO key"></div>
 <div id="load">Loading listings…</div>
 
+<script src="../map-config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.min.js"></script>
 <script>
@@ -116,7 +117,7 @@ header>*{pointer-events:auto}
 const MBX="pk.eyJ1IjoiY2hhZC1jb25uZWxsIiwiYSI6ImNteGdrNWZyeDA1dW8zMG9kNDZ5c2xneXAifQ.qD_5RDf72z7uBKsmJGrmQw";
 const OSM='© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-let CKEY=store.get("cartoKey")||"";
+let CKEY=store.get("cartoKey")||((window.MAP_CONFIG||{}).cartoKey||"");
 
 const G={
  water:'<path d="M3 9.5c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0M3 15c2-1.8 4-1.8 6 0s4 1.8 6 0 4-1.8 6 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
@@ -149,6 +150,9 @@ const esriRef=()=>L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/servi
 const BASES=[
  {id:"carto-dark",name:"CARTO Dark Matter",dark:1,make:()=>[carto("dark_nolabels"),cartoLabels("dark_only_labels")]},
  {id:"mapbox-dark",name:"Mapbox Dark",dark:1,make:()=>[mbx("dark-v11")]},
+ {id:"mapbox-light",name:"Mapbox Light",make:()=>[mbx("light-v11")]},
+ {id:"mapbox-streets",name:"Mapbox Streets",make:()=>[mbx("streets-v12")]},
+ {id:"mapbox-outdoors",name:"Mapbox Outdoors",make:()=>[mbx("outdoors-v12")]},
  {id:"carto-voyager",name:"CARTO Voyager",make:()=>[carto("rastertiles/voyager_nolabels"),cartoLabels("rastertiles/voyager_only_labels")]},
  {id:"carto-positron",name:"CARTO Positron",make:()=>[carto("light_nolabels"),cartoLabels("light_only_labels")]},
  {id:"sat",name:"Satellite",dark:1,sat:1,make:()=>[esriSat(),esriRef()]},
@@ -157,7 +161,7 @@ const BASES=[
  {id:"osm",name:"Streets (today)",make:()=>[L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:OSM})]},
  {id:"topo",name:"USGS Topo",make:()=>[L.tileLayer("https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}",{maxNativeZoom:16,maxZoom:19,attribution:"USGS The National Map"})]}
 ];
-const COMPARE=["mapbox-dark","carto-dark","sat-dim","carto-voyager"];
+const COMPARE=["carto-dark","mapbox-dark","carto-voyager","mapbox-light"];
 
 // key
 const keyRows=[
@@ -184,7 +188,7 @@ const keyEl=document.getElementById("key"),keyBtn=document.getElementById("keybt
 document.getElementById("keyx").onclick=()=>{keyEl.style.display="none";keyEl.classList.remove("open");keyBtn.style.display="block";keyBtn.setAttribute("aria-expanded","false")};
 keyBtn.onclick=()=>{const o=keyEl.style.display!=="none"&&(keyEl.classList.contains("open")||innerWidth>760);if(o){keyEl.style.display="none";keyEl.classList.remove("open")}else{keyEl.style.display="block";keyEl.classList.add("open")}keyBtn.setAttribute("aria-expanded",String(!o))};
 document.getElementById("notex").onclick=()=>document.getElementById("note").remove();
-const ck=document.getElementById("ckey"); ck.value=CKEY;
+const ck=document.getElementById("ckey"); ck.value=CKEY; if(CKEY)document.getElementById("note").remove();
 ck.addEventListener("change",()=>{CKEY=ck.value.trim();store.set("cartoKey",CKEY);build()});
 
 // state
