@@ -61,6 +61,7 @@ const SAVED=new Set(store.get("atlas.saved",[]));
 const save=()=>store.set("atlas.state",S);
 
 /* ---------- data ---------- */
+const ROOT=new URL("..",document.currentScript?document.currentScript.src:location.href).href;   // the site root: app.js lives in atlas/
 let H=[], BYID=new Map(), DATE="", TRAILS=[], WAT=[], STB={};
 async function fetchJSON(url,onp){
   const r=await fetch(url); if(!r.ok)throw new Error(url+" "+r.status);
@@ -309,7 +310,7 @@ function setBase(id){
   BASE.forEach(l=>l.addTo(MAP)); drawOverlays(true); drawSky(); renderLayers()}
 function renderLayers(){
   $("layers").innerHTML=`<h3>Map</h3><div class="bases">${Object.entries(BASES).map(([k,b])=>`<button data-base="${k}" aria-pressed="${k===S.base}">${b.name}</button>`).join("")}</div>
-   <h3>Show</h3><label><input type="checkbox" data-ov="tr"${S.ov.tr?" checked":""}> Bike trails, by surface</label><label><input type="checkbox" data-ov="wt"${S.ov.wt?" checked":""}> Ranked clear water</label><label><input type="checkbox" data-ov="sp"${S.ov.sp?" checked":""}> Springs</label><label title="${S.base==="dark"?"":"Shown on the dark map only"}"${S.base==="dark"?"":' class="off"'}><input type="checkbox" data-ov="sky"${S.ov.sky?" checked":""}${S.base==="dark"?"":" disabled"}> Dark sky shading${S.base==="dark"?"":" <small>(dark map)</small>"}</label>`;
+   <h3>Show</h3><label><input type="checkbox" data-ov="tr"${S.ov.tr?" checked":""}> Bike trails, by surface</label><label><input type="checkbox" data-ov="wt"${S.ov.wt?" checked":""}> Ranked clear water</label><label><input type="checkbox" data-ov="sp"${S.ov.sp?" checked":""}> Springs</label><label title="${S.base==="dark"?"":"Shown on the dark map only"}"${S.base==="dark"?"":' class="off"'}><input type="checkbox" data-ov="sky"${S.ov.sky?" checked":""}${S.base==="dark"?"":" disabled"}> Dark sky shading${S.base==="dark"?"":" <small>(dark map)</small>"}</label><a class="classic" href="${ROOT}s/classic.html">Classic site, with the old tabs →</a>`;
   renderLegend()}
 function renderLegend(){
   const act=activeSets(), rows=[];
@@ -382,7 +383,7 @@ document.addEventListener("click",e=>{
 const STC={}, STL={};
 function dec(a,sc){const o=new Array(a.length/2);let x=0,y=0;for(let i=0,j=0;i<a.length;i+=2,j++){x+=a[i];y+=a[i+1];o[j]=[y/sc,x/sc]}return o}
 function loadState(st){if(STC[st])return STC[st];
-  STC[st]=fetch(`../map/st/${st}.json`).then(r=>r.ok?r.json():null).then(d=>{if(!d)return null;
+  STC[st]=fetch(`${ROOT}map/st/${st}.json`).then(r=>r.ok?r.json():null).then(d=>{if(!d)return null;
     const o={tr:[],wt:[],hd:d.hd||[]};
     (d.tr||[]).forEach(([tid,ty,seg,e])=>o.tr.push([ty,dec(e,1e5)]));
     (d.wt||[]).forEach(([grp,wi,kind,nm,ps,ls])=>{(ps||[]).forEach(p=>o.wt.push([nm,p.map(r=>dec(r,1e5))]))});
@@ -454,7 +455,7 @@ $("route").addEventListener("click",e=>{if(e.target.closest(".x")){$("route").hi
 function showMapView(){if(S.view!=="map")setView("map"); if(mobile())$("list").className="peek"}
 async function paddle(pid,which){
   const h=BYID.get(pid); if(!h)return; showMapView(); MAP.closePopup();
-  if(!RT)RT=await getJSON("../pipeline/frontage/routes.json");
+  if(!RT)RT=await getJSON(ROOT+"pipeline/frontage/routes.json");
   const all=RT[pid]||{}, names=Object.keys(all); const nm=which||h.s[1]||names[0], cs=all[nm];
   if(RL){MAP.removeLayer(RL);RL=null}
   if(!cs){routeCard(`<h4>${esc(h.s[1])}</h4><p>The route by water isn't mapped for this home yet.</p>`);return}
@@ -468,7 +469,7 @@ async function paddle(pid,which){
   routeCard(`<h4>Paddle to ${esc(nm)}</h4><p>${mi(d)} by water${up?` · ${mi(up)} of it against the current`:""}.</p><p style="color:var(--sub)">Along USGS mapped streams and rivers. Small spring runs and canals can be missing, so check the satellite view.</p>${others.length?`<p>Also by water: ${others.map(n=>`<a href="#" data-pid="${pid}" data-other="${esc(n)}">${esc(n)}</a> (${mi(lenOf(all[n]))})`).join(", ")}</p>`:""}`)}
 async function ride(pid){
   const h=BYID.get(pid); if(!h)return; showMapView(); MAP.closePopup();
-  if(!TP)TP=await getJSON("../pipeline/frontage/trailpts.json");
+  if(!TP)TP=await getJSON(ROOT+"pipeline/frontage/trailpts.json");
   const t=TP[pid]; if(RL){MAP.removeLayer(RL);RL=null}
   const gurl=t?`https://www.google.com/maps/dir/?api=1&origin=${h.la},${h.lo}&destination=${t[1]},${t[0]}&travelmode=bicycling`:"";
   if(!t){routeCard(`<h4>Ride to the trail</h4><p>The nearest trail point isn't recorded for this home yet.</p>`);return}
@@ -507,7 +508,7 @@ const COLLS=[
 function renderGuide(){
   const base=H.filter(h=>{const sv=S.newd;return baseOK(h)});
   const el=$("v-guide");
-  el.innerHTML=`<div class="gwrap"><div class="ghero"><h2>A house on water you can see the bottom of.</h2><p>${H.length.toLocaleString()} homes, sorted by what's outside. Filters for price, home and More apply here too.</p></div>
+  el.innerHTML=`<div class="gwrap"><div class="ghero"><h2>A house on water you can see the bottom of.</h2><p>${H.length.toLocaleString()} homes, sorted by what's outside. Filters for price, home and More apply here too. The <a class="classic" href="${ROOT}s/classic.html">classic site</a> keeps the old tabs.</p></div>
    ${COLLS.map(c=>{let L_=base.filter(c.test); if(c.sort)L_.sort(c.sort); else{const act=SETS.filter(s=>c.preset.on&&c.preset.on[s.k]); L_.forEach(h=>h._g=score(h,act.length?act:SETS)); L_.sort((a,b)=>b._g-a._g)}
      return `<section class="coll"><div class="chead"><h3>${c.t}</h3><span>${L_.length.toLocaleString()} · ${c.s}</span>${L_.length?`<button data-coll="${c.id}">See all on the map →</button>`:""}</div>
      ${L_.length?`<div class="rowx">${L_.slice(0,14).map(h=>`<article class="gcard" data-gid="${h.id}"><div class="ph"><img loading="lazy" alt="" src="${thumb(h,480,300)}" onerror="this.remove()">${mkHTML(iconKey(h,primary(h,SETS.filter(s=>c.preset.on&&c.preset.on[s.k]))),h.w&&h.w[1]===3)}</div><div class="cb"><div class="pr"><b>${money(h.p)}</b>${h.nw?'<span class="nwb">New</span>':""}<button class="sv" data-save="${h.id}" aria-pressed="${SAVED.has(h.id)}" aria-label="Save">${svg("heart")}</button></div><div class="fx">${facts(h)}</div><div class="ad">${esc(h.c)}, ${esc(h.st)}</div><div class="why">${c.why(h)}</div></div></article>`).join("")}</div>`:`<div class="gempty">None with the current price, home and More filters.</div>`}</section>`}).join("")}</div>`}
@@ -542,11 +543,11 @@ function afterShow(f){setTimeout(()=>{MAP.invalidateSize(); f()},80)}
 /* ---------- start ---------- */
 (async function start(){
   try{
-    const m=await fetch("../s/atlas/meta.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
-    const B=encodeURIComponent(m.built||Date.now()); SKYURL=m.sky?`../s/${m.sky}`:"";   // a new daily build gets new URLs, so no browser keeps yesterday's data
-    const d=await fetchJSON(`../s/atlas/homes.json?b=${B}`,n=>{$("lprog").style.width=Math.min(100,n/72000)+"%"; $("ltext").textContent=`Loading homes… ${(n/1e6).toFixed(1)} MB`});
+    const m=await fetch(ROOT+"s/atlas/meta.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+    const B=encodeURIComponent(m.built||Date.now()); SKYURL=m.sky?`${ROOT}s/${m.sky}`:"";   // a new daily build gets new URLs, so no browser keeps yesterday's data
+    const d=await fetchJSON(`${ROOT}s/atlas/homes.json?b=${B}`,n=>{$("lprog").style.width=Math.min(100,n/72000)+"%"; $("ltext").textContent=`Loading homes… ${(n/1e6).toFixed(1)} MB`});
     decode(d);
-    getJSON(`../s/atlas/waters.json?b=${B}`).then(w=>{WAT=w.rows||[]; if(S.view==="waters")renderWaters()});
+    getJSON(`${ROOT}s/atlas/waters.json?b=${B}`).then(w=>{WAT=w.rows||[]; if(S.view==="waters")renderWaters()});
     initMap(); drawSky(); if(!mobile()&&S.listMin)setListMin(true); $("sort").value=S.sort; apply(); setView(S.view||"map");
     if(mobile())$("list").className="peek";
     $("loading").remove();

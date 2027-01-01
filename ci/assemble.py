@@ -45,6 +45,10 @@ if "#mapwrap.max{" not in h:
     subprocess.run([sys.executable, os.path.join(PL, "fixes", "restore_css.py"), PAGE], check=True); h = open(PAGE).read()
 out["checks"] = {k: (k in h) for k in ("#mapwrap.max{", 'id="geosky"', "How the wild lake search works", "found through LakeQuality")}
 subprocess.run([sys.executable, os.path.join(PL, "mapbuild", "make_site.py"), PAGE, REPO], check=True)
+# the Atlas is the home page (Jan 2027): the classic page just written as index.html moves to s/classic.html. If this
+# fails, index.html stays the classic page and the refresh goes on.
+r = subprocess.run([sys.executable, os.path.join(PL, "atlas", "home.py")], capture_output=True, text=True)
+out["home"] = {"ok": r.returncode == 0, "last": (r.stdout.strip().splitlines() or [r.stderr.strip()[-300:]])[-1]}
 # Google Earth / My Maps files, published with the site under export/ (a failure here doesn't stop the refresh)
 r = subprocess.run([sys.executable, os.path.join(PL, "export", "make_kml.py"), PAGE, os.path.join(REPO, "export")], capture_output=True, text=True)
 out["maps export"] = {"ok": r.returncode == 0, "last": (r.stdout.strip().splitlines() or [r.stderr.strip()[-300:]])[-1]}

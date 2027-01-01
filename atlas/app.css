@@ -257,3 +257,6 @@ a{color:var(--teal)}
 .legend .skl{display:flex;justify-content:space-between;color:var(--sub);font-size:11px}.legend .skl i{font-style:normal}
 .layers label.off{color:var(--sub)}.layers label small{color:var(--sub);font-size:11px}
 @media (max-width:900px){.listhide,.listopen{display:none!important}}
+
+.layers a.classic{display:block;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);color:var(--teal);font-size:12.5px;font-weight:600;text-decoration:none}
+.ghero a.classic{color:var(--teal)}
