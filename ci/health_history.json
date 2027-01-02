@@ -1,18 +1,5 @@
 [
 {
-"date": "2026-12-03",
-"homes": 253455,
-"photos": 0.998,
-"descriptions": 0.948,
-"prices": 1.0,
-"sizes": 0.987,
-"waters": {
-"lakes": 745,
-"rivers": 529,
-"property": 1241
-}
-},
-{
 "date": "2026-12-04",
 "homes": 255029,
 "photos": 0.998,
@@ -379,6 +366,19 @@
 {
 "date": "2027-01-01",
 "homes": 235928,
+"photos": 0.998,
+"descriptions": 0.946,
+"prices": 1.0,
+"sizes": 0.987,
+"waters": {
+"lakes": 745,
+"rivers": 529,
+"property": 1241
+}
+},
+{
+"date": "2027-01-02",
+"homes": 236986,
 "photos": 0.998,
 "descriptions": 0.946,
 "prices": 1.0,

@@ -1,53 +1,99 @@
 {
- "date": "2027-01-01",
+ "date": "2027-01-02",
  "first_run": false,
- "new_today": 148,
- "n": 2,
+ "new_today": 126,
+ "n": 4,
  "items": [
   {
-   "pid": "102903453",
-   "url": "https://www.redfin.com/KS/Lenexa/19300-W-102nd-St-66220/home/102903453",
-   "price": 639000,
+   "pid": "54024124",
+   "url": "https://www.redfin.com/CT/Chester/25-Deep-Hollow-Rd-06412/home/54024124",
+   "price": 629900,
    "type": "house",
    "beds": 3.0,
-   "baths": 3.0,
-   "sqft": 2525,
-   "acres": 0.05,
-   "addr": "19300 W 102nd St",
-   "city": "Lenexa",
-   "st": "KS",
-   "lat": 38.944939,
-   "lon": -94.808921,
+   "baths": 2.5,
+   "sqft": 1710,
+   "acres": 0.81,
+   "addr": "25 Deep Hollow Rd",
+   "city": "Chester",
+   "st": "CT",
+   "lat": 41.4100819,
+   "lon": -72.466813,
    "why": [
-    "Described as Frank Lloyd Wright or organic architecture: “This stunning Frank Lloyd Wright-inspired community offers a slower paced lifestyle with open spaces and resort-style amenities, combined with the convenience of city living.”"
+    "Landscape score 7: year-round stream at the house (4 m from its map point); the description names a waterfall; a pond, by the description"
    ],
-   "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/157/mbphotov3/792/genMid.2655792_0.jpg",
+   "landscape": 7,
+   "photo": "https://ssl.cdn-redfin.com/photo/234/mbphotov3/300/genMid.24228300_0.jpg",
    "tabs": [
-    "TR"
+    "LAND"
    ]
   },
   {
-   "pid": "207531929",
-   "url": "https://www.redfin.com/UT/Midway/Midway/The-Alpenrose/home/207531929",
-   "price": 1500000,
+   "pid": "47782383",
+   "url": "https://www.redfin.com/FL/North-Port/2983-Greendale-Rd-34287/home/47782383",
+   "price": 230000,
    "type": "house",
-   "beds": 5.0,
-   "baths": 5.0,
-   "sqft": 3785,
-   "acres": null,
-   "addr": "The Alpenrose Plan",
-   "city": "Midway",
-   "st": "UT",
-   "lat": 40.52290725708008,
-   "lon": -111.49059295654297,
+   "beds": 3.0,
+   "baths": 2.0,
+   "sqft": 1176,
+   "acres": 0.23,
+   "addr": "2983 Greendale Rd",
+   "city": "North Port",
+   "st": "FL",
+   "lat": 27.0625602,
+   "lon": -82.240231,
    "why": [
-    "Springhead Unnamed spring, Wasatch Co. (magnitude 3): vent on the lot"
+    "On Little Salt Spring: 0.69 NTU, #144 clearest spring in FL"
    ],
    "landscape": null,
-   "photo": "https://ssl.cdn-redfin.com/photo/595/mbphotov3/673/genMid.A8C847CF0673_0.jpg",
+   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/917/genMid.N6146917_0.jpg",
    "tabs": [
-    "SH"
+    "LS"
+   ]
+  },
+  {
+   "pid": "129258448",
+   "url": "https://www.redfin.com/FL/Homosassa/9275-W-Spring-Cove-Rd-34448/home/129258448",
+   "price": 550000,
+   "type": "house",
+   "beds": 2.0,
+   "baths": 2.5,
+   "sqft": 1643,
+   "acres": 0.78,
+   "addr": "9275 W Spring Cove Rd",
+   "city": "Homosassa",
+   "st": "FL",
+   "lat": 28.7964188,
+   "lon": -82.5876578,
+   "why": [
+    "On Trotter Spring: 0.21 NTU, #43 clearest spring in FL"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/118/mbphotov3/918/genMid.CC870918_0.jpg",
+   "tabs": [
+    "LS"
+   ]
+  },
+  {
+   "pid": "206867605",
+   "url": "https://www.redfin.com/NE/Red-Cloud/716-Road-900-68970/home/206867605",
+   "price": 750000,
+   "type": "house",
+   "beds": 3.0,
+   "baths": 3.5,
+   "sqft": 2720,
+   "acres": 42.66,
+   "addr": "716 Road 900 Rd",
+   "city": "Red Cloud",
+   "st": "NE",
+   "lat": 40.0915215,
+   "lon": -98.5731059,
+   "why": [
+    "Custom-built house on 42.7 acres under a excellent night sky"
+   ],
+   "landscape": null,
+   "photo": "https://ssl.cdn-redfin.com/photo/186/mbphotov3/615/genMid.22631615_0.jpg",
+   "tabs": [
+    "DS"
    ]
   }
  ]
